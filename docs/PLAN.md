@@ -447,3 +447,4 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
 - v0.6z42: Home on phones: "Lihat karya kami" → "Lihat inspirasi ruang"; room-tile labels (.tile .cap, .insp-teaser span) inset 12 px like the other phone tiles, so "Lobi & ruang tunggu" no longer touches the edge.
 - v0.6z43: Cart on phones: quantity + Hapus on their own row under the text (text column full width), 40 px buttons.
 - v0.6z44: Menu on phones: every link in the sections and the Cek garansi / Hubungi kami links is a 44 px row (was 22 px + 10 px gap).
+- v0.6z45: Search: browser blue clear × hidden (close is the only ×); popular chips 40 px on phones.

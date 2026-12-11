@@ -1095,3 +1095,5 @@ body:has(:is(input, textarea, select):focus) .to-top { display: none; }
 @media (max-width: 760px) { .tile .cap { left: 12px; right: 12px; bottom: 12px; } .insp-teaser span { left: 12px; right: 12px; bottom: 10px; } } /* phone tiles: one 12 px label inset everywhere */
 @media (max-width: 760px) { #drawer-cart .mini { grid-template-columns: 64px 1fr; align-items: start; } #drawer-cart .mini-act { grid-column: 2; display: flex; justify-content: space-between; align-items: center; } #drawer-cart .stepper button { width: 40px; height: 40px; } #drawer-cart .mini-act .link-btn { min-height: 40px; } } /* phones: text gets the full width, controls on their own row */
 @media (max-width: 760px) { #drawer-menu :is(details > div, .dm-util) { row-gap: 0; } #drawer-menu :is(details > div, .dm-util) a { display: flex; align-items: center; min-height: 44px; } } /* 44 px tap rows */
+.search-panel input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; } /* the close button is the only × */
+@media (max-width: 760px) { .search-panel .pill { min-height: 40px; padding: 8px 16px; } }
