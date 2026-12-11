@@ -445,3 +445,4 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
 - v0.6z40: Finder on phones: Kembali / Lanjut bar pinned to the bottom of the screen (sticky inside the wizard), full-width buttons; back-to-top hidden while the questions show (it would cover Lanjut).
 - v0.6z41: Shop filter: "Height-adjustable" → "Tinggi bisa diatur" (filter, card label, active chip); filter rows 44 px on phones.
 - v0.6z42: Home on phones: "Lihat karya kami" → "Lihat inspirasi ruang"; room-tile labels (.tile .cap, .insp-teaser span) inset 12 px like the other phone tiles, so "Lobi & ruang tunggu" no longer touches the edge.
+- v0.6z43: Cart on phones: quantity + Hapus on their own row under the text (text column full width), 40 px buttons.

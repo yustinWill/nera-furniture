@@ -1093,3 +1093,4 @@ body:has(:is(input, textarea, select):focus) .to-top { display: none; }
 @media (max-width: 760px) { body:has(#finder:not([hidden])) .to-top { display: none; } } /* would sit on Lanjut */
 @media (max-width: 760px) { .opt { min-height: 44px; padding: 0; } } /* thumb-sized filter rows */
 @media (max-width: 760px) { .tile .cap { left: 12px; right: 12px; bottom: 12px; } .insp-teaser span { left: 12px; right: 12px; bottom: 10px; } } /* phone tiles: one 12 px label inset everywhere */
+@media (max-width: 760px) { #drawer-cart .mini { grid-template-columns: 64px 1fr; align-items: start; } #drawer-cart .mini-act { grid-column: 2; display: flex; justify-content: space-between; align-items: center; } #drawer-cart .stepper button { width: 40px; height: 40px; } #drawer-cart .mini-act .link-btn { min-height: 40px; } } /* phones: text gets the full width, controls on their own row */
