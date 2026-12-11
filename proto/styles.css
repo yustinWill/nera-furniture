@@ -860,7 +860,9 @@ html:has(#lb[open]) { overflow: hidden; }
 .mega-plan:hover b::after { margin-left: 4px; }
 .mega-plan span { font-size: 13px; color: #b8ad9f; line-height: 1.45; }
 #dm-body .dm-plan { margin-top: 10px; padding: 10px 12px; background: var(--dark); color: #efe9e0; border-radius: 4px; }
-#dm-body .dm-plan::after { content: " →"; }
+#dm-body .dm-plan::after { content: "\00a0→"; }
+#dm-body a.dm-plan.dm-light { display: block; background: var(--surface); color: var(--ink); }
+#dm-body .dm-light small { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 /* add to cart: confirm on the button, count pops, then the drawer opens with the new row glowing */
 .btn.added { gap: 8px; pointer-events: none; }
 .btn.added svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

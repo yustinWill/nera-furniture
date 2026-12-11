@@ -455,3 +455,4 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
 - v0.6z50: Rekomendasi Produk highlighted: home band right after the collections (5 steps + "Mulai rekomendasi"), a dark card in the Produk menu (copied into the phone menu, like Perencana ruang), and "Belum yakin ukurannya?" under the buy button. "Product Finder" renamed to "Rekomendasi Produk" everywhere a visitor reads it.
 - v0.6z51: "Belum yakin ukurannya?" link on product pages only for desks and chairs (type desk/chair); hidden on meeting tables, storage and accessories.
 - v0.6z52: Produk menu: Rekomendasi Produk is a small light block (surface grey, label + one-line title, no description) instead of the dark planner-style card, which looked heavy in that menu.
+- v0.6z53: Phone menu: Rekomendasi Produk uses the same light block as desktop (label + title), Perencana ruang keeps its dark bar; the arrow on those bars no longer touches the text (non-breaking space).

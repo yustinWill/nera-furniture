@@ -387,7 +387,9 @@ function header() {
   $("#dm-body").innerHTML = $$(".mainnav > *").map((el) => (el.matches(".mm")
     ? `<details><summary>${$("button", el).textContent}</summary><div>${$$(".mega-h, .mega a:not(.mega-feat)", el).map((a) => a.matches(".mega-h")
       ? `<p class="dm-h">${a.textContent.trim()}</p>`
-      : `<a href="${a.getAttribute("href")}"${a.matches(".mega-plan") ? ' class="dm-plan"' : ""}>${a.dataset.t || a.textContent.trim()}</a>`).join("")}</div></details>`
+      : a.matches(".mega-p .mega-plan") // the Produk-menu block stays light on phones too, label included
+        ? `<a href="${a.getAttribute("href")}" class="dm-plan dm-light"><small>${$("small", a).textContent}</small>${a.dataset.t}</a>`
+        : `<a href="${a.getAttribute("href")}"${a.matches(".mega-plan") ? ' class="dm-plan"' : ""}>${a.dataset.t || a.textContent.trim()}</a>`).join("")}</div></details>`
     : `<a class="dm-top" href="${el.getAttribute("href")}">${el.textContent}</a>`)).join("")
     + `<div class="dm-util"><a href="warranty.html">Cek garansi</a><a href="contact.html">Hubungi kami</a></div>`;
 
