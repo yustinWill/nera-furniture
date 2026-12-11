@@ -27,11 +27,9 @@ Ground rules (from PLAN.md, unchanged):
 3. Settings › Languages: Indonesian as the default language. ⚠ The theme ships `locales/id.default.json`; confirm
    Shopify accepts `id` as the default locale file name for an Indonesian store.
 4. Online Store › Preferences: turn the **store password on** (soft launch, PLAN §1 phase L).
-5. Give us access. Two options, Rexus decides:
-   - **Collaborator request** (Settings › Users › Security › collaborator request code): free, does not use a
-     staff seat, Rexus approves each permission. ⚠ This needs a Shopify **Partner** account on our side; whether
-     we may hold one is a question for the user, since we create no accounts by default.
-   - **Staff account** created by Rexus for us: no Partner account needed, uses a staff seat.
+5. Give us access: **a staff account created by Rexus** (Settings › Users), decided 2026-12-12. It uses one staff
+   seat (⚠ check the plan's seat count). We do not use a collaborator request, because that needs a Shopify Partner
+   account on our side and we create no accounts.
    Permissions needed: Products, Collections, Online Store (themes, navigation, pages), Settings › Custom data,
    Apps (to see Search & Discovery). Not needed: Payments, Orders beyond test orders.
 
@@ -132,12 +130,9 @@ npx --yes @shopify/cli theme push --path theme --store <rexus-store>.myshopify.c
 
 `--unpublished` uploads a **new, unpublished** theme. Publishing is a separate, deliberate click (step 11).
 
-Alternative: **GitHub integration** (Online Store › Themes › Add theme › Connect from GitHub). Shopify then
-syncs both ways with one branch. ⚠ It expects the theme folders at the **root** of the connected branch, and
-ours live in `theme/`. A dedicated branch (for example `shopify-theme`, made with
-`git subtree split --prefix theme`) solves that and keeps theme commits away from `main`, whose pushes deploy the
-public prototype. The repo is public: theme code would be public too. Recommendation: CLI push until launch,
-decide on GitHub sync after.
+**Decided 2026-12-12: CLI push only, no GitHub theme sync.** The GitHub integration would need a branch with the
+theme at its root, would make the theme code public (the repo is public), and would change the store theme on
+every push to that branch.
 
 `theme/metafields.json` is not a Shopify theme file; ⚠ confirm `theme push` ignores or rejects it, and add
 `--ignore metafields.json` if it complains.

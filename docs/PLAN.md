@@ -36,6 +36,8 @@ Shopify plan decision (blocks Biteship, see §4.2).
 
 ## 2. Theme architecture (Online Store 2.0)
 
+> **Superseded 2026-12-12:** the build uses our own theme in theme/, not a Dawn fork (see §8.1). The text below is the original reasoning.
+
 **Recommendation: fork Dawn** (Shopify's reference OS 2.0 theme) and restyle it, rather than starting
 from an empty theme. Reason: with ~6 weeks, Dawn already gives cart, predictive search, accessible
 menus, product media with native 3D/AR, and good performance defaults; we delete what we don't use and
@@ -180,7 +182,9 @@ above their ideal height, and the finder now recommends a footrest.
 
 ## 8. Decisions for you / Rexus (with my recommendation)
 
-1. **Theme base:** fork Dawn (rec., fastest safe path to January) vs build from an empty theme (cleaner, slower).
+1. **Theme base:** ✅ decided 2026-12-12: **our own theme** (`theme/`, built from scratch, matches the prototype). Dawn was the earlier recommendation; dropped because every custom section was already built and re-porting into Dawn would cost days in the January window. We own cart, search and accessibility fixes.
+7. **Store access:** ✅ decided 2026-12-12: a **staff account created by Rexus** (Settings › Users). We create no Partner account. Uses one staff seat (⚠ check the chosen plan's seat count).
+8. **Theme deploy path:** ✅ decided 2026-12-12: **Shopify CLI** `theme push --unpublished`, then publish by hand after the checklist. No GitHub theme sync (the repo is public, and a synced branch would change the store theme on every push).
 2. **Shopify plan:** **Grow on annual billing** at minimum if live Biteship rates are required (rec.). Basic only works with flat/zone shipping rates.
 3. **Warranty:** link-out to the existing system (rec.) vs iframe vs rebuild.
 4. **Lookbook content for launch:** 1–2 scenes per hero product, renders allowed (rec.) vs a full photoshoot before launch (risks the January date).
@@ -462,3 +466,4 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
 - v0.6z57: Planner "Salin denah" for admins: inside the theme editor (prototype: `planner.html?admin`) the planner shows "Admin: salin ke Room set" with width_cm, depth_cm, plan (`[["handle", x, y, rotation 0–3], …]`) and extras (accessories in the cart), each with a Salin button (clipboard API, then execCommand for the editor iframe, else the text stays selected). Columns/blocked areas are not saved: room_set has no field for them. Checked in the prototype: "Ruang eksekutif" + 1 lamp gives 480 / 420 / 6 plan rows / `[["lampu-meja",1]]`, button reads "Tersalin ✓"; the panel is absent without `?admin`. Not checked: the theme editor iframe (no store).
 - v0.6z58: The admin box ("Admin: salin ke Room set") moved from below the cart buttons to above the item list, right under the templates, so it is visible next to the plan without scrolling past the product list.
 - v0.6z59: Planner "Tambah semua ke keranjang" no longer doubles the plan. It added the cart lines without recording them in `pl.seen`, so a visitor whose cart had been followed before got every box placed twice (8 → 16). It now marks the units as followed first, like "Tambahkan ke keranjang" in the cart panel. The theme already did this. Checked locally: Tim 4 orang + Tambah semua stays 8; one more chair in the cart still adds a box (9).
+- v0.6z60: Decisions (user, 2026-12-12): own theme, not a Dawn fork; store access = staff account from Rexus; deploy = Shopify CLI `theme push --unpublished`, no GitHub sync. Recorded in §8 and INTEGRATION §1/§7.
