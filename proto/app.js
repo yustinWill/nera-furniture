@@ -1395,7 +1395,7 @@ function sideView(a, r = {}) {
   return `<svg viewBox="-4 -160 222 168" role="img"><defs><pattern id="fx-mesh" width="2.4" height="2.4" patternUnits="userSpaceOnUse"><path d="M0 0l2.4 2.4M2.4 0L0 2.4" stroke="currentColor" stroke-width=".35"/></pattern></defs>
     <path d="M-4 0h222" stroke="currentColor" stroke-width=".6"/>
     <g${dim(deskOn)} fill="currentColor">
-      ${stand ? `<rect x="60" y="${y(e.standing)}" width="70" height="3" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="2 1.5"/><text x="60" y="${y(e.standing + 5)}">Berdiri ≈ ${e.standing} cm</text>` : ""}
+      ${stand ? `<rect x="60" y="${y(e.standing)}" width="70" height="3" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="2 1.5"/>${tick(e.standing, `Berdiri ≈ ${e.standing} cm`)}` : ""}
       <rect x="60" y="${y(D)}" width="70" height="3"/>
       ${stand ? `<rect x="111" y="${y(40)}" width="8" height="38"/><rect x="112" y="${y(D - 3)}" width="6" height="${(D - 43).toFixed(1)}"/><rect x="96" y="-3" width="34" height="2.5"/>` : `<rect x="113" y="${y(D - 3)}" width="5" height="${(D - 3).toFixed(1)}"/>`}
       ${screens}
