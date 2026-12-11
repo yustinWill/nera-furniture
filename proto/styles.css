@@ -1087,3 +1087,4 @@ body:has(:is(input, textarea, select):focus) .to-top { display: none; }
   .bh-photo::after { background: linear-gradient(0deg, rgba(0,0,0,.75), rgba(0,0,0,.45) 55%, rgba(0,0,0,.15) 85%); }
   .series-row.k-hero::after { background: linear-gradient(0deg, rgba(0,0,0,.72), rgba(0,0,0,.4) 50%, transparent 85%); }
 }
+@media (max-width: 760px) { footer.site { padding-bottom: calc(88px + env(safe-area-inset-bottom)); } } /* room under the last footer row for the back-to-top button */
