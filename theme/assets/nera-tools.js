@@ -130,16 +130,16 @@ function planner(root, opts = {}) {
     <div class="pl-side">
       ${cartMode || !TEMPLATES.length ? "" : `<div class="pl-tpl"><p class="label">Mulai dari templat</p><div class="pills">${TEMPLATES.map(([n], i) => `<button type="button" class="pill" data-tpl="${i}">${esc(n)}</button>`).join("")}</div></div>`}
       <div class="pl-extra" hidden></div>
+      ${admin ? `<div class="pl-admin"><p class="label">Admin: salin ke Room set</p>
+        ${[["width_cm", "Lebar (cm)"], ["depth_cm", "Kedalaman (cm)"], ["plan", "Denah"], ["extras", "Barang tambahan"]].map(([k, n]) => `<div class="field"><span>${n} · ${k}</span>
+          <span class="pl-copy"><input readonly data-copy="${k}" aria-label="${n}"><button type="button" class="link-btn" data-copy-btn="${k}">Salin</button></span></div>`).join("")}
+        <p class="muted pl-admin-cut" hidden>Kolom dan area tertutup tidak ikut tersimpan: set ruangan selalu persegi panjang.</p></div>` : ""}
       <div class="pl-listwrap"><p class="label">${cartMode ? "Belum ada di denah" : "Item di denah"}</p><div class="pl-list"></div></div>
       ${cartMode ? "" : `<dl class="pl-stats pl-total"></dl>
       <div class="pl-cta"><button type="button" class="btn" data-pl-to="cart">Tambah semua ke keranjang</button>
         <a class="link-btn" href="${esc(b2b)}#form">Minta penawaran untuk denah ini</a>
         <button type="button" class="link-btn" data-pl-fill>Isi dari keranjang</button>
         <button type="button" class="link-btn" data-pl-clear>Kosongkan</button></div>`}
-      ${admin ? `<div class="pl-admin"><p class="label">Admin: salin ke Room set</p>
-        ${[["width_cm", "Lebar (cm)"], ["depth_cm", "Kedalaman (cm)"], ["plan", "Denah"], ["extras", "Barang tambahan"]].map(([k, n]) => `<div class="field"><span>${n} · ${k}</span>
-          <span class="pl-copy"><input readonly data-copy="${k}" aria-label="${n}"><button type="button" class="link-btn" data-copy-btn="${k}">Salin</button></span></div>`).join("")}
-        <p class="muted pl-admin-cut" hidden>Kolom dan area tertutup tidak ikut tersimpan: set ruangan selalu persegi panjang.</p></div>` : ""}
     </div></div>`;
   const svg = $(".pl-svg", root);
   $$("[data-room]", root).forEach((el) => (el.value = pl[el.dataset.room]));

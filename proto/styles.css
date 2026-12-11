@@ -1125,6 +1125,6 @@ body:has(:is(input, textarea, select):focus) .to-top { display: none; }
 .mega-p .mega-plan b { font-size: 14px; white-space: nowrap; }
 
 /* planner, admin only: copy the plan into a room_set metaobject */
-.pl-admin { margin-top: 24px; padding: 14px; border: 1px dashed var(--line); display: grid; gap: 10px; }
+.pl-admin { margin-bottom: 24px; padding: 14px; border: 1px dashed var(--line); display: grid; gap: 10px; }
 .pl-copy { display: flex; gap: 10px; align-items: center; }
 .pl-copy input { flex: 1; min-width: 0; font: 12px ui-monospace, monospace; padding: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
