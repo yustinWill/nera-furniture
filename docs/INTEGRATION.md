@@ -148,6 +148,8 @@ every push to that branch.
    sets (pick 3 `room_set` entries); B2B and warranty bands.
 5. **Product** template: section order; "Halaman Rekomendasi Produk" in the main section; the two accordion
    blocks in Spesifikasi.
+   "Di berbagai ruang": pick the four space collections in its Koleksi ruang setting, otherwise chairs and desks
+   show only the spaces from their own ruang: tags.
 6. **Garansi** page: the warranty system URL (prototype value `https://app.rexus.id/warranty/register`, recorded
    July 2026: **re-verify before launch**, PLAN §3).
 7. **Perencana** page: the template blocks (one `handle × jumlah` per line, handles of real products).

@@ -6,6 +6,7 @@
     "features": { "type": "nera-product-features", "settings": {} },
     "size": { "type": "nera-product-size", "settings": {} },
     "model": { "type": "nera-product-3d", "settings": {} },
+    "lookbook": { "type": "nera-product-lookbook", "settings": {} },
     "specs": {
       "type": "nera-product-specs",
       "blocks": {
@@ -18,5 +19,5 @@
     "downloads": { "type": "nera-product-downloads", "settings": {} },
     "related": { "type": "nera-product-related", "settings": { "heading": "Produk lain" } }
   },
-  "order": ["main", "story", "gallery", "features", "size", "model", "specs", "downloads", "related"]
+  "order": ["main", "story", "gallery", "features", "size", "model", "lookbook", "specs", "downloads", "related"]
 }

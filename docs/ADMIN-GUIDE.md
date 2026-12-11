@@ -83,7 +83,7 @@ Tanpa data ini, fitur terkait tidak tampil. Fitur tidak rusak, hanya tersembunyi
 | Spesifikasi | satu baris per spesifikasi: `Rangka: Baja 2 mm` | | |
 | Dokumen | unggah PDF; isi **alt text** file dengan nama yang tampil, mis. "Panduan perakitan" | | |
 
-4. **Tag** ruang: `ruang:area-kerja`, `ruang:ruang-rapat`, `ruang:eksekutif`, atau `ruang:lobi`. Dengan tag ini produk masuk otomatis ke koleksi ruang.
+4. **Tag** ruang: `ruang:area-kerja`, `ruang:ruang-rapat`, `ruang:eksekutif`, atau `ruang:lobi`. Dengan tag ini produk masuk otomatis ke koleksi ruang. Handle (URL) koleksi ruang harus sama dengan bagian setelah `ruang:`, mis. koleksi `area-kerja`.
 5. Tambahkan ke koleksi seri jika produk termasuk satu seri.
 6. Catatan pengiriman dan garansi di halaman produk sama untuk semua produk: diatur sekali di **Customize › Product › Spesifikasi** (blok accordion), bukan per produk.
 7. **Status: Active.** Buka halaman produknya di situs dan cek: gambar ukuran muncul, dan tombol Rekomendasi muncul (hanya pada kursi dan meja).
@@ -113,7 +113,8 @@ Tanpa data ini, fitur terkait tidak tampil. Fitur tidak rusak, hanya tersembunyi
    - Jika tombol menampilkan "Tekan Ctrl+C", teksnya sudah terpilih: tekan Ctrl+C (Mac: ⌘+C).
    - Kolom dan area tertutup tidak ikut tersimpan. Set ruangan selalu persegi panjang.
 4. **Barang tambahan (`extras`):** barang yang ikut dibeli tetapi tidak digambar di denah, mis. lampu meja. Masukkan barang itu ke keranjang sebelum menyalin: aksesori di keranjang otomatis menjadi isi baris ini.
-5. Aktifkan **Web page** agar set ini punya halaman sendiri (alamatnya diawali `/pages/ruang/…` ⚠ belum dicek di toko).
+5. Set ini otomatis tampil di blok **"Di berbagai ruang"** pada halaman setiap produk yang ada di denah atau barang tambahannya. Blok itu tidak punya isian sendiri: fotonya berasal dari koleksi ruang (tag `ruang:…`) dan dari Room set. Untuk menambah foto di sana, tambahkan Room set.
+6. Aktifkan **Web page** agar set ini punya halaman sendiri (alamatnya diawali `/pages/ruang/…` ⚠ belum dicek di toko).
 
 ### C5. Formulir pengadaan (B2B)
 

@@ -50,7 +50,7 @@ Rules:
 | What | Shopify | Fields |
 |---|---|---|
 | Series (Lumo, Orbe, Sola, Arka) — `SERIES[]` | manual collection, template `collection.series` (**required**: the theme finds series by this template, for "Koleksi lainnya" and "Dari koleksi") | title, description = story, image = hero; `custom.tagline` (single_line_text), `custom.lead_product` (product_reference), `custom.gallery` (list.file_reference, images; 1, 2, 3 or 6 are used) |
-| Spaces (Area kerja, Ruang rapat, Ruang eksekutif, Lobi & lounge) — `SPACES`, `SPACE_LINE` | automated collection: product tag equals `ruang:…` | title, description = the one-line intro, image = hero |
+| Spaces (Area kerja, Ruang rapat, Ruang eksekutif, Lobi & lounge) — `SPACES`, `SPACE_LINE` | automated collection: product tag equals `ruang:…`; **collection handle = the part after `ruang:`** (tag `ruang:area-kerja` → collection `area-kerja`) | title, description = the one-line intro, image = hero (also the product page's "Di berbagai ruang" photo) |
 | Category (Kursi, Meja, Penyimpanan, Aksesori) | automated collection on `custom.kind` ⚠ (else on product type) | title, image |
 | Filters on the shop page | **Search & Discovery** app (Shopify's own, free) | filters on price, Warna, `custom.width_cm`, `custom.height_adjustable` ⚠ |
 
@@ -81,7 +81,7 @@ Section settings and blocks: things staff change, but which are not per-product 
 | home | `nera-spaces` | collections (list), heading |
 | home | `nera-room-sets` | metaobjects `room_set` (list), heading |
 | home | `nera-b2b-band`, `nera-warranty-band` | heading, text, image, button label, link |
-| product | `nera-product-main`, `nera-product-gallery`, `nera-product-story`, `nera-product-features`, `nera-product-size`, `nera-product-specs`, `nera-product-downloads`, `nera-product-3d`, `nera-product-related` | order and visibility; content comes from §1. Also: `nera-product-main` setting `finder_page` (target of "Cari set yang pas"); `nera-product-specs` blocks `accordion` (title, rich text) for "Pengiriman & instalasi" and "Garansi"; `nera-product-related` heading ("Dari koleksi …" + "Produk lain"); `nera-product-gallery` hides under 2 photos |
+| product | `nera-product-main`, `nera-product-gallery`, `nera-product-story`, `nera-product-features`, `nera-product-size`, `nera-product-specs`, `nera-product-downloads`, `nera-product-3d`, `nera-product-lookbook`, `nera-product-related` | order and visibility; content comes from §1. Also: `nera-product-main` setting `finder_page` (target of "Cari set yang pas"); `nera-product-specs` blocks `accordion` (title, rich text) for "Pengiriman & instalasi" and "Garansi"; `nera-product-related` heading ("Dari koleksi …" + "Produk lain"); `nera-product-gallery` hides under 2 photos; `nera-product-lookbook` ("Di berbagai ruang") has heading + `spaces` (collection list) and no content of its own: the product's `ruang:` collections (chairs and desks also get the other `spaces`), then every `room_set` whose plan or extras name the product |
 | collection | `nera-collection-hero`, `nera-collection-grid` | products per row, sort shown |
 | series collection | `nera-series-page` | heading of "Koleksi lainnya" |
 | room page | `nera-room-set` | button labels |
@@ -102,4 +102,3 @@ Changing these needs a developer. They are logic, not content:
 
 ## 6. Not built (no contract entry yet)
 
-- Product lookbook ("Di berbagai ruang").

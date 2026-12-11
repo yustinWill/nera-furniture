@@ -1,0 +1,72 @@
+{%- comment -%}
+  Product: "Di berbagai ruang" (CONTENT-MODEL §4). No content of its own, built from:
+  1. the product's spaces: each tag ruang:<handle> -> collections[<handle>] (collection image + title);
+     chairs and desks then also show the other collections picked in the "spaces" setting;
+  2. every room_set whose plan or extras name this product -> its room page.
+  Nothing to show = nothing rendered. ⚠ metaobjects.room_set.values: check how many Liquid returns.
+{%- endcomment -%}
+{%- liquid
+  assign kind = product.metafields.custom.kind.value
+  assign seat_or_desk = false
+  if kind == 'task' or kind == 'exec' or kind == 'meeting' or kind == 'lounge' or kind == 'desk'
+    assign seat_or_desk = true
+  endif
+  assign handles = '|'
+  for tag in product.tags
+    if tag contains 'ruang:'
+      assign h = tag | remove_first: 'ruang:'
+      assign handles = handles | append: h | append: '|'
+    endif
+  endfor
+  if seat_or_desk
+    for c in section.settings.spaces
+      assign key = '|' | append: c.handle | append: '|'
+      unless handles contains key
+        assign handles = handles | append: c.handle | append: '|'
+      endunless
+    endfor
+  endif
+  assign q = '"' | append: product.handle | append: '"'
+-%}
+{%- capture tiles -%}
+  {%- assign n = 0 -%}
+  {%- assign list = handles | split: '|' -%}
+  {%- for h in list -%}
+    {%- assign c = collections[h] -%}
+    {%- if h != blank and c.image -%}
+      {%- if n == 0 %}{% assign w = 1600 %}{% assign sizes = '(max-width: 760px) 100vw, 66vw' %}{% else %}{% assign w = 900 %}{% assign sizes = '(max-width: 760px) 50vw, 33vw' %}{% endif -%}
+      {%- capture alt %}{{ c.title }} dengan {{ product.title }}{% endcapture -%}
+      <figure><a href="{{ c.url }}">{{ c.image | image_url: width: w | image_tag: sizes: sizes, loading: 'lazy', alt: alt }}<figcaption>{{ c.title | escape }} →</figcaption></a></figure>
+      {%- assign n = n | plus: 1 -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- for o in metaobjects.room_set.values -%}
+    {%- assign pj = o.plan.value | json -%}
+    {%- assign ej = o.extras.value | json -%}
+    {%- if o.photo != blank -%}
+      {%- if pj contains q or ej contains q -%}
+        <figure><a href="{{ o.system.url }}">{{ o.photo.value | image_url: width: 900 | image_tag: sizes: '(max-width: 760px) 50vw, 33vw', loading: 'lazy', alt: o.name.value }}<figcaption>{{ o.name.value | escape }} →</figcaption></a></figure>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if tiles != blank -%}
+<section class="section" id="lookbook">
+  <div class="wrap">
+    <h2>{{ section.settings.heading | escape }}</h2>
+    <div class="look-grid">{{ tiles }}</div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Produk: di berbagai ruang",
+  "class": "nera-product-lookbook",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Judul", "default": "Di berbagai ruang" },
+    { "type": "collection_list", "id": "spaces", "label": "Koleksi ruang", "info": "Kursi dan meja juga tampil di ruang-ruang ini, bukan hanya di ruang dari tag ruang:… produknya.", "limit": 8 },
+    { "type": "paragraph", "content": "Isinya otomatis: koleksi ruang dari tag ruang:… produk, lalu setiap Room set yang memuat produk ini. Tambah foto di sini dengan menambah Room set." }
+  ]
+}
+{% endschema %}
