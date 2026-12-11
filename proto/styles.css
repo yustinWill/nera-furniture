@@ -397,7 +397,7 @@ footer.site .wordmark { color: #efe9e0; display: inline-block; }
 @media (max-width: 760px) { footer.site .cols { grid-template-columns: 1fr 1fr; } }
 
 /* photo placeholders: a 24 px copy of the photo, upscaled (= soft blur), under the sharp image */
-img[style*="background-image"] { background-size: cover; background-position: center; background-color: var(--surface); }
+img[data-fade] { background-color: var(--surface); }
 
 @media print {
   body.print-spec main > :not(#spesifikasi), body.print-spec .no-print { display: none !important; }
@@ -427,14 +427,14 @@ img[style*="background-image"] { background-size: cover; background-position: ce
 @media (prefers-reduced-motion: reduce) { .p-cue::after { animation: none; } }
 .p-nav { position: sticky; top: 0; z-index: 31; background: var(--bg); border-bottom: 1px solid var(--line); }
 .p-nav .wrap { display: flex; align-items: center; gap: 32px; height: var(--hh); }
-.p-nav b { font-weight: 500; font-size: 15px; white-space: nowrap; }
+.p-nav #pn-name { font-weight: 500; font-size: 15px; white-space: nowrap; }
 .p-links { display: flex; gap: 26px; font-size: 13px; margin-left: auto; }
 .p-links a { text-decoration: none; color: var(--muted); padding: 4px 0; border-bottom: 1px solid transparent; }
 .p-links a:hover, .p-links a[aria-current] { color: var(--ink); border-color: var(--ink); }
 .pn-buy { display: flex; align-items: center; gap: 16px; font-size: 14px; white-space: nowrap; }
 .pn-buy .btn { min-height: 40px; padding: 0 22px; }
 @media (max-width: 1100px) { .p-links { display: none; } .pn-buy { margin-left: auto; } }
-@media (max-width: 560px) { .pn-buy > span { display: none; } .p-nav b { overflow: hidden; text-overflow: ellipsis; } }
+@media (max-width: 560px) { .pn-buy > span { display: none; } .p-nav #pn-name { overflow: hidden; text-overflow: ellipsis; } }
 .p-statement { font: 300 clamp(26px, 3.2vw, 44px)/1.3 var(--serif); max-width: 30ch; margin: 0 auto clamp(48px, 7vw, 96px); text-align: center; letter-spacing: -.01em; }
 .p-overview { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; gap: clamp(24px, 4vw, 64px); border-top: 1px solid var(--line); padding-top: 32px; }
 .p-overview h2.label { font-family: var(--sans); margin: 0 0 16px; }
@@ -812,10 +812,9 @@ html:has(#lb[open]) { overflow: hidden; }
 .lb-cap a { color: rgba(255,255,255,.8); margin-left: 12px; }
 @media (prefers-reduced-motion: reduce) { #lb.loading::before { animation: none; width: 100%; opacity: .4; } }
 @media (max-width: 760px) { .lb-cap { left: 16px; right: 16px; bottom: 40px; text-align: center; } }
-/* image loading: blurred placeholder until the photo is complete, then it sharpens (large photos also settle) */
-img[style*="background-image"] { transition: filter .35s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
-img[style*="background-image"]:not(.in) { filter: blur(14px); }
-:is(.hero, .series-row, .rm-photo) img[style*="background-image"]:not(.in) { transform: scale(1.05); }
+/* image loading: the layout and text show at once; each photo fades in over its neutral tone once it has fully arrived */
+@media (prefers-reduced-motion: no-preference) { img[data-fade].in { animation: img-in .45s ease both; } }
+@keyframes img-in { from { opacity: 0; } }
 /* collection: clicked photo morphs into the hero; the hero text rises in */
 .k-hero img { view-transition-name: k-hero; }
 ::view-transition-group(k-hero) { animation-duration: .28s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
@@ -825,7 +824,6 @@ img[style*="background-image"]:not(.in) { filter: blur(14px); }
   .k-hero .series-cap > :nth-child(3) { animation-delay: .15s; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
-@media (prefers-reduced-motion: reduce) { img[style*="background-image"] { transition: none; } :is(.hero, .series-row, .rm-photo) img[style*="background-image"]:not(.in) { transform: none; } }
 /* photo under the header (pages that open with a full-width photo) */
 :is([data-page="home"], [data-page="koleksi"], [data-page="room"], [data-page="product"], [data-page="b2b"], [data-page="projects"], .sb [data-page="shop"]) main > :first-child { margin-top: calc(-1 * var(--hh)); }
 .site-header { transition: background .2s, color .2s, border-color .2s; }
@@ -862,7 +860,6 @@ img[style*="background-image"]:not(.in) { filter: blur(14px); }
 .mega-plan span { font-size: 13px; color: #b8ad9f; line-height: 1.45; }
 #dm-body .dm-plan { margin-top: 10px; padding: 10px 12px; background: var(--dark); color: #efe9e0; border-radius: 4px; }
 #dm-body .dm-plan::after { content: " →"; }
-:is(.hero, .series-row, .rm-photo):has(> img[style*="background-image"]) { overflow: clip; }
 /* add to cart: confirm on the button, count pops, then the drawer opens with the new row glowing */
 .btn.added { gap: 8px; pointer-events: none; }
 .btn.added svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -1010,8 +1007,8 @@ img[style*="background-image"]:not(.in) { filter: blur(14px); }
 .mini-txt { display: grid; gap: 3px; min-width: 0; line-height: 1.35; }
 .mini-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 /* product bar name: hidden while the hero title is on screen */
-.p-nav b { transition: opacity .2s, visibility .2s; }
-.p-nav:not(.named) b { opacity: 0; visibility: hidden; }
+.p-nav #pn-name { transition: opacity .2s, visibility .2s; }
+.p-nav:not(.named) #pn-name { opacity: 0; visibility: hidden; }
 /* buy-box photos: click to view large; thumbnails when there are several angles */
 #buy-img { margin: 0; cursor: zoom-in; }
 #buy-img img[hidden] { display: none; } /* .p-buyimg img sets display: block */
@@ -1054,10 +1051,16 @@ img[style*="background-image"]:not(.in) { filter: blur(14px); }
 .g-count { display: none; }
 @media (max-width: 760px) {
   .p-gallery, .p-gallery.g2 { display: flex; gap: 2px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
-  .p-gallery > figure, .p-gallery > figure[hidden] { display: block; flex: 0 0 100%; aspect-ratio: 4 / 5; scroll-snap-align: start; }
+  .p-gallery > figure, .p-gallery > figure[hidden] { display: block; flex: 0 0 86%; /* the next photo peeks in: swipeable at a glance */ aspect-ratio: 4 / 5; scroll-snap-align: start; }
   .p-gallery figure img { position: absolute; inset: 0; }
+  .p-gallery > figure[hidden] { display: block !important; } /* the global [hidden] rule is !important; on phones every photo is in the swipe row */
   .p-gallery .g-all { display: none; }
-  .p-gallery:not([hidden]) + .g-count { display: block; margin: 12px 0 0; text-align: center; font-size: 12px; letter-spacing: .1em; color: var(--muted); }
+  .p-gallery:not([hidden]) + .g-count { /* laid over the bottom of the photos, so it is in view while swiping */
+    position: relative; z-index: 2; display: flex; align-items: center; gap: 6px; height: 64px; margin: -64px 0 0; padding: 24px var(--gutter) 0;
+    background: linear-gradient(0deg, rgba(0,0,0,.4), transparent); pointer-events: none; }
+  .g-count i { flex: 1; height: 2px; background: rgba(255,255,255,.35); transition: background .2s; } .g-count i.on { background: #fff; }
+  .g-count b { margin-left: 8px; color: #fff; font-size: 12px; font-weight: 400; letter-spacing: .16em; font-variant-numeric: tabular-nums; }
+  .g-count:has(i:only-of-type) { display: none; }
 }
 /* product page: "Dari koleksi X" above "Produk lain" */
 .k-row { margin-bottom: clamp(56px, 7vw, 112px); }
@@ -1068,3 +1071,11 @@ img[style*="background-image"]:not(.in) { filter: blur(14px); }
   .rm-more { grid-template-columns: 1fr 1fr; gap: 8px; } .rm-more img { aspect-ratio: 3 / 4; } .rm-more span { left: 12px; bottom: 10px; font-size: 16px; }
   .rm-more a:last-child:nth-child(odd) { grid-column: 1 / -1; } .rm-more a:last-child:nth-child(odd) img { aspect-ratio: 2 / 1; } }
 @media (max-width: 760px) { .rm-gal:not([data-n="1"], [data-n="2"]) figure:last-child:nth-child(even) { grid-column: 1 / -1; } } /* phones: the first photo spans 2, so an even count leaves the last one alone; let it span too */
+/* product bar: cart icon beside "Beli" (the site header has scrolled away by then) */
+.pn-cart { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.pn-cart b { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--ink); color: var(--bg); font-size: 11px; font-weight: 500; line-height: 18px; text-align: center; }
+.pn-buy { gap: 12px; }
+/* back to top */
+.to-top { position: fixed; right: var(--gutter); bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 30; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); color: var(--ink); cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.08); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .25s, transform .25s, visibility .25s; }
+.to-top.on { opacity: 1; visibility: visible; transform: none; }
+[data-page="planner"] .to-top { display: none; }

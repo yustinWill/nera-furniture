@@ -222,7 +222,6 @@ const ergo = (H) => ({ seated: Math.round(H * 0.42), standing: Math.round(H * 0.
 
 /* --- images --- */
 const IMG = (id, w, r) => `https://images.unsplash.com/photo-${id}?w=${w}&h=${Math.round(w / r)}&fit=crop&q=70&auto=format`;
-const LQ = (id, r) => `background-image:url(${IMG(id, 24, r)})`;
 const srcset = (id, w, r) => `${IMG(id, w / 2, r)} ${w / 2}w, ${IMG(id, w, r)} ${w}w`;
 function setImg(img, id) {
   if (!id) return;
@@ -231,21 +230,21 @@ function setImg(img, id) {
   if (!img.hasAttribute("fetchpriority")) img.loading = "lazy";
   img.decoding = "async";
   img.sizes = img.dataset.sizes || "(max-width: 760px) 100vw, 50vw";
-  img.style.cssText += ";" + LQ(id, r);
+  if (!LOADED.has(IMG(id, w, r))) img.setAttribute("data-fade", ""); // fades in once loaded, like photo()
   img.srcset = srcset(id, w, r);
   img.src = IMG(id, w, r);
 }
 // scene images; called on load and after dynamic renders
 const paintScenes = (root = document) => $$("img[data-scene]", root).forEach((img) => setImg(img, SCENES.okamura[img.dataset.scene] || SCENES.hangat[img.dataset.scene]));
 const scene = (key, w, r, alt, sizes = "") => `<img data-scene="${key}" data-w="${w}" data-r="${r}" ${sizes && `data-sizes="${sizes}"`} alt="${alt}">`;
-const LOADED = new Set(); // img src values that finished loading once: re-rendered copies skip the blur placeholder
-const lq = (id, w, r) => (LOADED.has(IMG(id, w, r)) ? "" : LQ(id, r));
+const LOADED = new Set(); // img src values that finished loading once: re-rendered copies show at once, no fade
+const lq = (id, w, r) => (LOADED.has(IMG(id, w, r)) ? "" : "data-fade");
 // i-th photo, or the last one the product has (a product may have only one)
 const pic = (p, i) => p.imgs[Math.min(i, p.imgs.length - 1)];
 // the photo of the colour in a variant label ("Hijau / 120 cm"), else the packshot
 const vpic = (p, label) => p.vimg?.[String(label || "").split(" / ")[0]] || p.img;
 const pimg = (p, w = 600, sizes = "(max-width: 760px) 50vw, 25vw", id = p.img, r = 1, alt = p.name) =>
-  `<img src="${IMG(id, w, r)}" srcset="${srcset(id, w, r)}" sizes="${sizes}" style="${lq(id, w, r)}" width="${w}" height="${Math.round(w / r)}" loading="lazy" decoding="async" alt="${alt}">`;
+  `<img src="${IMG(id, w, r)}" srcset="${srcset(id, w, r)}" sizes="${sizes}" ${lq(id, w, r)} width="${w}" height="${Math.round(w / r)}" loading="lazy" decoding="async" alt="${alt}">`;
 
 const spec = (p) => `${p.type === "accessory" ? "" : `${p.w} × ${p.d} cm · `}${p.type === "chair" ? "dudukan " : "tinggi "}${p.min === p.max ? p.min : p.min + "–" + p.max} cm`;
 const card = (p, o = {}) => `<article class="card"><a class="card-img" href="product.html?p=${p.h}" tabindex="-1" aria-hidden="true">${pimg(p, o.w, o.sizes)}${p.imgs[1] ? pimg(p, o.w || 600, o.sizes || "(max-width: 760px) 50vw, 33vw", p.imgs[1], 1, "").replace("<img ", '<img class="alt" ') : ""}</a>
@@ -261,7 +260,7 @@ function store(key, update) {
   return v;
 }
 function counts() {
-  $$(".cart b").forEach((b) => (b.textContent = store("cart").reduce((a, x) => a + x.qty, 0)));
+  $$(".cart b").forEach((b) => (b.textContent = store("cart").reduce((a, x) => a + x.qty, 0), b.hidden = b.closest(".pn-cart") && b.textContent === "0")); // the bar's icon shows no "0" badge
   planFollowCart();
   if ($("#drawer-cart") && !$("#drawer-cart").hidden) renderMini("cart"); // the cart can change from the plan panel beside it
 }
@@ -598,7 +597,12 @@ const pages = {
     g.addEventListener("click", (e) => { if (e.target.closest(".g-all")) $("img", g).click(); });
     // phones: the gallery is a swipe row (CSS); "1 / N" under it
     g.insertAdjacentHTML("afterend", '<p class="g-count" aria-hidden="true"></p>');
-    const gCount = () => { g.nextElementSibling.textContent = `${Math.round(g.scrollLeft / g.clientWidth) + 1} / ${g.querySelectorAll("figure").length}`; };
+    const gCount = () => { // phone indicator: which photo is in view (the next one peeks in, so step = photo width + 2 px gap; the last can only be reached as "scrolled to the end")
+      const figs = g.querySelectorAll("figure"); if (!figs.length) return;
+      const i = g.scrollLeft >= g.scrollWidth - g.clientWidth - 2 ? figs.length - 1 : Math.round(g.scrollLeft / (figs[0].offsetWidth + 2));
+      const pad = (n) => String(n).padStart(2, "0"); // same bars + "02 / 10" as the photo story above
+      g.nextElementSibling.innerHTML = [...figs].map((_, k) => `<i${k <= i ? ' class="on"' : ""}></i>`).join("") + `<b>${pad(i + 1)} / ${pad(figs.length)}</b>`;
+    };
     g.addEventListener("scroll", gCount, { passive: true }); gCount();
 
     // specs: only what the product data actually knows
@@ -1005,7 +1009,7 @@ const roomUrl = (s) => `room.html?r=${s.slug}`;
 const setPlan = (s) => ({ w: s.w, d: s.d, cuts: [], items: s.plan.map(([h, x, y, r = 0]) => ({ uid: rid(), h, x, y, r })) });
 const setItems = (s) => { const n = {}; s.plan.forEach(([h]) => (n[h] = (n[h] || 0) + 1)); (s.extra || []).forEach(([h, q]) => (n[h] = (n[h] || 0) + q)); return Object.entries(n); };
 const setTotal = (s) => setItems(s).reduce((a, [h, q]) => a + byH(h).price * q, 0);
-const photo = (id, w, r, alt, sizes, eager) => `<img src="${IMG(id, w, r)}" srcset="${srcset(id, w, r)}" sizes="${sizes}" style="${lq(id, w, r)}" width="${w}" height="${Math.round(w / r)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" alt="${alt}">`;
+const photo = (id, w, r, alt, sizes, eager) => `<img src="${IMG(id, w, r)}" srcset="${srcset(id, w, r)}" sizes="${sizes}" ${lq(id, w, r)} width="${w}" height="${Math.round(w / r)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" alt="${alt}">`;
 // add a whole set: cart first, then (if the visitor agrees) the set's own layout becomes the plan
 function buySet(s, btn) {
   const replace = !planGet().items.length || confirm("Ganti denah di keranjang dengan denah set ini?");
@@ -1479,10 +1483,10 @@ const optical = () => $$(".series-name").forEach((el) => {
 optical();
 document.fonts?.ready.then(optical);
 
-// photos stay blurred (CSS: :not(.in)) until fully loaded, then sharpen; ones already in cache are marked at once
+// the page shows at once on a neutral tone; each photo fades in once fully loaded (CSS [data-fade].in); ones already in cache show without a fade
 const loaded = (i) => { i.classList.add("in"); LOADED.add(i.getAttribute("src")); };
 document.addEventListener("load", (e) => e.target.tagName === "IMG" && loaded(e.target), true);
-$$("img").forEach((i) => i.complete && i.naturalWidth && loaded(i));
+$$("img").forEach((i) => i.complete && i.naturalWidth && (i.removeAttribute("data-fade"), loaded(i)));
 // the photo clicked on the way to a collection morphs into its hero (cross-document view transition).
 // One name per page: the clicked photo takes it, this page's own hero gives it up.
 document.addEventListener("click", (e) => {
@@ -1492,3 +1496,17 @@ document.addEventListener("click", (e) => {
   img.style.viewTransitionName = "k-hero";
 });
 addEventListener("pageshow", () => $$("img").forEach((i) => (i.style.viewTransitionName = ""))); // back/forward cache
+// back to top: past 1.5 screens, shown while scrolling UP or at the footer, so reading down never puts it over content
+// (html scroll-behavior makes the trip smooth)
+const toTop = $(".to-top");
+if (toTop) {
+  let lastY = scrollY;
+  const t = () => {
+    const y = scrollY, atEnd = y + innerHeight >= document.documentElement.scrollHeight - 240;
+    if (Math.abs(y - lastY) < 8 && !atEnd) return; // ignore jitter
+    toTop.classList.toggle("on", y > innerHeight * 1.5 && (y < lastY || atEnd));
+    lastY = y;
+  };
+  addEventListener("scroll", t, { passive: true });
+  toTop.addEventListener("click", () => scrollTo({ top: 0 }));
+}
