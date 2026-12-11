@@ -355,7 +355,7 @@ function megaProduk() {
     <div><p class="mega-h">Kategori</p><div class="mega-cats">${cats.map(([c, l]) => `<a href="shop.html?type=${c}" data-t="${KIND_LABEL[c]}">${pimg(l[0], 120, "48px")}<span>${KIND_LABEL[c]}<small>${l.length} produk</small></span></a>`).join("")}</div>
       <a class="mega-all" href="shop.html" data-t="Semua produk">Semua produk (${PRODUCTS.length}) →</a></div>
     <div><p class="mega-h">Koleksi</p>${SERIES.map((s) => `<a href="collection.html?k=${s.slug}">${s.name}</a>`).join("")}
-      <a class="mega-plan" href="finder.html" data-t="Rekomendasi Produk"><small>Bantu memilih</small><b>Rekomendasi Produk</b><span>5 pertanyaan singkat, lalu set meja dan kursi yang pas untuk tinggi badan Anda.</span></a></div>
+      <a class="mega-plan" href="finder.html" data-t="Rekomendasi Produk"><small>Bantu memilih</small><b>Rekomendasi Produk</b></a></div>
     <a class="mega-feat" href="product.html?p=${f.h}" data-t="${f.name}">${pimg(f, 480, "200px", pic(f, 2), 0.8)}<span class="label">Sorotan</span><b>${f.name}</b></a></div>`;
 }
 
@@ -560,6 +560,7 @@ const pages = {
     const sel = variantOpts(p).map((o) => o.vals[0].n), ok = (x) => variantOk(p, x);
     let colour = sel[0], shot = 0;
     $("#buy-name").textContent = p.name;
+    $(".reco-link").hidden = !["chair", "desk"].includes(p.type); // the recommender sets desks and chairs only
     const paint = () => {
       $("#opts").innerHTML = optsHTML(p, sel);
       $("#add").disabled = !ok(sel);

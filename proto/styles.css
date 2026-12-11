@@ -1117,3 +1117,7 @@ body:has(:is(input, textarea, select):focus) .to-top { display: none; }
 .reco-link b { font-weight: 500; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .reco-link b::after { content: " →"; }
 .reco-link:hover b { color: var(--accent); }
+/* Produk menu: the recommender as a quiet light block, not the dark planner card */
+.mega-p .mega-plan { background: var(--surface); color: var(--ink); padding: 12px 14px; gap: 2px; }
+.mega-p .mega-plan small { color: var(--muted); }
+.mega-p .mega-plan b { font-size: 14px; white-space: nowrap; }

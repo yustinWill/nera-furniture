@@ -453,3 +453,5 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
 - v0.6z48: Shop grid on desktop: an unfilled last row shares the space: one card left = full-width landscape card, two small left = two large half-width cards (13 products ended with one lone small card).
 - v0.6z49: Finder drawing: "Berdiri ≈ N cm" is now a right-edge measurement like Meja / Dudukan (the monitor covered it).
 - v0.6z50: Rekomendasi Produk highlighted: home band right after the collections (5 steps + "Mulai rekomendasi"), a dark card in the Produk menu (copied into the phone menu, like Perencana ruang), and "Belum yakin ukurannya?" under the buy button. "Product Finder" renamed to "Rekomendasi Produk" everywhere a visitor reads it.
+- v0.6z51: "Belum yakin ukurannya?" link on product pages only for desks and chairs (type desk/chair); hidden on meeting tables, storage and accessories.
+- v0.6z52: Produk menu: Rekomendasi Produk is a small light block (surface grey, label + one-line title, no description) instead of the dark planner-style card, which looked heavy in that menu.
