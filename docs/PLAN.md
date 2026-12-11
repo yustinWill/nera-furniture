@@ -452,3 +452,4 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
 - v0.6z47: Consultation form checkboxes: box at left with the text wrapping beside it (was: long text dropping under the box), 18 px, black like the rest of the site.
 - v0.6z48: Shop grid on desktop: an unfilled last row shares the space: one card left = full-width landscape card, two small left = two large half-width cards (13 products ended with one lone small card).
 - v0.6z49: Finder drawing: "Berdiri ≈ N cm" is now a right-edge measurement like Meja / Dudukan (the monitor covered it).
+- v0.6z50: Rekomendasi Produk highlighted: home band right after the collections (5 steps + "Mulai rekomendasi"), a dark card in the Produk menu (copied into the phone menu, like Perencana ruang), and "Belum yakin ukurannya?" under the buy button. "Product Finder" renamed to "Rekomendasi Produk" everywhere a visitor reads it.

@@ -355,7 +355,7 @@ function megaProduk() {
     <div><p class="mega-h">Kategori</p><div class="mega-cats">${cats.map(([c, l]) => `<a href="shop.html?type=${c}" data-t="${KIND_LABEL[c]}">${pimg(l[0], 120, "48px")}<span>${KIND_LABEL[c]}<small>${l.length} produk</small></span></a>`).join("")}</div>
       <a class="mega-all" href="shop.html" data-t="Semua produk">Semua produk (${PRODUCTS.length}) →</a></div>
     <div><p class="mega-h">Koleksi</p>${SERIES.map((s) => `<a href="collection.html?k=${s.slug}">${s.name}</a>`).join("")}
-      <p class="mega-h">Bantu memilih</p><a href="finder.html">Product Finder</a></div>
+      <a class="mega-plan" href="finder.html" data-t="Rekomendasi Produk"><small>Bantu memilih</small><b>Rekomendasi Produk</b><span>5 pertanyaan singkat, lalu set meja dan kursi yang pas untuk tinggi badan Anda.</span></a></div>
     <a class="mega-feat" href="product.html?p=${f.h}" data-t="${f.name}">${pimg(f, 480, "200px", pic(f, 2), 0.8)}<span class="label">Sorotan</span><b>${f.name}</b></a></div>`;
 }
 
@@ -399,7 +399,7 @@ function header() {
       ? `<p class="label">Pencarian populer</p><div class="pills">${["Kursi ergonomis", "Meja elektrik", "Meja rapat", "Kredensa", "Lampu meja"].map((s) => `<button type="button" class="pill" data-q="${s}">${s}</button>`).join("")}</div>`
       : hits.length
         ? `<div class="grid">${hits.slice(0, 4).map(card).join("")}</div><p style="margin-top:16px"><a class="link" href="shop.html?q=${encodeURIComponent(q)}">Lihat semua ${hits.length} hasil →</a></p>`
-        : `<p>Tidak ada hasil untuk “${esc(q)}”. Coba <a href="finder.html">Product Finder</a> atau <a href="b2b.html#form">tanya tim korporat</a>.</p>`;
+        : `<p>Tidak ada hasil untuk “${esc(q)}”. Coba <a href="finder.html">Rekomendasi Produk</a> atau <a href="b2b.html#form">tanya tim korporat</a>.</p>`;
   };
   inp.addEventListener("input", draw);
   out.addEventListener("click", (e) => { const s = e.target.dataset.q; if (s) { inp.value = s; draw(); inp.focus(); } });
@@ -786,7 +786,7 @@ const pages = {
     const items = fromQs.length ? fromQs : store("cart").map(({ h, qty }) => [byH(h), qty]).filter(([p]) => p);
     const pl = planGet();
     const units = items.reduce((a, [, n]) => a + n, 0);
-    const what = [units ? `${fromQs.length ? "pilihan Product Finder" : "isi keranjang"} (${units} item)` : "", pl.items.length ? "denah ruangan" : ""].filter(Boolean).join(" dan ");
+    const what = [units ? `${fromQs.length ? "pilihan Rekomendasi Produk" : "isi keranjang"} (${units} item)` : "", pl.items.length ? "denah ruangan" : ""].filter(Boolean).join(" dan ");
     $("#attach").hidden = !what;
     $("#attach").innerHTML = `<input type="checkbox" name="att" form="b2b" checked> Sertakan ${what}`;
     const sync = () => (att.value = form.elements.att?.checked ? [...items.map(([p, n]) => `${n} × ${p.name}`), pl.items.length ? `denah ${pl.w} × ${pl.d} cm` : ""].filter(Boolean).join("; ") : "");
