@@ -1,0 +1,21 @@
+{%- comment -%}
+  Downloads: a printable spec sheet (print CSS keeps only #spesifikasi) + custom.documents (list of PDF files).
+  Label = the file's alt text, else its file name. Always rendered: the spec sheet needs no data.
+{%- endcomment -%}
+{%- assign docs = product.metafields.custom.documents.value -%}
+<section class="section" id="unduhan" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="label">Unduhan</h2>
+    <div class="dl-list no-print">
+      <button type="button" class="dl" data-spec-pdf><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span><b>Lembar spesifikasi</b><span>PDF · dicetak dari halaman ini</span></span><span class="dl-go" aria-hidden="true">↓</span></button>
+      {%- for f in docs -%}
+        {%- assign name = f.alt | default: f.url | split: '?' | first | split: '/' | last -%}
+        <a class="dl" href="{{ f.url }}" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H5zM19 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg><span><b>{{ name | escape }}</b><span>{{ f.url | split: '?' | first | split: '.' | last | upcase }}</span></span><span class="dl-go" aria-hidden="true">↓</span></a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Produk: unduhan", "class": "nera-product-downloads", "settings": [] }
+{% endschema %}

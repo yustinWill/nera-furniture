@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "nera-room-set", "settings": {} }
+  },
+  "order": ["main"]
+}

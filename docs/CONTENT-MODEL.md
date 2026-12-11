@@ -1,4 +1,4 @@
-# Nera — content model (draft v1, 2026-12-11)
+# Nera — content model (draft v2, 2026-12-11)
 
 The contract between the theme and the admin: every piece of prototype data (`proto/app.js`) and
 where it lives in Shopify. `docs/ADMIN-GUIDE.md` (how staff edit it) and `theme/` (the Liquid that
@@ -39,7 +39,7 @@ Rules:
 | `story[]` | `custom.story` | list.metaobject_reference → `story_step` | the scroll story; empty = section hidden |
 | `size` | `custom.size_note` | multi_line_text | the sentence beside the size drawing |
 | `specs[]` | `custom.specs` | multi_line_text, one `Label: nilai` per line | split on the first colon |
-| `docs[]` | `custom.documents` | list.file_reference (PDF) | label = the file's alt text, else its file name |
+| `docs[]` | `custom.documents` | list.file_reference (PDF) | label = the file's alt text, else its file name; the file type shown comes from the URL extension |
 | `quote` | `custom.quote_first` | boolean | "Minta penawaran" becomes the main button |
 
 **Variant metafields** (only when the size changes the footprint): `custom.width_cm`, `custom.depth_cm`
@@ -49,7 +49,7 @@ Rules:
 
 | What | Shopify | Fields |
 |---|---|---|
-| Series (Lumo, Orbe, Sola, Arka) — `SERIES[]` | manual collection, template `collection.series` | title, description = story, image = hero; `custom.tagline` (single_line_text), `custom.lead_product` (product_reference), `custom.gallery` (list.file_reference, images; 1, 2, 3 or 6 are used) |
+| Series (Lumo, Orbe, Sola, Arka) — `SERIES[]` | manual collection, template `collection.series` (**required**: the theme finds series by this template, for "Koleksi lainnya" and "Dari koleksi") | title, description = story, image = hero; `custom.tagline` (single_line_text), `custom.lead_product` (product_reference), `custom.gallery` (list.file_reference, images; 1, 2, 3 or 6 are used) |
 | Spaces (Area kerja, Ruang rapat, Ruang eksekutif, Lobi & lounge) — `SPACES`, `SPACE_LINE` | automated collection: product tag equals `ruang:…` | title, description = the one-line intro, image = hero |
 | Category (Kursi, Meja, Penyimpanan, Aksesori) | automated collection on `custom.kind` ⚠ (else on product type) | title, image |
 | Filters on the shop page | **Search & Discovery** app (Shopify's own, free) | filters on price, Warna, `custom.width_cm`, `custom.height_adjustable` ⚠ |
@@ -59,7 +59,7 @@ Rules:
 | Definition | Fields | Used by |
 |---|---|---|
 | `story_step` | `image` (file, image), `heading` (single_line_text), `text` (multi_line_text) | product scroll story |
-| `room_set` — `SETS[]` | `name`, `room_type` (choices `workstation meeting executive reception home`), `photo` (file), `gallery` (list.file), `story` (multi_line_text), `width_cm`, `depth_cm` (number_integer), `plan` (json: `[["handle", x, y, rotation], …]`, cm, rotation 0–3), `extras` (json: `[["handle", qty], …]`, items not drawn on the plan) | Inspirasi gallery, room pages (metaobject **web pages**, template `metaobject/room_set`), "Beli satu set" |
+| `room_set` — `SETS[]` | `name`, `room_type` (choices `workstation meeting executive reception home`), `photo` (file), `gallery` (list.file), `story` (multi_line_text), `width_cm`, `depth_cm` (number_integer), `plan` (json: `[["handle", x, y, rotation], …]`, cm, rotation 0–3), `extras` (json: `[["handle", qty], …]`, items not drawn on the plan) | Inspirasi gallery, room pages (metaobject **web pages**, URL handle `ruang` ⚠, template `metaobject/room_set`), "Beli satu set" |
 
 `plan` is not typed by hand. It is copied out of the room planner (see ADMIN-GUIDE §6; the
 "Salin denah" button is not built yet).
@@ -71,23 +71,23 @@ Section settings and blocks: things staff change, but which are not per-product 
 | Where | Section | Settings / blocks |
 |---|---|---|
 | every page | `nera-announcement` | text, link; empty = bar hidden |
-| every page | `nera-header` | menu = Navigation menu `main-menu`; blocks `mega-card` (label, title, link) for Rekomendasi Produk and Perencana ruang; logo |
+| every page | `nera-header` | menu = Navigation menu `main-menu`; blocks `mega-card` (menu_item = which top menu it appears under, label, title, optional text, link) for Rekomendasi Produk and Perencana ruang; logo |
 | every page | `nera-footer` | menus, contact text, social links |
-| home | `nera-hero` | image, heading, text, button |
+| home | `nera-hero` | image, optional eyebrow (large series name), heading, text, button label, link |
 | home | `nera-series-grid` | collections (list), heading |
-| home | `nera-reco-band` | label, heading, text, button label; blocks `step` (text) |
+| home | `nera-reco-band` | label, heading, text, button label, page (button target), duration ("± 1 menit"); blocks `step` (text) |
 | home | `nera-spaces` | collections (list), heading |
 | home | `nera-room-sets` | metaobjects `room_set` (list), heading |
-| home | `nera-b2b-band`, `nera-warranty-band` | heading, text, image, button |
-| product | `nera-product-main`, `nera-product-story`, `nera-product-features`, `nera-product-size`, `nera-product-specs`, `nera-product-downloads`, `nera-product-3d` | order and visibility only; content comes from §1 |
+| home | `nera-b2b-band`, `nera-warranty-band` | heading, text, image, button label, link |
+| product | `nera-product-main`, `nera-product-gallery`, `nera-product-story`, `nera-product-features`, `nera-product-size`, `nera-product-specs`, `nera-product-downloads`, `nera-product-3d`, `nera-product-related` | order and visibility; content comes from §1. Also: `nera-product-main` setting `finder_page` (target of "Cari set yang pas"); `nera-product-specs` blocks `accordion` (title, rich text) for "Pengiriman & instalasi" and "Garansi"; `nera-product-related` heading ("Dari koleksi …" + "Produk lain"); `nera-product-gallery` hides under 2 photos |
 | collection | `nera-collection-hero`, `nera-collection-grid` | products per row, sort shown |
 | series collection | `nera-series-page` | heading of "Koleksi lainnya" |
 | room page | `nera-room-set` | button labels |
 | page `rekomendasi` | `nera-finder` | intro text, result button labels |
 | page `perencana` | `nera-planner` | blocks `template` (label, width_cm, depth_cm, items: one `handle × jumlah` per line) |
-| page `b2b` | `nera-b2b-form` | blocks `field` (label, type text/email/tel/select/checkbox/textarea, options, required) — decided 2026-12-11 |
-| page `garansi` | `nera-warranty` | heading, text, warranty system URL |
-| theme settings | `config/settings_schema.json` | colours, fonts, style preset (hangat / okamura) |
+| page `b2b` | `nera-b2b-form` | heading, text, image, submit and thank-you texts; blocks `field` (label, type text/email/tel/select/checkbox/textarea, options, required) — decided 2026-12-11. An email field always posts as `contact[email]` (Shopify needs it); a hidden `contact[Lampiran]` carries the cart / room plan; the message is tagged `b2b-konsultasi` |
+| page `garansi` | `nera-warranty` | heading, text, warranty system URL; blocks `faq` (question, answer) |
+| theme settings | `config/settings_schema.json` | colours, fonts, style preset (hangat / okamura), `b2b_page` (target of every "Minta penawaran" link) |
 
 ## 5. Stays in code (not editable from the admin)
 
@@ -97,3 +97,8 @@ Changing these needs a developer. They are logic, not content:
 - Planner: drawing, dragging, clearance in front of desks and lounge chairs (`FRONT`: 90 / 45 cm).
 - Size drawing on the product page.
 - Checkout: Shopify's own (logo and colours only below Plus). Payment = Xendit app, shipping rates = Biteship app.
+
+## 6. Not built (no contract entry yet)
+
+- Product lookbook ("Di berbagai ruang").
+- Planner "Salin denah" button (copies a layout into `room_set.plan`).

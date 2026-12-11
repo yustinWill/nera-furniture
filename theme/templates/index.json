@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "hero": { "type": "nera-hero", "settings": { "button": "Lihat koleksi", "link": "#koleksi" } },
+    "series": { "type": "nera-series-grid", "settings": {} },
+    "reco": {
+      "type": "nera-reco-band",
+      "blocks": {
+        "s1": { "type": "step", "settings": { "text": "Apa yang dicari" } },
+        "s2": { "type": "step", "settings": { "text": "Tinggi badan" } },
+        "s3": { "type": "step", "settings": { "text": "Jam kerja per hari" } },
+        "s4": { "type": "step", "settings": { "text": "Isi meja" } },
+        "s5": { "type": "step", "settings": { "text": "Gaya kursi" } }
+      },
+      "block_order": ["s1", "s2", "s3", "s4", "s5"],
+      "settings": { "text": "Jawab 5 pertanyaan singkat. Kami sarankan set meja dan kursi sesuai tinggi badan, jam kerja dan isi meja Anda, lengkap dengan tinggi duduk dan tinggi meja yang ideal." }
+    },
+    "spaces": { "type": "nera-spaces", "settings": {} },
+    "rooms": { "type": "nera-room-sets", "settings": {} },
+    "b2b": { "type": "nera-b2b-band", "settings": { "text": "Dari satu ruang rapat sampai satu lantai penuh: kami bantu memilih, menata dan mengirim furnitur untuk tim Anda.", "link": "/pages/b2b#form" } },
+    "warranty": { "type": "nera-warranty-band", "settings": {} }
+  },
+  "order": ["hero", "series", "reco", "spaces", "rooms", "b2b", "warranty"]
+}

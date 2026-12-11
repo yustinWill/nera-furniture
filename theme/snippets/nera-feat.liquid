@@ -1,0 +1,4 @@
+<article class="feat{% unless img %} no-img{% endunless %}">
+  {%- if img %}{{ img | image_url: width: 2400 | image_tag: widths: '800,1600,2400', sizes: '100vw', loading: 'lazy', alt: '' }}{% endif -%}
+  <div class="wrap feat-copy"><h2>{{ title | escape }}</h2><p>{{ text | escape }}</p><a class="link" href="#spesifikasi">Lihat spesifikasi</a></div>
+</article>

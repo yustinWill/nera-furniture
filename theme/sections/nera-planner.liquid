@@ -1,0 +1,54 @@
+{%- comment -%}
+  Perencana ruang (page "perencana"). Drawing, dragging and clearance stay in code (CONTENT-MODEL §5,
+  assets/nera-tools.js). Blocks "template" = starting layouts: label, width_cm, depth_cm, items (one
+  "handle × jumlah" per line). Every product with a width and a kind other than lamp can be placed.
+  ⚠ paginate by 250 reads the first 250 products of the shop.
+{%- endcomment -%}
+{%- paginate collections.all.products by 250 -%}
+  {%- for p in collections.all.products -%}
+    {%- assign m = p.metafields.custom -%}
+    {%- if m.width_cm != blank and m.kind.value != 'lamp' %}<script type="application/json" data-nera-product>{% render 'nera-product-json', p: p %}</script>{% endif -%}
+  {%- endfor -%}
+{%- endpaginate -%}
+<script type="application/json" id="planner-templates">[
+  {%- for block in section.blocks -%}
+    {%- capture items -%}
+      {%- assign lines = block.settings.items | newline_to_br | split: '<br />' -%}
+      {%- for line in lines -%}
+        {%- assign parts = line | replace: ' x ', '×' | replace: ' X ', '×' | split: '×' -%}
+        {%- assign h = parts[0] | strip -%}
+        {%- assign q = parts[1] | strip | plus: 0 | at_least: 1 -%}
+        {%- if h != blank %}{% for i in (1..q) %}{{ h | json }},{% endfor %}{% endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    [{{ block.settings.label | json }},{{ block.settings.width_cm }},{{ block.settings.depth_cm }},[{{ items | split: ',' | join: ',' }}]]{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+]</script>
+<div class="wrap section" style="padding-top:24px">
+  <div class="head-row" style="margin-bottom:20px"><div><h1 style="font-size:clamp(30px,3.2vw,42px);margin:0 0 6px">{{ section.settings.heading | escape }}</h1>
+    {%- if section.settings.text != blank %}<p class="muted" style="max-width:60ch">{{ section.settings.text | escape }}</p>{% endif %}</div></div>
+  <div id="planner" data-b2b="{{ settings.b2b_page.url | default: '/pages/b2b' }}"></div>
+</div>
+
+{% schema %}
+{
+  "name": "Perencana ruang",
+  "class": "nera-planner",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Judul", "default": "Rencanakan ruangan Anda." },
+    { "type": "text", "id": "text", "label": "Teks", "default": "Atur meja dan kursi di denah ruangan Anda, lalu kirim ke tim Nera." }
+  ],
+  "blocks": [
+    {
+      "type": "template",
+      "name": "Templat denah",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Nama", "default": "Satu workstation" },
+        { "type": "number", "id": "width_cm", "label": "Lebar ruang (cm)", "default": 300 },
+        { "type": "number", "id": "depth_cm", "label": "Kedalaman ruang (cm)", "default": 250 },
+        { "type": "textarea", "id": "items", "label": "Isi", "info": "Satu baris per produk: handle × jumlah, mis. meja-elektrik-dual × 1" }
+      ]
+    }
+  ]
+}
+{% endschema %}

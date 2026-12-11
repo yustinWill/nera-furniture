@@ -1,0 +1,16 @@
+<div class="wrap section">
+  <h1 style="font-size:clamp(36px,5vw,64px)">{% if search.terms != blank %}Hasil untuk “{{ search.terms | escape }}”{% else %}{{ 'general.search.title' | t }}{% endif %}</h1>
+  <form action="{{ routes.search_url }}" class="form" role="search"><input type="search" name="q" value="{{ search.terms | escape }}" aria-label="{{ 'general.search.title' | t }}"><input type="hidden" name="type" value="product"></form>
+  {%- paginate search.results by 24 -%}
+    {%- if search.performed and search.results_count == 0 %}<p>{{ 'general.search.none' | t }}</p>{% endif -%}
+    <div class="grid" style="margin-top:32px">
+      {%- for item in search.results -%}
+        {%- if item.object_type == 'product' %}{% render 'nera-card', product: item, sizes: '(max-width: 760px) 50vw, 25vw' %}{% endif -%}
+      {%- endfor -%}
+    </div>
+    {%- if paginate.next %}<p><a class="link" href="{{ paginate.next.url }}">Berikutnya →</a></p>{% endif -%}
+  {%- endpaginate -%}
+</div>
+{% schema %}
+{ "name": "Pencarian", "settings": [] }
+{% endschema %}

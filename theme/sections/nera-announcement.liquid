@@ -1,0 +1,23 @@
+{%- comment -%} CONTENT-MODEL §4: text + link; empty text = bar hidden. {%- endcomment -%}
+{%- if section.settings.text != blank -%}
+  <div class="utility"><div class="wrap">
+    {%- if section.settings.link != blank -%}
+      <a class="promo" href="{{ section.settings.link }}">{{ section.settings.text | escape }}</a>
+    {%- else -%}
+      <span class="promo">{{ section.settings.text | escape }}</span>
+    {%- endif -%}
+    {%- if section.settings.service != blank %}<span>{{ section.settings.service }}</span>{% endif -%}
+  </div></div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Pengumuman",
+  "class": "nera-announcement",
+  "settings": [
+    { "type": "text", "id": "text", "label": "Teks", "info": "Kosong = bar disembunyikan." },
+    { "type": "url", "id": "link", "label": "Tautan" },
+    { "type": "inline_richtext", "id": "service", "label": "Kontak layanan (kanan)" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,12 @@
+{%- comment -%} kind (custom.kind) → label. Same table as KIND_LABEL in proto/app.js. {%- endcomment -%}
+{%- case kind -%}
+  {%- when 'task' -%}Kursi kerja
+  {%- when 'exec' -%}Kursi eksekutif
+  {%- when 'meeting' -%}Kursi rapat
+  {%- when 'lounge' -%}Kursi lounge
+  {%- when 'desk' -%}Meja kerja
+  {%- when 'table' -%}Meja rapat
+  {%- when 'coffee' -%}Meja kopi
+  {%- when 'storage' -%}Penyimpanan
+  {%- when 'lamp' -%}Lampu kerja
+{%- endcase -%}

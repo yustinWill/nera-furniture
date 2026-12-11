@@ -1,0 +1,48 @@
+{%- comment -%} CONTENT-MODEL §4: menus (one block each), contact text, social links. {%- endcomment -%}
+<footer class="site">
+  <div class="wrap cols">
+    <div>
+      <a class="wordmark" href="{{ routes.root_url }}">{{ shop.name | upcase }}</a>
+      {%- if section.settings.contact != blank %}<div style="margin-top:16px;max-width:34ch">{{ section.settings.contact }}</div>{% endif -%}
+      {%- liquid
+        assign socials = 'instagram,tiktok,youtube,linkedin' | split: ','
+      -%}
+      <p>
+        {%- for s in socials -%}
+          {%- assign key = 'social_' | append: s -%}
+          {%- if section.settings[key] != blank %}<a href="{{ section.settings[key] }}" rel="noopener" target="_blank">{{ s | capitalize }}</a>{% unless forloop.last %} · {% endunless %}{% endif -%}
+        {%- endfor -%}
+      </p>
+    </div>
+    {%- for block in section.blocks -%}
+      {%- if block.settings.menu != blank -%}
+        <div {{ block.shopify_attributes }}><h4>{{ block.settings.menu.title | escape }}</h4>
+          <ul>{% for link in block.settings.menu.links %}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{% endfor %}</ul>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="Kembali ke atas"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "nera-footer",
+  "settings": [
+    { "type": "richtext", "id": "contact", "label": "Kontak & alamat" },
+    { "type": "url", "id": "social_instagram", "label": "Instagram" },
+    { "type": "url", "id": "social_tiktok", "label": "TikTok" },
+    { "type": "url", "id": "social_youtube", "label": "YouTube" },
+    { "type": "url", "id": "social_linkedin", "label": "LinkedIn" }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu",
+      "limit": 6,
+      "settings": [{ "type": "link_list", "id": "menu", "label": "Menu" }]
+    }
+  ]
+}
+{% endschema %}

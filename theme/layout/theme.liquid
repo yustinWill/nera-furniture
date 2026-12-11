@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" data-gaya="{{ settings.style_preset }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+  <title>{{ page_title }}{% unless page_title contains shop.name %} — {{ shop.name }}{% endunless %}</title>
+  {%- if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+  {%- if settings.favicon %}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64 }}">{% endif %}
+  {% render 'nera-meta-tags' %}
+
+  {{ settings.type_heading_font | font_face: font_display: 'swap' }}
+  {{ settings.type_body_font | font_face: font_display: 'swap' }}
+  <style>
+    :root {
+      --bg: {{ settings.color_bg }}; --surface: {{ settings.color_surface }}; --ink: {{ settings.color_ink }};
+      --muted: {{ settings.color_muted }}; --line: {{ settings.color_line }}; --accent: {{ settings.color_accent }};
+      --dark: {{ settings.color_dark }}; --cta: {{ settings.color_cta }};
+      --serif: {{ settings.type_heading_font.family }}, {{ settings.type_heading_font.fallback_families }};
+      --sans: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+    }
+  </style>
+  {{ 'nera.css' | asset_url | stylesheet_tag }}
+  <script>
+    document.documentElement.classList.add("js");
+    window.NERA = {
+      routes: { cart: {{ routes.cart_url | json }}, add: {{ routes.cart_add_url | json }}, change: {{ routes.cart_change_url | json }}, suggest: {{ routes.predictive_search_url | json }}, b2b: {{ settings.b2b_page.url | default: '/pages/b2b' | json }} },
+      tools: {{ 'nera-tools.js' | asset_url | json }}
+    };
+  </script>
+  <script src="{{ 'nera.js' | asset_url }}" defer></script>
+  {{ content_for_header }}
+</head>
+<body data-template="{{ template.name }}{% if template.suffix %}.{{ template.suffix }}{% endif %}">
+  <a class="sr-only" href="#main">Langsung ke konten</a>
+  {% sections 'header-group' %}
+  <main id="main">
+    {{ content_for_layout }}
+  </main>
+  {% sections 'footer-group' %}
+  {% render 'nera-overlays' %}
+  {%- comment -%} the cart's products, for the room plan beside the cart (nera-tools.js) {%- endcomment -%}
+  {%- for item in cart.items %}<script type="application/json" data-nera-product>{% render 'nera-product-json', p: item.product %}</script>{% endfor -%}
+</body>
+</html>

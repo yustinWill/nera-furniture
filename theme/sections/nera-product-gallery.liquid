@@ -1,0 +1,23 @@
+{%- comment -%}
+  NOT in CONTENT-MODEL §4 (proposed addition): the prototype's photo gallery, one large + two supporting photos,
+  the rest open in the viewer. Fewer than 2 photos = not rendered (the buy box already shows the one).
+{%- endcomment -%}
+{%- assign n = product.images.size -%}
+{%- if n > 1 -%}
+  {%- assign used = n | at_most: 3 -%}
+  <section class="p-gallery g{{ used }}" id="galeri" aria-label="Galeri" data-lb="produk" data-nav="Galeri">
+    {%- for image in product.images -%}
+      {%- case forloop.index -%}
+        {%- when 1 -%}<figure class="g-a">{{ image | image_url: width: 1600 | image_tag: widths: '600,1200,1600', sizes: '(max-width: 900px) 100vw, 62vw', loading: 'lazy', alt: image.alt }}</figure>
+        {%- when 2 -%}<figure class="g-b">{{ image | image_url: width: 1200 | image_tag: widths: '600,1200', sizes: '(max-width: 900px) 100vw, 38vw', loading: 'lazy', alt: image.alt }}</figure>
+        {%- when 3 -%}<figure class="g-c">{{ image | image_url: width: 1200 | image_tag: widths: '600,1200', sizes: '(max-width: 900px) 100vw, 38vw', loading: 'lazy', alt: image.alt }}{% if n > 3 %}<button type="button" class="g-all">Lihat semua {{ n }} foto</button>{% endif %}</figure>
+        {%- else -%}<figure hidden>{{ image | image_url: width: 1600 | image_tag: loading: 'lazy', alt: image.alt }}</figure>
+      {%- endcase -%}
+    {%- endfor -%}
+  </section>
+  <p class="g-count" aria-hidden="true"></p>
+{%- endif -%}
+
+{% schema %}
+{ "name": "Produk: galeri", "class": "nera-product-gallery", "settings": [] }
+{% endschema %}

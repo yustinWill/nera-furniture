@@ -1,0 +1,23 @@
+{%- comment -%} Home: space tiles. CONTENT-MODEL §4: collections (list), heading. Photo = the collection image. {%- endcomment -%}
+<section class="section" id="ruang">
+  <div class="wrap">
+    <div class="head-row"><div><h2>{{ section.settings.heading | escape }}</h2></div><a class="link" href="{{ routes.all_products_collection_url }}">Semua produk</a></div>
+    <div class="cats spaces">
+      {%- for c in section.settings.collections -%}
+        <a class="tile photo" href="{{ c.url }}">{% if c.image %}{{ c.image | image_url: width: 900 | image_tag: widths: '450,900', sizes: '(max-width: 760px) 50vw, 25vw', loading: 'lazy', alt: '' }}{% endif %}<div class="cap"><h3>{{ c.title | escape }}</h3></div></a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Ruang",
+  "class": "nera-spaces",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Judul", "default": "Mulai dari ruang yang ingin Anda ubah." },
+    { "type": "collection_list", "id": "collections", "label": "Koleksi ruang", "limit": 8 }
+  ],
+  "presets": [{ "name": "Ruang" }]
+}
+{% endschema %}

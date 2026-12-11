@@ -1,0 +1,23 @@
+{%- comment -%} Cart page: the no-JS fallback of the cart drawer. Checkout stays Shopify's. {%- endcomment -%}
+<div class="wrap section">
+  <h1 style="font-size:clamp(36px,5vw,64px)">{{ 'general.cart.title' | t }}</h1>
+  {%- if cart.item_count == 0 -%}
+    <p class="muted">{{ 'general.cart.empty' | t }}</p><a class="link" href="{{ routes.all_products_collection_url }}">Lihat produk</a>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post">
+      {%- for item in cart.items -%}
+        <div class="mini">
+          <a href="{{ item.url }}" class="mini-img" tabindex="-1">{% if item.image %}{{ item.image | image_url: width: 160 | image_tag: alt: '' }}{% endif %}</a>
+          <div class="mini-txt"><a class="mini-name" href="{{ item.url }}">{{ item.product.title | escape }}</a>{% unless item.product.has_only_default_variant %}<span class="muted small">{{ item.variant.title | escape }}</span>{% endunless %}<span class="small">{{ item.final_price | money_without_trailing_zeros }} / unit</span></div>
+          <div class="mini-act"><input type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="Jumlah {{ item.product.title | escape }}" style="width:5em"><a class="link-btn" href="{{ item.url_to_remove }}">Hapus</a></div>
+        </div>
+      {%- endfor -%}
+      <p style="margin-top:24px"><b>Subtotal {{ cart.total_price | money_without_trailing_zeros }}</b></p>
+      <p class="muted small">{{ 'general.cart.shipping_note' | t }}</p>
+      <div class="cta"><button class="btn ghost" type="submit" name="update">Perbarui</button><button class="btn" type="submit" name="checkout">{{ 'general.cart.checkout' | t }}</button></div>
+    </form>
+  {%- endif -%}
+</div>
+{% schema %}
+{ "name": "Keranjang", "settings": [] }
+{% endschema %}

@@ -1,0 +1,75 @@
+{%- comment -%}
+  Size drawing (CONTENT-MODEL §5: stays in code). Top view = custom.width_cm × depth_cm; side view = height
+  (dashed = the top of the range when height_adjustable). custom.size_note sits beside it.
+  "Muat di ruangan Anda?" checks the footprint plus the clearance in front (desk 90 cm, lounge 45 cm, FRONT in
+  proto/app.js). No width/depth = not rendered.
+{%- endcomment -%}
+{%- liquid
+  assign m = product.metafields.custom
+  assign w = m.width_cm.value
+  assign d = m.depth_cm.value
+  assign lo = m.height_min_cm.value | default: 0
+  assign hi = m.height_max_cm.value | default: lo
+-%}
+{%- if w != blank and d != blank -%}
+  {%- liquid
+    assign big = w | at_least: d | at_least: hi
+    assign fs = big | divided_by: 14 | at_least: 6
+    assign pad = fs | times: 3
+    assign pad2 = pad | times: 2
+    assign vw = w | plus: pad2
+    assign vd = d | plus: pad2
+    assign vh = hi | plus: pad2
+    assign half_w = w | divided_by: 2.0
+    assign half_d = d | divided_by: 2.0
+    assign label_y = fs | times: -0.8
+    assign front = 0
+    case m.kind.value
+      when 'desk'
+        assign front = 90
+      when 'lounge'
+        assign front = 45
+    endcase
+  -%}
+  <section class="section p-size" id="ukuran" data-nav="Ukuran">
+    <div class="wrap p-size-grid">
+      <div>
+        <h2>Ukuran</h2>
+        {%- if m.size_note != blank %}<p class="muted">{{ m.size_note.value | escape | newline_to_br }}</p>{% endif -%}
+        <form class="form p-fit" data-w="{{ w }}" data-d="{{ d }}" data-front="{{ front }}">
+          <p class="label">Muat di ruangan Anda?</p>
+          <div class="row">
+            <label class="field"><span>Lebar ruang (cm)</span><input type="number" name="rw" min="50" max="3000" inputmode="numeric"></label>
+            <label class="field"><span>Kedalaman ruang (cm)</span><input type="number" name="rd" min="50" max="3000" inputmode="numeric"></label>
+          </div>
+          <p class="verdict" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+      <div class="p-size-draw">
+        <figure>
+          <svg viewBox="-{{ pad }} -{{ pad }} {{ vw }} {{ vd }}" role="img" aria-label="Tampak atas {{ w }} × {{ d }} cm">
+            <rect class="sz-body" width="{{ w }}" height="{{ d }}"/>
+            <text x="{{ half_w }}" y="{{ label_y }}" font-size="{{ fs }}" text-anchor="middle">{{ w }} cm</text>
+            <text transform="translate({{ label_y }} {{ half_d }}) rotate(-90)" font-size="{{ fs }}" text-anchor="middle">{{ d }} cm</text>
+          </svg>
+          <figcaption class="muted small">Tampak atas</figcaption>
+        </figure>
+        {%- if hi > 0 -%}
+          <figure>
+            <svg viewBox="-{{ pad }} -{{ hi | plus: pad }} {{ vw }} {{ vh }}" role="img" aria-label="Tampak depan, tinggi {% if lo == hi %}{{ lo }}{% else %}{{ lo }}–{{ hi }}{% endif %} cm">
+              <path class="sz-floor" d="M-{{ pad }} 0H{{ w | plus: pad }}"/>
+              {%- if hi != lo %}<rect class="sz-range" y="-{{ hi }}" width="{{ w }}" height="{{ hi }}"/>{% endif -%}
+              <rect class="sz-body" y="-{{ lo }}" width="{{ w }}" height="{{ lo }}"/>
+              <text x="{{ half_w }}" y="-{{ hi | plus: fs }}" font-size="{{ fs }}" text-anchor="middle">{% if lo == hi %}{{ lo }}{% else %}{{ lo }}–{{ hi }}{% endif %} cm</text>
+            </svg>
+            <figcaption class="muted small">Tampak depan{% if m.height_adjustable.value %}, garis putus = tinggi maksimal{% endif %}</figcaption>
+          </figure>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{ "name": "Produk: ukuran", "class": "nera-product-size", "settings": [] }
+{% endschema %}

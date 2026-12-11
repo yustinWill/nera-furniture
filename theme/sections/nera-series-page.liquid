@@ -1,0 +1,89 @@
+{%- comment -%}
+  Series collection (koleksi() in proto/app.js). CONTENT-MODEL §2: title, description = story, image = hero;
+  custom.tagline, custom.lead_product, custom.gallery (1, 2, 3 or 6 images are used). No hero image = the lead
+  product's third photo. No gallery = the product photos the cards do not use, captioned with the product.
+  "Koleksi lainnya" = every other collection on template collection.series.
+{%- endcomment -%}
+{%- liquid
+  assign m = collection.metafields.custom
+  assign lead = m.lead_product.value | default: collection.products.first
+  assign hero = collection.image | default: lead.images[2] | default: lead.featured_image
+  assign tag = m.tagline.value | default: lead.metafields.custom.tagline.value
+  assign gal = m.gallery.value
+-%}
+<section class="series-row k-hero">
+  {%- if hero %}{{ hero | image_url: width: 2400 | image_tag: widths: '800,1600,2400', sizes: '100vw', fetchpriority: 'high', loading: 'eager', alt: collection.title }}{% endif -%}
+  <span class="series-cap"><h1 class="series-name">{{ collection.title | upcase | escape }}</h1>
+    {%- if tag != blank %}<span class="series-tag">{{ tag | escape }}</span>{% endif -%}
+    <span class="series-meta"><span>{{ collection.products_count }} produk</span></span></span>
+  <a class="p-cue" href="#k-story">Lihat koleksi</a>
+</section>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{{ routes.root_url }}">Beranda</a></li><li aria-current="page">{{ collection.title | escape }}</li></ol></nav>
+  {%- if collection.description != blank %}<div class="p-statement" id="k-story">{{ collection.description }}</div>{% endif -%}
+  {%- if gal != blank -%}
+    {%- liquid
+      assign n = gal.size
+      if n >= 6
+        assign n = 6
+      elsif n >= 3
+        assign n = 3
+      endif
+    -%}
+    <div class="rm-gal" data-n="{{ n }}" data-lb="koleksi">
+      {%- for img in gal limit: n -%}
+        <figure>{{ img | image_url: width: 1400 | image_tag: widths: '600,900,1400', sizes: '(max-width: 760px) 100vw, 50vw', loading: 'lazy', alt: img.alt | default: collection.title }}</figure>
+      {%- endfor -%}
+    </div>
+  {%- else -%}
+    {%- liquid
+      assign count = 0
+      for p in collection.products limit: 6
+        for img in p.images offset: 2 limit: 2
+          assign count = count | plus: 1
+        endfor
+      endfor
+      assign n = count
+      if n >= 6
+        assign n = 6
+      elsif n >= 3
+        assign n = 3
+      endif
+      assign k = 0
+    -%}
+    {%- if n > 0 -%}
+      <div class="rm-gal" data-n="{{ n }}" data-lb="koleksi">
+        {%- for p in collection.products limit: 6 -%}
+          {%- for img in p.images offset: 2 limit: 2 -%}
+            {%- if k < n %}<figure data-cap="{{ p.title | escape }}" data-href="{{ p.url }}">{{ img | image_url: width: 1400 | image_tag: widths: '600,900,1400', sizes: '(max-width: 760px) 100vw, 50vw', loading: 'lazy', alt: p.title }}</figure>{% assign k = k | plus: 1 %}{% endif -%}
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+  <section class="k-products"><h2>Dalam koleksi ini</h2>
+    <div class="grid k-grid" style="--n:{{ collection.products_count | at_most: 4 }}">
+      {%- for p in collection.products limit: 24 %}{% render 'nera-card', product: p, sizes: '(max-width: 760px) 50vw, 25vw' %}{% endfor -%}
+    </div>
+  </section>
+</div>
+<section class="wrap rm-more-wrap"><h2>{{ section.settings.more_heading | escape }}</h2>
+  <div class="rm-more">
+    {%- for c in collections -%}
+      {%- if c.template_suffix == 'series' and c.id != collection.id -%}
+        {%- assign l = c.metafields.custom.lead_product.value | default: c.products.first -%}
+        {%- assign im = c.image | default: l.images[2] | default: l.featured_image -%}
+        <a href="{{ c.url }}">{% if im %}{{ im | image_url: width: 900 | image_tag: widths: '450,900', sizes: '(max-width: 760px) 100vw, 33vw', loading: 'lazy', alt: c.title }}{% endif %}<span>{{ c.title | escape }}</span></a>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  <a class="link" href="{{ routes.all_products_collection_url }}">Semua produk</a>
+</section>
+
+{% schema %}
+{
+  "name": "Koleksi seri",
+  "class": "nera-series-page",
+  "settings": [{ "type": "text", "id": "more_heading", "label": "Judul \"Koleksi lainnya\"", "default": "Koleksi lainnya" }]
+}
+{% endschema %}

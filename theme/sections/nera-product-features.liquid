@@ -1,0 +1,39 @@
+{%- comment -%}
+  Feature rows (proto/app.js "feats"): a size/height line, then the colours. Text is derived from §1 data;
+  photos are the product photos the gallery does not show (4th and 5th). A row with no photo and nothing but
+  the size is left out; no rows = not rendered.
+{%- endcomment -%}
+{%- liquid
+  assign m = product.metafields.custom
+  assign kind = m.kind.value
+  assign lo = m.height_min_cm.value
+  assign hi = m.height_max_cm.value | default: lo
+  assign spare1 = product.images[3]
+  assign spare2 = product.images[4]
+  assign colours = product.options_by_name['Warna'].values
+-%}
+{%- capture out -%}
+  {%- if m.height_adjustable.value -%}
+    {%- capture t %}Dari {{ lo }} sampai {{ hi }} cm.{% endcapture -%}
+    {%- render 'nera-feat', img: spare1, title: t, text: 'Rentang tinggi yang mencakup posisi duduk dan berdiri.' -%}
+  {%- elsif m.user_height_min_cm != blank -%}
+    {%- capture t %}Dudukan {% if lo == hi %}{{ lo }}{% else %}{{ lo }}–{{ hi }}{% endif %} cm.{% endcapture -%}
+    {%- capture d %}Dirancang untuk pengguna dengan tinggi {{ m.user_height_min_cm.value }}–{{ m.user_height_max_cm.value }} cm.{% endcapture -%}
+    {%- render 'nera-feat', img: spare1, title: t, text: d -%}
+  {%- elsif m.size_note != blank or spare1 -%}
+    {%- capture t %}{% if kind == 'lamp' %}{{ lo }}–{{ hi }} cm.{% else %}{{ m.width_cm.value }} × {{ m.depth_cm.value }} cm.{% endif %}{% endcapture -%}
+    {%- capture d %}{{ m.size_note.value | default: 'Ukuran lengkap ada di spesifikasi.' }}{% endcapture -%}
+    {%- render 'nera-feat', img: spare1, title: t, text: d -%}
+  {%- endif -%}
+  {%- if colours.size > 1 -%}
+    {%- capture d %}Tersedia dalam {% for c in colours %}{% if forloop.last %} dan {% elsif forloop.index > 1 %}, {% endif %}{{ c | downcase }}{% endfor %}. Detail yang sama di setiap pilihan, sehingga satu lantai kantor tetap terlihat utuh, hari ini dan saat tim Anda bertambah.{% endcapture -%}
+    {%- render 'nera-feat', img: spare2, title: 'Warna yang tenang, untuk ruang mana pun.', text: d -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- if out != blank -%}
+  <section id="fitur" class="p-features" data-nav="Fitur">{{ out }}</section>
+{%- endif -%}
+
+{% schema %}
+{ "name": "Produk: fitur", "class": "nera-product-features", "settings": [] }
+{% endschema %}

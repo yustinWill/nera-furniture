@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "nera-series-page", "settings": { "more_heading": "Koleksi lainnya" } }
+  },
+  "order": ["main"]
+}

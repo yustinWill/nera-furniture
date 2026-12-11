@@ -1,0 +1,103 @@
+{%- comment -%}
+  CONTENT-MODEL §4: menu = Navigation menu (default main-menu); blocks mega-card (label, title, link); logo.
+  A top-level menu item with child links opens a mega panel; a child with its own children becomes a column.
+  A mega-card shows in the panel of the top-level item whose title equals its "menu_item" setting.
+{%- endcomment -%}
+{%- assign menu = section.settings.menu | default: linklists['main-menu'] -%}
+<header class="site-header" id="site-header">
+  <div class="wrap bar">
+    <a class="wordmark" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} — beranda">
+      {%- if section.settings.logo -%}
+        {{ section.settings.logo | image_url: width: 320 | image_tag: height: 28, width: section.settings.logo.width, alt: shop.name, style: 'height:28px;width:auto' }}
+      {%- else -%}
+        {{ shop.name | upcase }}
+      {%- endif -%}
+    </a>
+    <nav class="mainnav" aria-label="Utama">
+      {%- for link in menu.links -%}
+        {%- if link.links.size > 0 -%}
+          <div class="mm"><button type="button" aria-expanded="false" aria-controls="mm-{{ forloop.index }}">{{ link.title | escape }}</button>
+            <div class="mega" id="mm-{{ forloop.index }}" hidden><div class="wrap">
+              <a class="mega-title" href="{{ link.url }}">{{ link.title | escape }} →</a>
+              <div class="mega-cols">
+                {%- for child in link.links -%}
+                  {%- if child.links.size > 0 -%}
+                    <div><a class="mega-h" href="{{ child.url }}">{{ child.title | escape }}</a>
+                      {%- for g in child.links %}<a href="{{ g.url }}">{{ g.title | escape }}</a>{% endfor -%}
+                    </div>
+                  {%- endif -%}
+                {%- endfor -%}
+                <div>
+                  {%- for child in link.links -%}
+                    {%- if child.links.size == 0 %}<a href="{{ child.url }}">{{ child.title | escape }}</a>{% endif -%}
+                  {%- endfor -%}
+                </div>
+              </div>
+              {%- for block in section.blocks -%}
+                {%- if block.settings.menu_item == link.title -%}
+                  <a class="mega-plan" href="{{ block.settings.link }}" {{ block.shopify_attributes }}><small>{{ block.settings.label | escape }}</small><b>{{ block.settings.title | escape }}</b>{% if block.settings.text != blank %}<span>{{ block.settings.text | escape }}</span>{% endif %}</a>
+                {%- endif -%}
+              {%- endfor -%}
+            </div></div>
+          </div>
+        {%- else -%}
+          <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    </nav>
+    <div class="tools">
+      <button type="button" class="icon" data-open="search" aria-label="Cari produk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+      <a class="tool cart" href="{{ routes.cart_url }}" data-open="cart">Keranjang <b>{{ cart.item_count }}</b></a>
+      <button type="button" class="icon burger" data-open="menu" aria-label="Buka menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h18M3 16h18"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<aside class="drawer" id="drawer-menu" hidden aria-label="Menu">
+  <div class="drawer-head"><a class="wordmark" href="{{ routes.root_url }}">{{ shop.name | upcase }}</a><button type="button" class="icon" data-close aria-label="Tutup">✕</button></div>
+  <div class="drawer-body">
+    {%- for link in menu.links -%}
+      {%- if link.links.size > 0 -%}
+        <details><summary>{{ link.title | escape }}</summary><div>
+          {%- for child in link.links -%}
+            {%- if child.links.size > 0 -%}
+              <p class="dm-h">{{ child.title | escape }}</p>
+              {%- for g in child.links %}<a href="{{ g.url }}">{{ g.title | escape }}</a>{% endfor -%}
+            {%- else -%}
+              <a href="{{ child.url }}">{{ child.title | escape }}</a>
+            {%- endif -%}
+          {%- endfor -%}
+          {%- for block in section.blocks -%}
+            {%- if block.settings.menu_item == link.title %}<a class="dm-plan" href="{{ block.settings.link }}"><small>{{ block.settings.label | escape }}</small>{{ block.settings.title | escape }}</a>{% endif -%}
+          {%- endfor -%}
+        </div></details>
+      {%- else -%}
+        <a class="dm-top" href="{{ link.url }}">{{ link.title | escape }}</a>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</aside>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "nera-header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Kosong = nama toko sebagai teks." },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
+  ],
+  "blocks": [
+    {
+      "type": "mega-card",
+      "name": "Kartu menu",
+      "settings": [
+        { "type": "text", "id": "menu_item", "label": "Tampil di menu", "info": "Judul item menu utama, mis. Produk atau Ruang." },
+        { "type": "text", "id": "label", "label": "Label kecil", "default": "Bantu memilih" },
+        { "type": "text", "id": "title", "label": "Judul", "default": "Rekomendasi Produk" },
+        { "type": "text", "id": "text", "label": "Teks" },
+        { "type": "url", "id": "link", "label": "Tautan" }
+      ]
+    }
+  ]
+}
+{% endschema %}

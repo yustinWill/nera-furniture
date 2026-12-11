@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "nera-warranty",
+      "blocks": {
+        "where": { "type": "faq", "settings": { "title": "Di mana kode garansi saya?", "text": "<p>Kode garansi tercetak pada label QR garansi di produk Anda. Kode diawali <b>REX</b>, 17 karakter.</p>" } }
+      },
+      "block_order": ["where"],
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

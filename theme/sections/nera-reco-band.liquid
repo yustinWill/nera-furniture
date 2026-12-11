@@ -1,0 +1,35 @@
+{%- comment -%} Home: Rekomendasi Produk band. CONTENT-MODEL §4: label, heading, text, button label; blocks step (text). {%- endcomment -%}
+<section class="section band reco-band" aria-labelledby="reco-h-{{ section.id }}">
+  <div class="wrap band-grid">
+    <div>
+      {%- if section.settings.label != blank %}<p class="label">{{ section.settings.label | escape }}</p>{% endif -%}
+      <h2 id="reco-h-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank %}<p>{{ section.settings.text | escape }}</p>{% endif -%}
+      {%- if section.settings.button != blank %}<p class="reco-go"><a class="btn" href="{{ section.settings.page.url | default: '/pages/rekomendasi' }}">{{ section.settings.button | escape }}</a>{% if section.settings.duration != blank %}<span>{{ section.settings.duration | escape }}</span>{% endif %}</p>{% endif -%}
+    </div>
+    {%- if section.blocks.size > 0 -%}
+      <ol class="reco-steps">
+        {%- for block in section.blocks %}<li {{ block.shopify_attributes }}><span>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{{ block.settings.text | escape }}</li>{% endfor -%}
+      </ol>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Rekomendasi Produk",
+  "class": "nera-reco-band",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "Rekomendasi Produk" },
+    { "type": "text", "id": "heading", "label": "Judul", "default": "Meja dan kursi yang pas untuk tubuh Anda." },
+    { "type": "textarea", "id": "text", "label": "Teks" },
+    { "type": "text", "id": "button", "label": "Label tombol", "default": "Mulai rekomendasi" },
+    { "type": "text", "id": "duration", "label": "Catatan di samping tombol", "default": "± 1 menit" },
+    { "type": "page", "id": "page", "label": "Halaman rekomendasi" }
+  ],
+  "blocks": [
+    { "type": "step", "name": "Langkah", "settings": [{ "type": "text", "id": "text", "label": "Teks" }] }
+  ],
+  "presets": [{ "name": "Rekomendasi Produk" }]
+}
+{% endschema %}

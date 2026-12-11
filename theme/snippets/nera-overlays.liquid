@@ -1,0 +1,22 @@
+{%- comment -%} Cart drawer (Ajax Cart API, filled by nera.js), predictive search, room-plan panel beside the cart. {%- endcomment -%}
+<div class="overlay" id="ov" hidden></div>
+<aside class="drawer right" id="drawer-cart" hidden aria-label="{{ 'general.cart.title' | t }}">
+  <div class="drawer-head"><h3>{{ 'general.cart.title' | t }}</h3><button type="button" class="icon" data-close aria-label="Tutup">✕</button></div>
+  <div class="drawer-body" id="dcart-list"></div>
+  <form class="drawer-foot" action="{{ routes.cart_url }}" method="post">
+    <span id="dcart-sum"></span>
+    <button type="submit" name="checkout" class="btn">{{ 'general.cart.checkout' | t }}</button>
+    <a class="link" href="{{ settings.b2b_page.url | default: '/pages/b2b' }}#form">Minta penawaran untuk isi keranjang</a>
+    <p class="muted small">{{ 'general.cart.shipping_note' | t }}</p>
+  </form>
+</aside>
+<section class="plan-panel" id="plan-panel" hidden aria-label="Denah ruangan untuk keranjang">
+  <div class="drawer-head"><div><h3>Denah ruangan</h3><p class="muted small" style="margin:4px 0 0">Isi denah mengikuti keranjang Anda.</p></div><button type="button" class="link-btn" data-plan-close>Tutup denah</button></div>
+  <div class="plan-panel-body"><div id="cart-planner"></div></div>
+</section>
+<div class="search-panel" id="drawer-search" hidden role="dialog" aria-label="{{ 'general.search.title' | t }}">
+  <div class="wrap">
+    <form id="q-form" role="search" action="{{ routes.search_url }}"><input type="search" id="q" name="q" placeholder="Cari kursi, meja…" autocomplete="off" aria-label="{{ 'general.search.title' | t }}"><input type="hidden" name="type" value="product"><button type="button" class="icon" data-close aria-label="Tutup">✕</button></form>
+    <div id="q-results"></div>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+{
+  "general": {
+    "404": {
+      "title": "Halaman tidak ditemukan",
+      "link": "Kembali ke beranda"
+    },
+    "cart": {
+      "title": "Keranjang",
+      "empty": "Keranjang kosong.",
+      "checkout": "Checkout",
+      "shipping_note": "Ongkir dihitung saat checkout."
+    },
+    "search": {
+      "title": "Cari produk",
+      "none": "Tidak ada hasil."
+    }
+  }
+}

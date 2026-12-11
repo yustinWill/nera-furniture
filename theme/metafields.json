@@ -1,0 +1,76 @@
+{
+  "_about": "Every metafield and metaobject definition in docs/CONTENT-MODEL.md §1–3. Each entry is the input of the Admin GraphQL mutation named in its section (metafieldDefinitionCreate / metaobjectDefinitionCreate), so a script can send them as they are; a person can type the same values in Settings › Custom data. Create metaobjects FIRST: custom.story needs story_step's definition id (put it in metaobject_definition_id where it says REPLACE). Not a Shopify theme file: Shopify ignores it on theme push. ⚠ = not yet confirmed in a real store.",
+  "metaobjectDefinitionCreate": [
+    {
+      "type": "story_step",
+      "name": "Langkah cerita produk",
+      "displayNameKey": "heading",
+      "access": { "storefront": "PUBLIC_READ" },
+      "fieldDefinitions": [
+        { "key": "image", "name": "Foto", "type": "file_reference", "validations": [{ "name": "file_type_options", "value": "[\"Image\"]" }] },
+        { "key": "heading", "name": "Judul", "type": "single_line_text_field", "required": true },
+        { "key": "text", "name": "Teks", "type": "multi_line_text_field" }
+      ]
+    },
+    {
+      "type": "room_set",
+      "name": "Set ruangan",
+      "displayNameKey": "name",
+      "access": { "storefront": "PUBLIC_READ" },
+      "capabilities": {
+        "publishable": { "enabled": true },
+        "onlineStore": { "enabled": true, "data": { "urlHandle": "ruang" } }
+      },
+      "_note_onlineStore": "Gives every room its own web page at /pages/ruang/<handle>, rendered by templates/metaobject/room_set.json. ⚠ the URL prefix shape is Shopify's; confirm in the dev store.",
+      "fieldDefinitions": [
+        { "key": "name", "name": "Nama", "type": "single_line_text_field", "required": true },
+        { "key": "room_type", "name": "Jenis ruang", "type": "single_line_text_field", "required": true,
+          "validations": [{ "name": "choices", "value": "[\"workstation\",\"meeting\",\"executive\",\"reception\",\"home\"]" }] },
+        { "key": "photo", "name": "Foto utama", "type": "file_reference", "validations": [{ "name": "file_type_options", "value": "[\"Image\"]" }] },
+        { "key": "gallery", "name": "Galeri", "type": "list.file_reference", "validations": [{ "name": "file_type_options", "value": "[\"Image\"]" }] },
+        { "key": "story", "name": "Cerita", "type": "multi_line_text_field" },
+        { "key": "width_cm", "name": "Lebar ruang (cm)", "type": "number_integer", "validations": [{ "name": "min", "value": "100" }] },
+        { "key": "depth_cm", "name": "Kedalaman ruang (cm)", "type": "number_integer", "validations": [{ "name": "min", "value": "100" }] },
+        { "key": "plan", "name": "Denah (JSON)", "type": "json", "description": "[[\"handle\", x, y, rotasi], …] dalam cm, rotasi 0–3. Disalin dari perencana ruang, tidak diketik." },
+        { "key": "extras", "name": "Item tambahan (JSON)", "type": "json", "description": "[[\"handle\", jumlah], …] untuk item yang tidak digambar di denah." }
+      ]
+    }
+  ],
+  "metafieldDefinitionCreate": [
+    { "ownerType": "PRODUCT", "namespace": "custom", "key": "kind", "name": "Jenis", "type": "single_line_text_field", "pin": true,
+      "validations": [{ "name": "choices", "value": "[\"task\",\"exec\",\"meeting\",\"lounge\",\"desk\",\"table\",\"coffee\",\"storage\",\"lamp\"]" }],
+      "capabilities": { "smartCollectionCondition": { "enabled": true } },
+      "_note": "smartCollectionCondition lets the Kursi/Meja/… collections be automated on custom.kind (CONTENT-MODEL §2 ⚠)." },
+    { "ownerType": "PRODUCT", "namespace": "custom", "key": "width_cm", "name": "Lebar (cm)", "type": "number_integer", "pin": true, "validations": [{ "name": "min", "value": "1" }] },
+    { "ownerType": "PRODUCT", "namespace": "custom", "key": "depth_cm", "name": "Kedalaman (cm)", "type": "number_integer", "pin": true, "validations": [{ "name": "min", "value": "1" }] },
+    { "ownerType": "PRODUCT", "namespace": "custom", "key": "height_min_cm", "name": "Tinggi minimal (cm)", "type": "number_integer", "pin": true, "description": "Meja: tinggi permukaan; kursi: tinggi dudukan. Sama dengan maksimal bila tetap." },
+    { "ownerType": "PRODUCT", "namespace": "custom", "key": "height_max_cm", "name": "Tinggi maksimal (cm)", "type": "number_integer", "pin": true },
+    { "ownerType": "PRODUCT", "namespace": "custom", "key": "height_adjustable", "name": "Tinggi bisa diatur", "type": "boolean", "pin": true },
+    { "ownerType": "PRODUCT", "namespace": "custom", "key": "user_height_min_cm", "name": "Tinggi pengguna minimal (cm)", "type": "number_integer" },
+    { "ownerType": "PRODUCT", "namespace": "custom", "key": "user_height_max_cm", "name": "Tinggi pengguna maksimal (cm)", "type": "number_integer" },
+    { "ownerType": "PRODUCT", "namespace": "custom", "key": "finder_slot", "name": "Rekomendasi: slot", "type": "single_line_text_field",
+      "validations": [{ "name": "choices", "value": "[\"desk\",\"chair\"]" }], "description": "Kosong = Rekomendasi Produk mengabaikan produk ini." },
+    { "ownerType": "PRODUCT", "namespace": "custom", "key": "finder_style", "name": "Rekomendasi: gaya kursi", "type": "single_line_text_field",
+      "validations": [{ "name": "choices", "value": "[\"mesh\",\"kulit\",\"kain\"]" }] },
+    { "ownerType": "PRODUCT", "namespace": "custom", "key": "finder_rank", "name": "Rekomendasi: urutan", "type": "number_integer", "description": "1 = dipilih pertama bila beberapa cocok." },
+    { "ownerType": "PRODUCT", "namespace": "custom", "key": "roles", "name": "Peran", "type": "list.single_line_text_field",
+      "validations": [{ "name": "choices", "value": "[\"office\",\"creator\",\"exec\",\"team\"]" }] },
+    { "ownerType": "PRODUCT", "namespace": "custom", "key": "tagline", "name": "Tagline", "type": "single_line_text_field" },
+    { "ownerType": "PRODUCT", "namespace": "custom", "key": "statement", "name": "Paragraf pembuka", "type": "multi_line_text_field" },
+    { "ownerType": "PRODUCT", "namespace": "custom", "key": "story", "name": "Cerita (langkah)", "type": "list.metaobject_reference",
+      "validations": [{ "name": "metaobject_definition_id", "value": "REPLACE with the id of story_step" }] },
+    { "ownerType": "PRODUCT", "namespace": "custom", "key": "size_note", "name": "Catatan ukuran", "type": "multi_line_text_field" },
+    { "ownerType": "PRODUCT", "namespace": "custom", "key": "specs", "name": "Spesifikasi", "type": "multi_line_text_field", "description": "Satu \"Label: nilai\" per baris." },
+    { "ownerType": "PRODUCT", "namespace": "custom", "key": "documents", "name": "Dokumen (PDF)", "type": "list.file_reference",
+      "validations": [{ "name": "file_type_options", "value": "[\"GenericFile\"]" }], "description": "Label = teks alt file, atau nama file." },
+    { "ownerType": "PRODUCT", "namespace": "custom", "key": "quote_first", "name": "Utamakan penawaran", "type": "boolean" },
+
+    { "ownerType": "PRODUCTVARIANT", "namespace": "custom", "key": "width_cm", "name": "Lebar varian (cm)", "type": "number_integer", "description": "Hanya bila ukuran mengubah tapak. Kosong = pakai milik produk." },
+    { "ownerType": "PRODUCTVARIANT", "namespace": "custom", "key": "depth_cm", "name": "Kedalaman varian (cm)", "type": "number_integer" },
+
+    { "ownerType": "COLLECTION", "namespace": "custom", "key": "tagline", "name": "Tagline", "type": "single_line_text_field" },
+    { "ownerType": "COLLECTION", "namespace": "custom", "key": "lead_product", "name": "Produk utama", "type": "product_reference" },
+    { "ownerType": "COLLECTION", "namespace": "custom", "key": "gallery", "name": "Galeri", "type": "list.file_reference",
+      "validations": [{ "name": "file_type_options", "value": "[\"Image\"]" }], "description": "1, 2, 3 atau 6 foto yang dipakai." }
+  ]
+}

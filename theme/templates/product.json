@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "main": { "type": "nera-product-main", "settings": {} },
+    "story": { "type": "nera-product-story", "settings": {} },
+    "gallery": { "type": "nera-product-gallery", "settings": {} },
+    "features": { "type": "nera-product-features", "settings": {} },
+    "size": { "type": "nera-product-size", "settings": {} },
+    "model": { "type": "nera-product-3d", "settings": {} },
+    "specs": {
+      "type": "nera-product-specs",
+      "blocks": {
+        "ship": { "type": "accordion", "settings": { "title": "Pengiriman & instalasi", "text": "<p>Ongkir dihitung saat checkout. Instalasi untuk pesanan kantor diatur bersama tim Nera setelah pembayaran.</p>" } },
+        "warranty": { "type": "accordion", "settings": { "title": "Garansi", "text": "<p>Daftarkan dan klaim garansi secara online. <a href=\"/pages/garansi\">Cek garansi →</a></p>" } }
+      },
+      "block_order": ["ship", "warranty"],
+      "settings": {}
+    },
+    "downloads": { "type": "nera-product-downloads", "settings": {} },
+    "related": { "type": "nera-product-related", "settings": { "heading": "Produk lain" } }
+  },
+  "order": ["main", "story", "gallery", "features", "size", "model", "specs", "downloads", "related"]
+}

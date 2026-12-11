@@ -1,0 +1,77 @@
+{%- comment -%}
+  Spec table: only what the product data knows (proto/app.js #spec-table). custom.specs = one "Label: nilai" per
+  line, split on the first colon. "Cocok untuk" = the ruang:* tags. Blocks "accordion" = shipping/warranty notes
+  (not in CONTENT-MODEL §4 yet: proposed addition).
+{%- endcomment -%}
+{%- liquid
+  assign m = product.metafields.custom
+  assign kind = m.kind.value
+  assign lo = m.height_min_cm.value
+  assign hi = m.height_max_cm.value | default: lo
+-%}
+<section class="section p-specs" id="spesifikasi" data-nav="Spesifikasi">
+  <div class="wrap">
+    <div class="print-head">{% if product.featured_media %}{{ product.featured_media | image_url: width: 400 | image_tag: alt: '' }}{% endif %}<div><p class="label">{{ shop.name }} · Lembar spesifikasi</p><h1>{{ product.title | escape }}</h1><p>{{ product.price | money_without_trailing_zeros }}</p></div></div>
+    <div><h2>Spesifikasi</h2></div>
+    <div>
+      <dl class="spec-table">
+        {%- capture kl %}{% render 'nera-kind-label', kind: kind %}{% endcapture -%}
+        {%- if kl != blank %}<div><dt>Kategori</dt><dd>{{ kl }}</dd></div>{% endif -%}
+        {%- if m.width_cm != blank %}<div><dt>Dimensi (L × D)</dt><dd>{{ m.width_cm.value }} × {{ m.depth_cm.value }} cm</dd></div>{% endif -%}
+        {%- if lo != blank -%}
+          <div><dt>{% case kind %}{% when 'task', 'exec', 'meeting', 'lounge' %}Tinggi dudukan{% when 'desk', 'table', 'coffee' %}Tinggi meja{% else %}Tinggi{% endcase %}</dt>
+            <dd>{% if lo == hi %}{{ lo }} cm{% else %}{{ lo }}–{{ hi }} cm{% if m.height_adjustable.value %}, elektrik{% else %}, dapat diatur{% endif %}{% endif %}</dd></div>
+        {%- endif -%}
+        {%- if m.user_height_min_cm != blank %}<div><dt>Tinggi pengguna</dt><dd>{{ m.user_height_min_cm.value }}–{{ m.user_height_max_cm.value }} cm</dd></div>{% endif -%}
+        {%- unless product.has_only_default_variant -%}
+          {%- for option in product.options_with_values -%}
+            <div><dt>{{ option.name | escape }}</dt><dd>{{ option.values | join: ', ' }}</dd></div>
+          {%- endfor -%}
+        {%- endunless -%}
+        {%- if m.specs != blank -%}
+          {%- assign lines = m.specs.value | newline_to_br | split: '<br />' -%}
+          {%- for line in lines -%}
+            {%- assign line = line | strip -%}
+            {%- if line contains ':' -%}
+              {%- assign k = line | split: ':' | first -%}
+              {%- assign v = line | remove_first: k | remove_first: ':' | strip -%}
+              <div><dt>{{ k | strip | escape }}</dt><dd>{{ v | escape }}</dd></div>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+        {%- capture spaces -%}
+          {%- for tag in product.tags -%}
+            {%- if tag contains 'ruang:' %}{{ tag | remove_first: 'ruang:' | replace: '-', ' ' }}|{% endif -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- if spaces != blank -%}
+          {%- assign sp = spaces | split: '|' -%}
+          <div><dt>Cocok untuk</dt><dd>{{ sp | join: ', ' }}</dd></div>
+        {%- endif -%}
+      </dl>
+      <div class="no-print">
+        {%- for block in section.blocks -%}
+          <details class="acc" {{ block.shopify_attributes }}><summary>{{ block.settings.title | escape }}</summary><div>{{ block.settings.text }}</div></details>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Produk: spesifikasi",
+  "class": "nera-product-specs",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "accordion",
+      "name": "Lipatan teks",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Judul", "default": "Pengiriman & instalasi" },
+        { "type": "richtext", "id": "text", "label": "Teks", "default": "<p>Ongkir dihitung saat checkout.</p>" }
+      ]
+    }
+  ]
+}
+{% endschema %}

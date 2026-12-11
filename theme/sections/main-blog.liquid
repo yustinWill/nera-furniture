@@ -1,0 +1,10 @@
+<div class="wrap section">
+  <h1 style="font-size:clamp(36px,5vw,64px)">{{ blog.title | escape }}</h1>
+  {%- paginate blog.articles by 12 -%}
+    {%- for article in blog.articles %}<p><a class="link" href="{{ article.url }}">{{ article.title | escape }}</a> <span class="muted small">{{ article.published_at | date: '%d-%m-%Y' }}</span></p>{% endfor -%}
+    {%- if paginate.next %}<p><a class="link" href="{{ paginate.next.url }}">Berikutnya →</a></p>{% endif -%}
+  {%- endpaginate -%}
+</div>
+{% schema %}
+{ "name": "Blog", "settings": [] }
+{% endschema %}

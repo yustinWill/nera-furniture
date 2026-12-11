@@ -1,0 +1,16 @@
+{%- comment -%}
+  One product as the object proto/app.js used (PRODUCTS[]), for the finder, planner, room sets and cart plan.
+  Prices in whole rupiah. Images are CDN URLs; nera.js sets width/height/crop on them.
+{%- endcomment -%}
+{%- assign m = p.metafields.custom -%}
+{"h":{{ p.handle | json }},"name":{{ p.title | json }},"url":{{ p.url | json }},"kind":{{ m.kind.value | default: '' | json }},
+"price":{{ p.price | divided_by: 100 }},"was":{{ p.compare_at_price | default: 0 | divided_by: 100 }},
+"w":{{ m.width_cm.value | default: 0 }},"d":{{ m.depth_cm.value | default: 0 }},
+"min":{{ m.height_min_cm.value | default: 0 }},"max":{{ m.height_max_cm.value | default: m.height_min_cm.value | default: 0 }},
+"adj":{{ m.height_adjustable.value | default: false }},
+"userMin":{{ m.user_height_min_cm.value | default: 0 }},"userMax":{{ m.user_height_max_cm.value | default: 0 }},
+"finder":{% if m.finder_slot != blank %}{"slot":{{ m.finder_slot.value | json }},"style":{{ m.finder_style.value | default: '' | json }},"rank":{{ m.finder_rank.value | default: 99 }}}{% else %}null{% endif %},
+"roles":{% if m.roles != blank %}{{ m.roles.value | json }}{% else %}[]{% endif %},
+"imgs":[{% for media in p.media limit: 4 %}{% if media.media_type == 'image' %}{{ media | image_url: width: 1600 | json }}{% else %}{{ media.preview_image | image_url: width: 1600 | json }}{% endif %}{% unless forloop.last %},{% endunless %}{% endfor %}],
+"options":{{ p.options | json }},
+"variants":[{% for v in p.variants %}{"id":{{ v.id }},"t":{{ v.title | json }},"o":{{ v.options | json }},"a":{{ v.available }},"price":{{ v.price | divided_by: 100 }},"w":{{ v.metafields.custom.width_cm.value | default: 0 }},"d":{{ v.metafields.custom.depth_cm.value | default: 0 }},"img":{% if v.featured_image %}{{ v.featured_image | image_url: width: 1200 | json }}{% else %}""{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}]}

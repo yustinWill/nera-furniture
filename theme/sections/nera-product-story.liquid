@@ -1,0 +1,38 @@
+{%- comment -%}
+  Scroll story (showcase() in proto/app.js). CONTENT-MODEL §1 custom.story → story_step (image, heading, text).
+  Empty list = section not rendered. Height-adjustable products count the height up while scrolling.
+{%- endcomment -%}
+{%- assign m = product.metafields.custom -%}
+{%- assign steps = m.story.value -%}
+{%- if steps != blank and steps.size > 0 -%}
+<section class="showcase" id="tampilan-3d" aria-label="Cerita produk" data-nav="Cerita" style="--steps:{{ steps.size }}"
+  data-adj="{{ m.height_adjustable.value | default: false }}" data-min="{{ m.height_min_cm.value }}" data-max="{{ m.height_max_cm.value }}">
+  <div class="sc-stage">
+    <div class="sc-model photos" id="sc-model">
+      {%- for step in steps -%}
+        {%- if step.image != blank -%}
+          {%- capture img %}{{ step.image.value | image_url: width: 1600 | image_tag: widths: '800,1200,1600', sizes: '(max-width: 700px) 100vw, 70vw', loading: 'lazy', alt: '' }}{% endcapture -%}
+          {%- if forloop.first %}{{ img | replace_first: '<img ', '<img class="on" ' }}{% else %}{{ img }}{% endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <div class="wrap sc-copy">
+      <ol class="sc-steps" id="sc-steps">
+        {%- for step in steps -%}
+          <li{% if forloop.first %} class="on"{% endif %}><h2>{{ step.heading.value | escape }}</h2><p>{{ step.text.value | escape | newline_to_br }}</p></li>
+        {%- endfor -%}
+      </ol>
+    </div>
+    {%- if m.height_adjustable.value %}<div class="sc-meter" aria-hidden="true"><b id="sc-h">{{ m.height_min_cm.value }}</b><span>cm</span></div>{% endif -%}
+    <div class="sc-bar" id="sc-bar" aria-hidden="true"><b class="sc-count"></b>{% for step in steps %}<i></i>{% endfor %}</div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Produk: cerita",
+  "class": "nera-product-story",
+  "settings": []
+}
+{% endschema %}

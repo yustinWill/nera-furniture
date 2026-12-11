@@ -1,0 +1,19 @@
+{%- comment -%} CONTENT-MODEL §2: collection title, description (= the one-line intro), image (= hero). No image = title row. {%- endcomment -%}
+{%- if collection.image -%}
+  <section class="series-row k-hero sb-hero">
+    {{ collection.image | image_url: width: 2400 | image_tag: widths: '800,1600,2400', sizes: '100vw', fetchpriority: 'high', loading: 'eager', alt: collection.title }}
+    <span class="series-cap"><h1>{{ collection.title | escape }}</h1>
+      {%- if collection.description != blank %}<span class="series-tag">{{ collection.description | strip_html | escape }}</span>{% endif -%}
+      <span class="series-meta"><span>{{ collection.products_count }} produk</span></span></span>
+    <a class="p-cue" href="#produk">Lihat produk</a>
+  </section>
+{%- else -%}
+  <div class="wrap"><div class="head-row" style="margin-top:32px"><div>
+    <h1 style="font-size:clamp(36px,5vw,64px);margin:0">{{ collection.title | escape }}</h1>
+    {%- if collection.description != blank %}<p class="muted">{{ collection.description | strip_html | escape }}</p>{% endif -%}
+  </div></div></div>
+{%- endif -%}
+
+{% schema %}
+{ "name": "Koleksi: hero", "class": "nera-collection-hero", "settings": [] }
+{% endschema %}

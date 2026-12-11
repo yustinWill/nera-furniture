@@ -1,0 +1,25 @@
+{%- comment -%} one-line size, as spec() in proto/app.js: "140 × 70 cm · tinggi 62–127 cm". {%- endcomment -%}
+{%- liquid
+  assign m = product.metafields.custom
+  assign kind = m.kind.value
+  assign lo = m.height_min_cm.value
+  assign hi = m.height_max_cm.value | default: lo
+  if kind != 'lamp' and m.width_cm != blank
+    echo m.width_cm.value | append: ' × ' | append: m.depth_cm.value | append: ' cm'
+    if lo != blank
+      echo ' · '
+    endif
+  endif
+  if lo != blank
+    if kind == 'task' or kind == 'exec' or kind == 'meeting' or kind == 'lounge'
+      echo 'dudukan '
+    else
+      echo 'tinggi '
+    endif
+    if lo == hi
+      echo lo | append: ' cm'
+    else
+      echo lo | append: '–' | append: hi | append: ' cm'
+    endif
+  endif
+-%}

@@ -1,0 +1,47 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Nera",
+    "theme_version": "0.1.0",
+    "theme_author": "Nera (Rexus)",
+    "theme_documentation_url": "https://github.com/yustinWill/nera-furniture/blob/main/docs/INTEGRATION.md",
+    "theme_support_url": "https://github.com/yustinWill/nera-furniture"
+  },
+  {
+    "name": "Gaya",
+    "settings": [
+      {
+        "type": "select",
+        "id": "style_preset",
+        "label": "Gaya tampilan",
+        "options": [
+          { "value": "hangat", "label": "Hangat (kayu, krem)" },
+          { "value": "okamura", "label": "Okamura (putih, abu-abu)" }
+        ],
+        "default": "okamura"
+      },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" },
+      { "type": "page", "id": "b2b_page", "label": "Halaman konsultasi bisnis", "info": "Tujuan tombol \"Minta penawaran\"." }
+    ]
+  },
+  {
+    "name": "Warna",
+    "settings": [
+      { "type": "color", "id": "color_bg", "label": "Latar", "default": "#f5f2ec" },
+      { "type": "color", "id": "color_surface", "label": "Permukaan", "default": "#ebe6dd" },
+      { "type": "color", "id": "color_ink", "label": "Teks", "default": "#1c1917" },
+      { "type": "color", "id": "color_muted", "label": "Teks redup", "default": "#6f665d" },
+      { "type": "color", "id": "color_line", "label": "Garis", "default": "#d9d2c7" },
+      { "type": "color", "id": "color_accent", "label": "Aksen", "default": "#5a4636" },
+      { "type": "color", "id": "color_dark", "label": "Latar gelap", "default": "#171412" },
+      { "type": "color", "id": "color_cta", "label": "Tombol sorotan", "default": "#d4bf86" }
+    ]
+  },
+  {
+    "name": "Huruf",
+    "settings": [
+      { "type": "font_picker", "id": "type_heading_font", "label": "Judul", "default": "playfair_display_n4" },
+      { "type": "font_picker", "id": "type_body_font", "label": "Teks", "default": "inter_n4" }
+    ]
+  }
+]

@@ -1,0 +1,18 @@
+{%- comment -%} product card (card() in proto/app.js): packshot, second photo on hover, label, name, size, price. {%- endcomment -%}
+{%- assign m = product.metafields.custom -%}
+<article class="card">
+  <a class="card-img" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 1200 | image_tag: widths: '300,600,900,1200', sizes: sizes, loading: 'lazy', alt: product.title }}
+    {%- endif -%}
+    {%- if product.media[1] -%}
+      {{ product.media[1] | image_url: width: 1200 | image_tag: widths: '300,600,900,1200', sizes: sizes, loading: 'lazy', alt: '', class: 'alt' }}
+    {%- endif -%}
+  </a>
+  <div class="meta">
+    <span class="label">{% render 'nera-kind-label', kind: m.kind.value %}{% if m.height_adjustable.value %} · Tinggi bisa diatur{% endif %}</span>
+    <a class="name" href="{{ product.url }}">{{ product.title | escape }}</a>
+    <span class="muted">{% render 'nera-dims', product: product %}</span>
+    <span>{% render 'nera-price', item: product %}{% if m.quote_first.value %} <span class="muted">· volume via penawaran</span>{% endif %}</span>
+  </div>
+</article>

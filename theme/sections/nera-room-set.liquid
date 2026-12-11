@@ -1,0 +1,92 @@
+{%- comment -%}
+  Room page (metaobject web page, template metaobject/room_set). CONTENT-MODEL §3 room_set: name, room_type, photo,
+  gallery, story, width_cm, depth_cm, plan [["handle", x, y, rotation], …], extras [["handle", qty], …].
+  Items = plan rows counted per handle + extras. Products come from all_products (⚠ max 20 different handles a page).
+  "Beli satu set" = one /cart/add.js call with every item (first available variant each); the set's plan becomes
+  the cart's room plan (nera.js).
+{%- endcomment -%}
+{%- liquid
+  assign r = metaobject
+  assign plan = r.plan.value
+  assign extras = r.extras.value
+  assign handles = ''
+  for row in plan
+    assign key = ',' | append: row[0] | append: ','
+    unless handles contains key
+      assign handles = handles | append: key
+    endunless
+  endfor
+  for row in extras
+    assign key = ',' | append: row[0] | append: ','
+    unless handles contains key
+      assign handles = handles | append: key
+    endunless
+  endfor
+  assign handles = handles | split: ','
+  assign total = 0
+  assign add = ''
+-%}
+<figure class="rm-photo series-row k-hero" data-lb="room">
+  {%- if r.photo != blank %}{{ r.photo.value | image_url: width: 2400 | image_tag: widths: '800,1600,2400', sizes: '100vw', fetchpriority: 'high', loading: 'eager', alt: r.name.value }}{% endif -%}
+  <figcaption class="series-cap"><h1>{{ r.name.value | escape }}</h1>{% if r.story != blank %}<span class="series-tag">{{ r.story.value | escape }}</span>{% endif %}</figcaption>
+  <a class="p-cue" href="#isi">Lihat isi ruangan</a>
+</figure>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{{ routes.root_url }}">Beranda</a></li><li aria-current="page">{{ r.name.value | escape }}</li></ol></nav>
+  {%- if r.gallery != blank -%}
+    <div class="rm-gal" data-lb="room">
+      {%- for img in r.gallery.value %}<figure>{{ img | image_url: width: 1400 | image_tag: widths: '600,900,1400', sizes: '(max-width: 760px) 50vw, 33vw', loading: 'lazy', alt: r.name.value }}</figure>{% endfor -%}
+    </div>
+  {%- endif -%}
+  <section class="rm-set" id="isi">
+    <h2>Isi ruangan ini</h2>
+    <ul class="rm-items">
+      {%- capture json -%}
+        {%- for h in handles -%}
+          {%- assign p = all_products[h] -%}
+          {%- if p.id -%}
+            {%- assign q = 0 -%}
+            {%- for row in plan %}{% if row[0] == h %}{% assign q = q | plus: 1 %}{% endif %}{% endfor -%}
+            {%- for row in extras %}{% if row[0] == h %}{% assign q = q | plus: row[1] %}{% endif %}{% endfor -%}
+            {%- assign line = p.price | times: q -%}
+            {%- assign total = total | plus: line -%}
+            <li><a href="{{ p.url }}">{% if p.featured_media %}{{ p.featured_media | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}{% endif %}<span>{{ p.title | escape }}<br><span class="muted small">{{ p.price | money_without_trailing_zeros }} / unit</span></span></a><span class="muted">{{ q }} ×</span><span>{{ line | money_without_trailing_zeros }}</span></li>
+            <script type="application/json" data-nera-product>{% render 'nera-product-json', p: p %}</script>
+            {%- capture add %}{{ add }}{% unless add == blank %},{% endunless %}{"id":{{ p.selected_or_first_available_variant.id }},"quantity":{{ q }}}{% endcapture -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {{ json }}
+    </ul>
+    <div class="rm-buy">
+      <p class="rm-total"><span>Total set</span><b>{{ total | money_without_trailing_zeros }}</b></p>
+      <div class="rm-act"><button type="button" class="btn" data-buy-set>{{ section.settings.buy_label | escape }}</button>
+        <a class="link" href="{{ settings.b2b_page.url | default: '/pages/b2b' }}#form">{{ section.settings.quote_label | escape }}</a></div>
+      <p class="muted small">Denah set ini ikut masuk ke keranjang, dan bisa Anda ubah sesuai ruangan Anda.</p>
+      <script type="application/json" id="room-set">{"items":[{{ add }}],"w":{{ r.width_cm.value | default: 400 }},"d":{{ r.depth_cm.value | default: 300 }},"plan":{{ plan | json }}}</script>
+    </div>
+  </section>
+</div>
+<section class="wrap rm-more-wrap"><h2>{{ section.settings.more_heading | escape }}</h2>
+  <div class="rm-more">
+    {%- assign shown = 0 -%}
+    {%- for o in metaobjects.room_set.values -%}
+      {%- if shown < 3 and o.system.handle != r.system.handle -%}
+        <a href="{{ o.system.url }}">{% if o.photo != blank %}{{ o.photo.value | image_url: width: 900 | image_tag: widths: '450,900', sizes: '(max-width: 760px) 100vw, 33vw', loading: 'lazy', alt: o.name.value }}{% endif %}<span>{{ o.name.value | escape }}</span></a>
+        {%- assign shown = shown | plus: 1 -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Set ruangan",
+  "class": "nera-room-set",
+  "settings": [
+    { "type": "text", "id": "buy_label", "label": "Label tombol beli", "default": "Tambah set ke keranjang" },
+    { "type": "text", "id": "quote_label", "label": "Label tautan penawaran", "default": "Minta penawaran untuk set ini" },
+    { "type": "text", "id": "more_heading", "label": "Judul \"Ruang lainnya\"", "default": "Ruang lainnya" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,130 @@
+{%- comment -%}
+  Hero, product bar, overview + buy box. CONTENT-MODEL §1: title, price/compare-at, media, options Warna/Ukuran,
+  custom.kind, tagline, statement, width/depth/height/user height, quote_first. Description = the product body.
+  Works without JS: the form posts the <select name="id"> to /cart/add. nera.js swaps in swatches + Ajax cart.
+{%- endcomment -%}
+{%- liquid
+  assign m = product.metafields.custom
+  assign kind = m.kind.value
+  assign variant = product.selected_or_first_available_variant
+  assign is_chair = false
+  if kind == 'task' or kind == 'exec' or kind == 'meeting' or kind == 'lounge'
+    assign is_chair = true
+  endif
+  assign lo = m.height_min_cm.value
+  assign hi = m.height_max_cm.value | default: lo
+-%}
+<section class="p-hero">
+  {%- if product.featured_media -%}
+    {{ product.featured_media | image_url: width: 2400 | image_tag: widths: '800,1200,1600,2400', sizes: '100vw', fetchpriority: 'high', loading: 'eager', alt: product.title }}
+  {%- endif -%}
+  <div class="wrap p-hero-copy">
+    <p class="label">{% render 'nera-kind-label', kind: kind %}</p>
+    <h1 id="name">{{ product.title | escape }}</h1>
+    {%- if m.tagline != blank %}<p class="p-tagline">{{ m.tagline.value | escape }}</p>{% endif -%}
+  </div>
+  <a class="p-cue" href="#ikhtisar">Lihat detail</a>
+</section>
+
+<nav class="p-nav" aria-label="Navigasi produk">
+  <div class="wrap">
+    <b id="pn-name">{{ product.title | escape }}</b>
+    <div class="p-links"></div>
+    <span class="pn-buy"><span>{{ variant.price | money_without_trailing_zeros }}</span><button class="btn" type="button" id="pn-btn">Beli</button></span>
+  </div>
+</nav>
+
+<section class="section" id="ikhtisar" data-nav="Ikhtisar">
+  <div class="wrap">
+    {%- if m.statement != blank %}<p class="p-statement">{{ m.statement.value | escape | newline_to_br }}</p>{% endif -%}
+    {%- if product.description != blank -%}
+      <div class="p-desc" id="desc"><div class="p-desc-body" id="desc-body">{{ product.description }}</div><button type="button" class="link-btn" aria-expanded="false" aria-controls="desc-body">Baca selengkapnya</button></div>
+    {%- endif -%}
+    <div class="p-overview">
+      <div class="p-buyimg">
+        <figure id="buy-img" data-lb="beli">{% assign shown = false %}
+          {%- for media in product.media -%}
+            {%- if media.media_type == 'image' -%}
+              {%- capture img -%}{{ media | image_url: width: 1200 | image_tag: widths: '400,800,1200', sizes: '(max-width: 900px) 100vw, 50vw', loading: 'lazy', alt: media.alt }}{%- endcapture -%}
+              {%- if shown %}{{ img | replace_first: '<img ', '<img hidden ' }}{% else %}{{ img }}{% assign shown = true %}{% endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </figure>
+        {%- if product.images.size > 1 -%}
+          <div class="buy-thumbs" id="buy-thumbs" role="group" aria-label="Foto produk">
+            {%- for image in product.images -%}
+              <button type="button" data-shot="{{ forloop.index0 }}" aria-label="Foto {{ forloop.index }} dari {{ forloop.length }}"{% if forloop.first %} aria-current="true"{% endif %}>{{ image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}</button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="p-buy">
+        <h2 class="p-buyname" id="buy-name">{{ product.title | escape }}</h2>
+        <p class="price" id="price">{% render 'nera-price', item: variant %}{% if variant.compare_at_price > variant.price %}<small>Hemat {{ variant.compare_at_price | minus: variant.price | money_without_trailing_zeros }}</small>{% endif %}</p>
+
+        {%- form 'product', product, id: 'buy-form', novalidate: 'novalidate' -%}
+          {%- unless product.has_only_default_variant -%}
+            <div id="opts">
+              {%- for option in product.options_with_values -%}
+                <div class="vopt"><p class="sw-label">{{ option.name | escape }}: <b data-sel="{{ forloop.index0 }}">{{ option.selected_value | escape }}</b></p>
+                  {%- assign swatch = false -%}{%- if option.values.first.swatch.color %}{% assign swatch = true %}{% endif -%}
+                  <div class="{% if swatch %}swatches{% else %}opt-pills{% endif %}" role="radiogroup" aria-label="{{ option.name | escape }}">
+                    {%- for value in option.values -%}
+                      <button type="button" role="radio" aria-checked="{% if value == option.selected_value %}true{% else %}false{% endif %}" data-o="{{ forloop.parentloop.index0 }}" data-v="{{ value | escape }}"
+                        {%- if swatch %} aria-label="{{ value | escape }}" style="--c:{{ value.swatch.color }}"{% endif %}>{% unless swatch %}{{ value | escape }}{% endunless %}</button>
+                    {%- endfor -%}
+                  </div></div>
+              {%- endfor -%}
+            </div>
+          {%- endunless -%}
+          <select name="id" class="v-select" aria-label="Varian">
+            {%- for v in product.variants -%}
+              <option value="{{ v.id }}"{% if v == variant %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>{{ v.title | escape }}</option>
+            {%- endfor -%}
+          </select>
+          <div class="qty-row">
+            <span class="stepper big"><button type="button" data-step="-1" aria-label="Kurangi jumlah">−</button><input type="number" id="qty" name="quantity" min="1" value="1" inputmode="numeric" aria-label="Jumlah unit"><button type="button" data-step="1" aria-label="Tambah jumlah">+</button></span>
+            <span class="muted small" id="qty-hint"></span>
+          </div>
+          <div class="buy-actions">
+            {%- if m.quote_first.value -%}
+              <a class="btn" href="{{ settings.b2b_page.url | default: '/pages/b2b' }}?hs={{ product.handle }}#form">Minta penawaran</a>
+              <button class="btn ghost" id="add" type="submit"{% unless variant.available %} disabled{% endunless %}>{% if variant.available %}Tambah ke keranjang{% else %}Tidak tersedia{% endif %}</button>
+            {%- else -%}
+              <button class="btn" id="add" type="submit"{% unless variant.available %} disabled{% endunless %}>{% if variant.available %}Tambah ke keranjang{% else %}Tidak tersedia{% endif %}</button>
+            {%- endif -%}
+          </div>
+        {%- endform -%}
+
+        {%- if m.finder_slot != blank and section.settings.finder_page != blank -%}
+          <a class="reco-link" href="{{ section.settings.finder_page.url }}">Belum yakin ukurannya? <b>Cari set yang pas untuk tinggi badan Anda</b></a>
+        {%- endif -%}
+
+        {%- if m.width_cm != blank or lo != blank -%}
+          <h3 class="label">Ukuran</h3>
+          <table class="spec" id="spec">
+            {%- if m.width_cm != blank %}<tr><td>Lebar</td><td>{{ m.width_cm.value }} cm</td></tr>{% endif -%}
+            {%- if m.depth_cm != blank %}<tr><td>Kedalaman</td><td>{{ m.depth_cm.value }} cm</td></tr>{% endif -%}
+            {%- if lo != blank -%}
+              <tr><td>{% if m.height_adjustable.value %}Rentang tinggi{% elsif is_chair %}Tinggi dudukan{% else %}Tinggi{% endif %}</td><td>{% if lo == hi %}{{ lo }}{% else %}{{ lo }}–{{ hi }}{% endif %} cm</td></tr>
+            {%- endif -%}
+            {%- if m.user_height_min_cm != blank %}<tr><td>Tinggi pengguna</td><td>{{ m.user_height_min_cm.value }}–{{ m.user_height_max_cm.value }} cm</td></tr>{% endif -%}
+          </table>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+<script type="application/json" data-nera-product>{% render 'nera-product-json', p: product %}</script>
+<script type="application/json" id="product-data">{"handle":{{ product.handle | json }},"variants":{{ product.variants | json }}}</script>
+
+{% schema %}
+{
+  "name": "Produk: utama",
+  "class": "nera-product-main",
+  "settings": [
+    { "type": "page", "id": "finder_page", "label": "Halaman Rekomendasi Produk", "info": "Tautan \"Cari set yang pas\" tampil hanya pada produk dengan finder_slot." }
+  ]
+}
+{% endschema %}

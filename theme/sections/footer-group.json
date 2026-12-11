@@ -1,0 +1,13 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "footer": {
+      "type": "nera-footer",
+      "blocks": { "menu-1": { "type": "menu", "settings": { "menu": "footer" } } },
+      "block_order": ["menu-1"],
+      "settings": {}
+    }
+  },
+  "order": ["footer"]
+}

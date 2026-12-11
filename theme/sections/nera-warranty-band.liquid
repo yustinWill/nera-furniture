@@ -1,0 +1,22 @@
+{%- comment -%} Home: warranty band. CONTENT-MODEL §4: heading, text, image, button. {%- endcomment -%}
+<section class="section warranty-band">
+  <div class="wrap band-grid">
+    <div>{% if section.settings.image %}{{ section.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: '' }}{% endif %}<h2>{{ section.settings.heading | escape }}</h2></div>
+    <div>{% if section.settings.text != blank %}<p>{{ section.settings.text | escape }}</p>{% endif %}{% if section.settings.button != blank %}<a class="btn ghost" href="{{ section.settings.link | default: '/pages/garansi' }}">{{ section.settings.button | escape }}</a>{% endif %}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Garansi",
+  "class": "nera-warranty-band",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Judul", "default": "Cek garansi dalam satu langkah." },
+    { "type": "textarea", "id": "text", "label": "Teks", "default": "Scan QR pada kartu garansi, atau masukkan kode garansi Anda." },
+    { "type": "image_picker", "id": "image", "label": "Foto" },
+    { "type": "text", "id": "button", "label": "Label tombol", "default": "Cek garansi" },
+    { "type": "url", "id": "link", "label": "Tautan" }
+  ],
+  "presets": [{ "name": "Garansi" }]
+}
+{% endschema %}

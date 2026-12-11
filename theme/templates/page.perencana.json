@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "nera-planner",
+      "blocks": {
+        "t1": { "type": "template", "settings": { "label": "Satu workstation", "width_cm": 300, "depth_cm": 250, "items": "meja-elektrik-dual × 1\nkursi-ergonomis × 1" } },
+        "t2": { "type": "template", "settings": { "label": "Tim 4 orang", "width_cm": 640, "depth_cm": 420, "items": "meja-elektrik-dual × 4\nkursi-ergonomis × 4" } },
+        "t3": { "type": "template", "settings": { "label": "Ruang rapat", "width_cm": 500, "depth_cm": 380, "items": "meja-rapat × 1\nkursi-rapat × 6" } }
+      },
+      "block_order": ["t1", "t2", "t3"],
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

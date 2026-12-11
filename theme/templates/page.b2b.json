@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "hero": { "type": "nera-hero", "settings": { "heading": "Kantor Anda, dirancang bersama Nera.", "text": "Dari satu ruang rapat sampai satu lantai penuh: kami bantu memilih, menata dan mengirim furnitur untuk tim Anda.", "button": "Minta konsultasi", "link": "#form" } },
+    "rooms": { "type": "nera-room-sets", "settings": { "heading": "Inspirasi ruang" } },
+    "form": {
+      "type": "nera-b2b-form",
+      "blocks": {
+        "name": { "type": "field", "settings": { "label": "Nama", "type": "text", "required": true } },
+        "company": { "type": "field", "settings": { "label": "Perusahaan", "type": "text" } },
+        "phone": { "type": "field", "settings": { "label": "WhatsApp", "type": "tel", "placeholder": "+62…", "required": true } },
+        "email": { "type": "field", "settings": { "label": "Email", "type": "email", "required": true } },
+        "notes": { "type": "field", "settings": { "label": "Kebutuhan Anda", "type": "textarea", "placeholder": "Mis. ruang rapat untuk 10 orang di Jakarta, pindah kantor bulan Maret." } },
+        "consent": { "type": "field", "settings": { "label": "Saya setuju dihubungi terkait permintaan ini.", "type": "checkbox", "required": true } }
+      },
+      "block_order": ["name", "company", "phone", "email", "notes", "consent"],
+      "settings": {}
+    }
+  },
+  "order": ["hero", "rooms", "form"]
+}

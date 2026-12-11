@@ -1,4 +1,4 @@
-# Panduan admin Nera — mengelola konten di Shopify (draf v1, 2026-12-11)
+# Panduan admin Nera — mengelola konten di Shopify (draf v2, 2026-12-11)
 
 Untuk tim Rexus yang mengisi dan merawat isi situs Nera setelah peluncuran.
 Nama field mengikuti `docs/CONTENT-MODEL.md`; jika keduanya berbeda, CONTENT-MODEL yang benar.
@@ -85,7 +85,8 @@ Tanpa data ini, fitur terkait tidak tampil. Fitur tidak rusak, hanya tersembunyi
 
 4. **Tag** ruang: `ruang:area-kerja`, `ruang:ruang-rapat`, `ruang:eksekutif`, atau `ruang:lobi`. Dengan tag ini produk masuk otomatis ke koleksi ruang.
 5. Tambahkan ke koleksi seri jika produk termasuk satu seri.
-6. **Status: Active.** Buka halaman produknya di situs dan cek: gambar ukuran muncul, dan tombol Rekomendasi muncul (hanya pada kursi dan meja).
+6. Catatan pengiriman dan garansi di halaman produk sama untuk semua produk: diatur sekali di **Customize › Product › Spesifikasi** (blok accordion), bukan per produk.
+7. **Status: Active.** Buka halaman produknya di situs dan cek: gambar ukuran muncul, dan tombol Rekomendasi muncul (hanya pada kursi dan meja).
 
 > Field yang kosong menyembunyikan bagiannya, tanpa pesan galat. Jika sebuah bagian tidak muncul,
 > periksa dulu field-nya.
@@ -99,7 +100,7 @@ Tanpa data ini, fitur terkait tidak tampil. Fitur tidak rusak, hanya tersembunyi
 ### C3. Koleksi seri baru
 
 1. **Collections › Create collection**, jenis **Manual**. Judul = nama seri, deskripsi = cerita singkat, gambar = foto utama.
-2. **Theme template:** `series`.
+2. **Theme template:** `series`. **Wajib.** Situs mengenali seri dari templat ini; tanpa templat ini koleksi tidak muncul di "Koleksi lainnya" dan "Dari koleksi" pada halaman produk.
 3. Metafields: **Tagline**, **Produk utama**, dan **Galeri** (1, 2, 3 atau 6 foto; jumlah lain membuat galeri tidak penuh).
 4. Tambahkan produk ke koleksi.
 5. Agar seri tampil di beranda: **Customize › Beranda › Seri** › tambahkan koleksinya.
@@ -111,13 +112,15 @@ Tanpa data ini, fitur terkait tidak tampil. Fitur tidak rusak, hanya tersembunyi
 3. **Denah (`plan`):** jangan diketik manual. Susun denahnya di halaman Perencana ruang di situs, lalu salin denahnya ke field ini.
    ⚠ Tombol "Salin denah" belum dibuat. Sampai tombol itu ada, minta bantuan pengembang.
 4. **Barang tambahan (`extras`):** barang yang ikut dibeli tetapi tidak digambar di denah, mis. lampu meja.
-5. Aktifkan **Web page** agar set ini punya halaman sendiri.
+5. Aktifkan **Web page** agar set ini punya halaman sendiri (alamatnya diawali `/pages/ruang/…` ⚠ belum dicek di toko).
 
 ### C5. Formulir pengadaan (B2B)
 
 **Customize › halaman B2B › Formulir.** Setiap field adalah satu blok:
 tambah, hapus, ubah nama, dan seret untuk mengubah urutan. Jenis field: teks, email, telepon,
 pilihan (isi opsinya satu per baris), centang, atau teks panjang. Centang **Wajib** jika perlu.
+
+Field berjenis email selalu dikirim sebagai alamat email pengirim (syarat Shopify). Isi keranjang atau denah ruangan pengunjung ikut terlampir otomatis sebagai "Lampiran", dan email diberi tag `b2b-konsultasi`. Judul, teks, foto dan pesan terima kasih formulir diatur di bagian yang sama.
 
 Nama field menjadi label di email masuk. Jika namanya diubah, filter email atau aturan otomatis
 yang memakai nama lama perlu disesuaikan.
@@ -130,11 +133,12 @@ dalam ruangan, serta daftar barang (satu baris per barang: `meja-elektrik-dual �
 ### C7. Beranda dan menu
 
 - **Beranda:** **Customize › Home page.** Setiap blok (hero, seri, Rekomendasi Produk, ruang, Inspirasi, B2B, garansi) bisa diubah teks dan fotonya, diurutkan ulang, atau disembunyikan.
-- **Menu:** **Online Store › Navigation › Main menu.** Kartu "Rekomendasi Produk" dan "Perencana ruang" di menu Produk diatur di **Customize › Header**.
+- **Menu:** **Online Store › Navigation › Main menu.** Kartu "Rekomendasi Produk" dan "Perencana ruang" diatur di **Customize › Header** sebagai blok; setiap blok memilih di bawah menu atas mana ia tampil.
+- **Tujuan tombol "Minta penawaran"** di seluruh situs: **Customize › Theme settings › halaman B2B**.
 
 ### C8. Garansi
 
-**Customize › halaman Garansi:** teks dan alamat sistem garansi Rexus. Klaim garansi tetap diproses
+**Customize › halaman Garansi:** teks, alamat sistem garansi Rexus, dan tanya-jawab (satu blok per pertanyaan). Klaim garansi tetap diproses
 di sistem Rexus yang sudah ada. Situs ini hanya meneruskan pengunjung ke sana.
 
 ---

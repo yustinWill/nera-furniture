@@ -1,0 +1,21 @@
+{%- comment -%}
+  CONTENT-MODEL §1 `model`: product media of type 3D model (GLB + USDZ). "Lihat dalam 3D" appears only when one
+  exists. model-viewer (the library Shopify uses for 3D media) loads only on the tap, so it costs nothing on load.
+{%- endcomment -%}
+{%- assign model = product.media | where: 'media_type', 'model' | first -%}
+{%- if model -%}
+  <section class="section p-3d" id="model-3d" data-nav="3D">
+    <div class="wrap">
+      <h2>Lihat dalam 3D</h2>
+      <div class="p-3d-stage" data-model>
+        {{ model.preview_image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: model.alt }}
+        <button type="button" class="btn" data-model-open>Lihat dalam 3D</button>
+        <template>{{ model | model_viewer_tag: image_size: '1200x' }}</template>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{ "name": "Produk: tampilan 3D", "class": "nera-product-3d", "settings": [] }
+{% endschema %}

@@ -1,0 +1,44 @@
+{%- comment -%}
+  Warranty hub (page "garansi"): link-out to Rexus's existing warranty system (PLAN §3, option 1).
+  Code check: REX + 2-digit year + 12 chars (no 0/O/1/I/L); other formats still go through. Re-verify before launch.
+{%- endcomment -%}
+<div class="wrap section">
+  <div class="band-grid" style="align-items:start">
+    <div>
+      <h1 style="font-size:clamp(36px,5vw,68px)">{{ section.settings.heading | escape }}</h1>
+      {%- if section.settings.text != blank %}<div class="muted" style="max-width:46ch">{{ section.settings.text }}</div>{% endif -%}
+      {%- for block in section.blocks -%}
+        <details class="acc" {{ block.shopify_attributes }}><summary>{{ block.settings.title | escape }}</summary><div>{{ block.settings.text }}</div></details>
+      {%- endfor -%}
+    </div>
+    <div>
+      <form id="warranty" class="form" action="{{ section.settings.url }}" method="get" target="_blank" data-url="{{ section.settings.url }}">
+        <label class="field"><span>Kode garansi</span><input type="text" name="barcode" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="REX25XXXXXXXXXXXX" maxlength="40"></label>
+        <button class="btn">Cek garansi</button>
+      </form>
+      <div id="w-out" class="verdict" hidden role="status" style="margin-top:24px"></div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Garansi",
+  "class": "nera-warranty",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Judul", "default": "Cek garansi." },
+    { "type": "richtext", "id": "text", "label": "Teks", "default": "<p>Scan QR pada kartu garansi dengan kamera ponsel, atau masukkan kode garansi di sini untuk memeriksa garansi produk Anda.</p>" },
+    { "type": "url", "id": "url", "label": "Alamat sistem garansi", "info": "Kode dikirim sebagai ?barcode=KODE. Prototipe: https://app.rexus.id/warranty/register (periksa ulang sebelum live)." }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Tanya jawab",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Pertanyaan", "default": "Di mana kode garansi saya?" },
+        { "type": "richtext", "id": "text", "label": "Jawaban" }
+      ]
+    }
+  ]
+}
+{% endschema %}
