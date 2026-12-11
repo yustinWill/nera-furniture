@@ -1124,7 +1124,7 @@ function planner(root, current, opts = {}) {
       <div class="verdict pl-verdict" role="status" aria-live="polite"></div>
     </div>
     <div class="pl-side">
-      ${cartMode ? "" : `<div><p class="label">Mulai dari templat</p><div class="pills">${TEMPLATES.map(([n], i) => `<button type="button" class="pill" data-tpl="${i}">${n}</button>`).join("")}</div></div>`}
+      ${cartMode ? "" : `<div class="pl-tpl"><p class="label">Mulai dari templat</p><div class="pills">${TEMPLATES.map(([n], i) => `<button type="button" class="pill" data-tpl="${i}">${n}</button>`).join("")}</div></div>`}
       <div class="pl-extra" hidden></div>
       <div class="pl-listwrap"><p class="label">${cartMode ? "Belum ada di denah" : "Item di denah"}</p><div class="pl-list"></div></div>
       ${cartMode ? "" : `<dl class="pl-stats pl-total"></dl>

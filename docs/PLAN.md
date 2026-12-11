@@ -441,3 +441,4 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
 - v0.6z36: B2B: the room photos got a visible heading "Inspirasi ruang" + "Lihat semua ruang" (they are the inspiration rooms, not client jobs; the hero cue said "Lihat karya", now "Lihat inspirasi"). Phones: the 6 tiles are 3 rows of 2 (220 px) instead of 6 stacked; page ~4,900 → ~4,000 px. Back-to-top hidden while a form field has focus. Phone hero shades reach up behind the wrapped text (B2B .bh-photo; .series-row.k-hero = projects + collection heroes); desktop shades unchanged.
 - v0.6z37: "Karya kami" removed everywhere: footer → "Layanan bisnis" (b2b.html); Untuk Bisnis menu → "Inspirasi ruang" (b2b.html#karya).
 - v0.6z38: Phones: footer bottom padding 88 px so the back-to-top button covers nothing at the end of the page.
+- v0.6z39: Planner on phones: "Mulai dari templat" moved above the room-size fields (.pl-side display: contents + .pl-tpl order -1); desktop unchanged.
