@@ -61,8 +61,10 @@ Rules:
 | `story_step` | `image` (file, image), `heading` (single_line_text), `text` (multi_line_text) | product scroll story |
 | `room_set` — `SETS[]` | `name`, `room_type` (choices `workstation meeting executive reception home`), `photo` (file), `gallery` (list.file), `story` (multi_line_text), `width_cm`, `depth_cm` (number_integer), `plan` (json: `[["handle", x, y, rotation], …]`, cm, rotation 0–3), `extras` (json: `[["handle", qty], …]`, items not drawn on the plan) | Inspirasi gallery, room pages (metaobject **web pages**, URL handle `ruang` ⚠, template `metaobject/room_set`), "Beli satu set" |
 
-`plan` is not typed by hand. It is copied out of the room planner (see ADMIN-GUIDE §6; the
-"Salin denah" button is not built yet).
+`plan` is not typed by hand. It is copied out of the room planner: inside the theme editor
+(`request.design_mode`; in the prototype `planner.html?admin`) the planner shows "Admin: salin ke
+Room set" with `width_cm`, `depth_cm`, `plan` and `extras` (accessories in the cart), each with a
+copy button (ADMIN-GUIDE C4). Columns and blocked areas (`cuts`) are not saved.
 
 ## 4. Theme editor (Online Store › Themes › Customize)
 
@@ -101,4 +103,3 @@ Changing these needs a developer. They are logic, not content:
 ## 6. Not built (no contract entry yet)
 
 - Product lookbook ("Di berbagai ruang").
-- Planner "Salin denah" button (copies a layout into `room_set.plan`).

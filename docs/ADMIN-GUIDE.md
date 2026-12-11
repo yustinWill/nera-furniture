@@ -109,9 +109,10 @@ Tanpa data ini, fitur terkait tidak tampil. Fitur tidak rusak, hanya tersembunyi
 
 1. **Content › Metaobjects › Room set › Add entry.**
 2. Isi nama, jenis ruang, foto, galeri, cerita, dan lebar × dalam ruangan (cm).
-3. **Denah (`plan`):** jangan diketik manual. Susun denahnya di halaman Perencana ruang di situs, lalu salin denahnya ke field ini.
-   ⚠ Tombol "Salin denah" belum dibuat. Sampai tombol itu ada, minta bantuan pengembang.
-4. **Barang tambahan (`extras`):** barang yang ikut dibeli tetapi tidak digambar di denah, mis. lampu meja.
+3. **Denah (`plan`):** jangan diketik manual. Buka **Customize**, pilih halaman **Perencana ruang**, lalu susun denahnya di pratinjau. Di bawah tombol keranjang muncul kotak **"Admin: salin ke Room set"**. Kotak ini hanya tampil di editor tema, tidak untuk pengunjung. Klik **Salin** di setiap baris (Lebar, Kedalaman, Denah, Barang tambahan) dan tempel ke field yang namanya sama di Room set.
+   - Jika tombol menampilkan "Tekan Ctrl+C", teksnya sudah terpilih: tekan Ctrl+C (Mac: ⌘+C).
+   - Kolom dan area tertutup tidak ikut tersimpan. Set ruangan selalu persegi panjang.
+4. **Barang tambahan (`extras`):** barang yang ikut dibeli tetapi tidak digambar di denah, mis. lampu meja. Masukkan barang itu ke keranjang sebelum menyalin: aksesori di keranjang otomatis menjadi isi baris ini.
 5. Aktifkan **Web page** agar set ini punya halaman sendiri (alamatnya diawali `/pages/ruang/…` ⚠ belum dicek di toko).
 
 ### C5. Formulir pengadaan (B2B)

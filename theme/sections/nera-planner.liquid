@@ -27,7 +27,7 @@
 <div class="wrap section" style="padding-top:24px">
   <div class="head-row" style="margin-bottom:20px"><div><h1 style="font-size:clamp(30px,3.2vw,42px);margin:0 0 6px">{{ section.settings.heading | escape }}</h1>
     {%- if section.settings.text != blank %}<p class="muted" style="max-width:60ch">{{ section.settings.text | escape }}</p>{% endif %}</div></div>
-  <div id="planner" data-b2b="{{ settings.b2b_page.url | default: '/pages/b2b' }}"></div>
+  <div id="planner" data-b2b="{{ settings.b2b_page.url | default: '/pages/b2b' }}"{% if request.design_mode %} data-admin{% endif %}></div>
 </div>
 
 {% schema %}

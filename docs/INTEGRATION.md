@@ -254,7 +254,7 @@ Rollback:
 
 ## 12. Things the theme does not do yet
 
-- The planner's "Salin denah" button that exports `room_set.plan` JSON (CONTENT-MODEL §3) is not built.
+- The planner's "Salin denah" panel (copies `room_set` width, depth, plan and extras) is built but appears only inside the theme editor; ⚠ copying from the editor iframe is untested (no store yet).
 - The finder and planner read the first 250 products of the shop (`paginate by 250` ⚠); enough for launch.
 - Room pages look products up with `all_products`, ⚠ limited to 20 different handles per page.
 - Product JSON-LD comes from `{{ product | structured_data }}` ⚠; check with Google's Rich Results Test.

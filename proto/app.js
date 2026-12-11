@@ -1105,6 +1105,12 @@ function boxLabel(t, f, max) {
 function planner(root, current, opts = {}) {
   let pl = planGet(), sel = null, menu = false, fresh = null; // fresh = { uid, t } of the item just added
   const cartMode = !!opts.cart;
+  // admin only (prototype: ?admin, theme: inside the theme editor): the plan as room_set metaobject fields
+  const admin = !cartMode && new URLSearchParams(location.search).has("admin");
+  const roomSet = () => {
+    const ex = {}; store("cart").filter((x) => byH(x.h)?.type === "accessory").forEach((x) => (ex[x.h] = (ex[x.h] || 0) + x.qty));
+    return { width_cm: pl.w, depth_cm: pl.d, plan: JSON.stringify(pl.items.map((o) => [o.h, Math.round(o.x), Math.round(o.y), o.r || 0])), extras: JSON.stringify(Object.entries(ex)) };
+  };
   if (current && !pl.items.length) { pl.items.push(place(pl, current)); planSet(pl); }
   const num = (it) => pl.items.filter((o) => o.h === it.h).indexOf(it) + 1;
   // label: the visitor's own name for the box, else the product name (numbered only when it appears more than once)
@@ -1135,6 +1141,10 @@ function planner(root, current, opts = {}) {
         <a class="link-btn" href="b2b.html#form">Minta penawaran untuk denah ini</a>
         <button type="button" class="link-btn" data-pl-fill>Isi dari keranjang</button>
         <button type="button" class="link-btn" data-pl-clear>Kosongkan</button></div>`}
+      ${admin ? `<div class="pl-admin"><p class="label">Admin: salin ke Room set</p>
+        ${[["width_cm", "Lebar (cm)"], ["depth_cm", "Kedalaman (cm)"], ["plan", "Denah"], ["extras", "Barang tambahan"]].map(([k, n]) => `<div class="field"><span>${n} · ${k}</span>
+          <span class="pl-copy"><input readonly data-copy="${k}" aria-label="${n}"><button type="button" class="link-btn" data-copy-btn="${k}">Salin</button></span></div>`).join("")}
+        <p class="muted pl-admin-cut" hidden>Kolom dan area tertutup tidak ikut tersimpan: set ruangan selalu persegi panjang.</p></div>` : ""}
     </div></div>`;
   const svg = $(".pl-svg", root);
   $$("[data-room]", root).forEach((el) => (el.value = pl[el.dataset.room]));
@@ -1235,6 +1245,7 @@ function planner(root, current, opts = {}) {
       box.innerHTML = ex.length ? `<p>Ada di denah, belum di keranjang: ${ex.map(([p, n]) => `${n} × ${p.name}`).join(", ")}.</p>
         <div><button type="button" class="link-btn" data-extra="add">Tambahkan ke keranjang</button><button type="button" class="link-btn" data-extra="drop">Hapus dari denah</button></div>` : "";
     }
+    if (admin) { const v = roomSet(); $$("[data-copy]", root).forEach((el) => (el.value = v[el.dataset.copy])); $(".pl-admin-cut", root).hidden = !pl.cuts.length; }
     if (!quiet) { planSet(pl); document.dispatchEvent(new CustomEvent("planchange", { detail: root })); }
   }
   // another planner on the page (product page, cart panel) changed the plan: pick it up without echoing it back
@@ -1303,8 +1314,13 @@ function planner(root, current, opts = {}) {
     const k = e.target.dataset.room;
     if (k && +e.target.value >= 100) { pl[k] = Math.min(3000, Math.round(+e.target.value)); fitCuts(); draw(); }
   });
-  root.addEventListener("click", (e) => {
+  root.addEventListener("click", async (e) => {
     const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.copyBtn) { // clipboard API first; execCommand for the theme editor's iframe, else the text stays selected for Ctrl+C
+      const inp = $(`[data-copy="${b.dataset.copyBtn}"]`, root); inp.value = roomSet()[b.dataset.copyBtn]; inp.select();
+      const ok = await navigator.clipboard?.writeText(inp.value).then(() => true, () => false) || document.execCommand("copy");
+      b.textContent = ok ? "Tersalin ✓" : "Tekan Ctrl+C"; setTimeout(() => (b.textContent = "Salin"), 1600); return;
+    }
     const d = b.dataset, it = find(sel);
     if (d.shape === "col") { const c = { uid: rid(), x: snap5(pl.w / 2 - 20), y: snap5(pl.d / 2 - 20), w: 40, d: 40 }; pl.cuts.push(c); sel = c.uid; menu = true; }
     else if (d.shape) { pl.cuts = SHAPES[d.shape][1](pl.w, pl.d).map(([x, y, w, dd]) => ({ uid: rid(), x, y, w, d: dd })); sel = null; menu = false; }
