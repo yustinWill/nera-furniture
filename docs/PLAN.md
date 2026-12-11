@@ -442,3 +442,4 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
 - v0.6z37: "Karya kami" removed everywhere: footer → "Layanan bisnis" (b2b.html); Untuk Bisnis menu → "Inspirasi ruang" (b2b.html#karya).
 - v0.6z38: Phones: footer bottom padding 88 px so the back-to-top button covers nothing at the end of the page.
 - v0.6z39: Planner on phones: "Mulai dari templat" moved above the room-size fields (.pl-side display: contents + .pl-tpl order -1); desktop unchanged.
+- v0.6z40: Finder on phones: Kembali / Lanjut bar pinned to the bottom of the screen (sticky inside the wizard), full-width buttons; back-to-top hidden while the questions show (it would cover Lanjut).

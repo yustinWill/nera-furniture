@@ -1089,3 +1089,5 @@ body:has(:is(input, textarea, select):focus) .to-top { display: none; }
 }
 @media (max-width: 760px) { footer.site { padding-bottom: calc(88px + env(safe-area-inset-bottom)); } } /* room under the last footer row for the back-to-top button */
 @media (max-width: 900px) { [data-page="planner"] .pl-side { display: contents; } [data-page="planner"] .pl-tpl { order: -1; } } /* phones: templates first, the quickest start (visual order only; desktop keeps them in the side column) */
+@media (max-width: 760px) { .fx .step-nav { position: sticky; bottom: 0; z-index: 5; background: var(--bg); margin-inline: calc(-1 * var(--gutter)); padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom)); box-shadow: 0 -1px 0 var(--line); } .fx .step-nav .btn { flex: 1; } } /* phones: Lanjut stays in reach on short screens */
+@media (max-width: 760px) { body:has(#finder:not([hidden])) .to-top { display: none; } } /* would sit on Lanjut */
