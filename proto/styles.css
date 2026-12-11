@@ -966,7 +966,7 @@ html:has(#lb[open]) { overflow: hidden; }
 @media (max-width: 900px) {
   [data-page="planner"] .pl-main { display: contents; }
   [data-page="planner"] .pl-stage { position: sticky; top: var(--hh); z-index: 4; background: var(--bg); padding-bottom: 8px; box-shadow: 0 1px 0 var(--line); }
-  [data-page="planner"] .pl-svg { max-height: 34vh; }
+  [data-page="planner"] .pl-svg { max-height: 22vh; }
   [data-page="planner"] .pl-help { font-size: 12px; gap: 4px 14px; }
   [data-page="planner"] .pl-item text { display: none; }
   [data-page="planner"] .pl-item.sel text { display: block; }

@@ -456,3 +456,4 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
 - v0.6z51: "Belum yakin ukurannya?" link on product pages only for desks and chairs (type desk/chair); hidden on meeting tables, storage and accessories.
 - v0.6z52: Produk menu: Rekomendasi Produk is a small light block (surface grey, label + one-line title, no description) instead of the dark planner-style card, which looked heavy in that menu.
 - v0.6z53: Phone menu: Rekomendasi Produk uses the same light block as desktop (label + title), Perencana ruang keeps its dark bar; the arrow on those bars no longer touches the text (non-breaking space).
+- v0.6z54: Planner on phones: pinned plan capped at 22vh (was 34vh). Measured at 375×812 with "Tim 4 orang": pinned area 315 → 241 px, header + plan 47% → 38% of the screen; the list, total and buttons now scroll fully into view under it.
