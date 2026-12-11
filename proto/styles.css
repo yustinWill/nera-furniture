@@ -1096,4 +1096,4 @@ body:has(:is(input, textarea, select):focus) .to-top { display: none; }
 @media (max-width: 760px) { #drawer-cart .mini { grid-template-columns: 64px 1fr; align-items: start; } #drawer-cart .mini-act { grid-column: 2; display: flex; justify-content: space-between; align-items: center; } #drawer-cart .stepper button { width: 40px; height: 40px; } #drawer-cart .mini-act .link-btn { min-height: 40px; } } /* phones: text gets the full width, controls on their own row */
 @media (max-width: 760px) { #drawer-menu :is(details > div, .dm-util) { row-gap: 0; } #drawer-menu :is(details > div, .dm-util) a { display: flex; align-items: center; min-height: 44px; } } /* 44 px tap rows */
 .search-panel input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; } /* the close button is the only × */
-@media (max-width: 760px) { .search-panel .pill { min-height: 40px; padding: 8px 16px; } }
+@media (max-width: 760px) { .pill { min-height: 40px; padding: 8px 16px; } } /* every pill: 40 px tap target on phones */
