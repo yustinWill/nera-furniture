@@ -1,0 +1,31 @@
+<footer class="site">
+  <div class="wrap cols">
+    <div><a class="wordmark" href="index.html">NERA</a><p id="showroom" style="margin-top:16px;max-width:34ch">Showroom: North Skywalk, Lantai 2, Pondok Indah Mall 2, Jakarta Selatan<br>Kantor: Mangga Dua Mall Lantai 4 No. 1, Jakarta</p><p><a href="tel:+6282211008668">(+62) 822-1100-8668</a><br><a href="mailto:cs@rexus.id">cs@rexus.id</a></p></div>
+    <div><h4>Produk</h4><ul><li><a href="shop.html?type=kursi">Kursi</a></li><li><a href="shop.html?type=meja">Meja</a></li><li><a href="shop.html?type=penyimpanan">Penyimpanan</a></li><li><a href="shop.html?type=aksesori">Aksesori</a></li><li><a href="shop.html">Semua produk</a></li></ul></div>
+    <div><h4>Ruang</h4><ul><li><a href="shop.html?space=workstation">Area kerja</a></li><li><a href="shop.html?space=meeting">Ruang rapat</a></li><li><a href="shop.html?space=executive">Ruang eksekutif</a></li><li><a href="shop.html?space=reception">Lobi &amp; lounge</a></li><li><a href="projects.html">Inspirasi ruang</a></li><li><a href="planner.html">Perencana ruang</a></li></ul></div>
+    <div><h4>Untuk Bisnis</h4><ul><li><a href="b2b.html#karya">Karya kami</a></li><li><a href="b2b.html#form">Konsultasi &amp; penawaran</a></li></ul></div>
+    <div><h4>Bantuan</h4><ul><li><a href="finder.html">Product Finder</a></li><li><a href="warranty.html">Cek garansi</a></li><li><a href="contact.html">Hubungi kami</a></li></ul></div>
+  </div>
+</footer>
+
+<!-- overlays: Shopify = cart drawer / predictive search / menu drawer sections (Dawn has all three) -->
+<div class="overlay" id="ov" hidden></div>
+<aside class="drawer" id="drawer-menu" hidden aria-label="Menu">
+  <div class="drawer-head"><a class="wordmark" href="index.html">NERA</a><button type="button" class="icon" data-close aria-label="Tutup">✕</button></div>
+  <div class="drawer-body" id="dm-body"></div>
+</aside>
+<aside class="drawer right" id="drawer-cart" hidden aria-label="Keranjang">
+  <div class="drawer-head"><h3>Keranjang</h3><button type="button" class="icon" data-close aria-label="Tutup">✕</button></div>
+  <div class="drawer-body" id="dcart-list"></div>
+  <div class="drawer-foot"><span id="dcart-sum"></span><button type="button" class="btn">Checkout</button><a class="link" href="b2b.html#form">Minta penawaran untuk isi keranjang</a><p class="muted small">Ongkir dihitung saat checkout.</p></div>
+</aside>
+<section class="plan-panel" id="plan-panel" hidden aria-label="Denah ruangan untuk keranjang">
+  <div class="drawer-head"><div><h3>Denah ruangan</h3><p class="muted small" style="margin:4px 0 0">Isi denah mengikuti keranjang Anda.</p></div><button type="button" class="link-btn" data-plan-close>Tutup denah</button></div>
+  <div class="plan-panel-body"><div id="cart-planner"></div></div>
+</section>
+<div class="search-panel" id="drawer-search" hidden role="dialog" aria-label="Cari produk">
+  <div class="wrap">
+    <form id="q-form" role="search"><input type="search" id="q" placeholder="Cari kursi, meja…" autocomplete="off" aria-label="Cari produk"><button type="button" class="icon" data-close aria-label="Tutup">✕</button></form>
+    <div id="q-results"></div>
+  </div>
+</div>

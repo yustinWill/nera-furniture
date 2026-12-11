@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id" data-gaya="okamura">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Untuk Bisnis — Nera</title>
+<meta name="description" content="Ruang kantor yang dirancang Nera, dan konsultasi gratis untuk menata kantor Anda.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body data-page="b2b">
+{{HEADER}}
+<main>
+  <section class="b2b-hero">
+    <figure class="bh-photo" id="bh-photo"></figure>
+    <div class="wrap bh-body">
+      <h1>Kantor Anda, dirancang bersama Nera.</h1>
+      <p>Dari satu ruang rapat sampai satu lantai penuh: kami bantu memilih, menata dan mengirim furnitur untuk tim Anda.</p>
+      <div class="cta"><a class="btn light" href="#form">Minta konsultasi</a></div>
+    </div>
+    <a class="p-cue" href="#karya">Lihat karya</a>
+  </section>
+
+  <section class="wrap section" id="karya">
+    <div class="karya" id="karya-grid"></div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <ol class="steps3">
+      <li><b>01</b><h3>Ceritakan ruang Anda</h3><p>Isi formulir singkat di bawah, atau kunjungi showroom kami.</p></li>
+      <li><b>02</b><h3>Tim Nera menghubungi Anda</h3><p>Lewat WhatsApp atau telepon, untuk memahami kebutuhan tim Anda.</p></li>
+      <li><b>03</b><h3>Usulan &amp; penawaran</h3><p>Usulan tata letak, daftar produk dan harga volume untuk seluruh ruangan.</p></li>
+    </ol>
+  </section>
+
+  <section class="consult" id="form">
+    <div class="wrap consult-grid">
+      <div class="consult-intro">
+        <figure class="consult-photo" id="consult-photo"></figure>
+        <div class="ci-text"><h2>Ceritakan ruang Anda.</h2><p>Tim Nera akan menghubungi Anda lewat WhatsApp.</p></div>
+      </div>
+      <div>
+        <form id="b2b" class="form" method="post" action="/contact#contact_form" novalidate>
+          <input type="hidden" name="form_type" value="contact"><input type="hidden" name="contact[tags]" value="b2b-konsultasi"><input type="hidden" name="contact[lampiran]">
+          <div class="row">
+            <label class="field"><span>Nama *</span><input type="text" name="contact[name]" required autocomplete="name"></label>
+            <label class="field"><span>Perusahaan</span><input type="text" name="contact[company]" autocomplete="organization"></label>
+          </div>
+          <div class="row">
+            <label class="field"><span>WhatsApp *</span><input type="tel" name="contact[phone]" required autocomplete="tel" pattern="[0-9+ \(\)\-]{8,20}" placeholder="+62…"></label>
+            <label class="field"><span>Email *</span><input type="email" name="contact[email]" required autocomplete="email"></label>
+          </div>
+          <label class="field"><span>Kebutuhan Anda</span><textarea name="contact[notes]" rows="3" placeholder="Mis. ruang rapat untuk 10 orang di Jakarta, pindah kantor bulan Maret."></textarea></label>
+          <label class="check" id="attach" hidden></label>
+          <label class="check"><input type="checkbox" required name="contact[consent]"> Saya setuju dihubungi terkait permintaan ini. <a href="https://rexus.id/policies/privacy-policy" target="_blank" rel="noopener">Kebijakan privasi</a></label>
+          <div class="step-nav"><button class="btn">Kirim</button></div>
+        </form>
+        <section id="b2b-done" class="done" hidden tabindex="-1"></section>
+      </div>
+    </div>
+  </section>
+
+</main>
+{{FOOTER}}
+</body>
+</html>

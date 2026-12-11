@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id" data-gaya="okamura">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produk — Nera</title>
+<meta name="description" content="Halaman produk: hero, tampilan 3D bergulir, fitur, galeri ruang dan spesifikasi.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+<!-- Shopify: {{ product | structured_data }} outputs Product JSON-LD; BreadcrumbList from Liquid (no visible crumbs, as on the reference). -->
+</head>
+<body data-page="product">
+{{HEADER}}
+<main>
+  <section class="p-hero">
+    <img id="p-hero-img" alt="" fetchpriority="high">
+    <div class="wrap p-hero-copy">
+      <p class="label" id="p-cat"></p>
+      <h1 id="name">Produk</h1>
+      <p class="p-tagline" id="tagline"></p>
+    </div>
+    <a class="p-cue" href="#ikhtisar">Lihat detail</a>
+  </section>
+
+  <nav class="p-nav" aria-label="Navigasi produk">
+    <div class="wrap">
+      <b id="pn-name"></b>
+      <div class="p-links">
+        <a href="#ikhtisar">Ikhtisar</a><a href="#tampilan-3d">3D</a><a href="#galeri">Galeri</a><a href="#fitur">Fitur</a><a href="#spesifikasi">Spesifikasi</a>
+      </div>
+      <span class="pn-buy"><span id="pn-price"></span><button class="btn" type="button" id="pn-btn"></button></span>
+    </div>
+  </nav>
+
+  <section class="section" id="ikhtisar">
+    <div class="wrap">
+      <p class="p-statement" id="statement"></p>
+      <div class="p-desc" id="desc" hidden></div>
+      <div class="p-overview">
+        <div class="p-buyimg"><figure id="buy-img" data-lb="beli"></figure><div class="buy-thumbs" id="buy-thumbs" role="group" aria-label="Foto produk"></div></div>
+        <div class="p-buy">
+          <h2 class="p-buyname" id="buy-name"></h2>
+          <p class="price" id="price">—</p>
+          <div id="opts"></div>
+          <div class="qty-row">
+            <span class="stepper big"><button type="button" data-step="-1" aria-label="Kurangi jumlah">−</button><input type="number" id="qty" min="1" value="1" inputmode="numeric" aria-label="Jumlah unit"><button type="button" data-step="1" aria-label="Tambah jumlah">+</button></span>
+            <span class="muted small" id="qty-hint"></span>
+          </div>
+          <div class="buy-actions"><button class="btn" id="add" type="button">Tambah ke keranjang</button></div>
+          <h3 class="label">Ukuran</h3>
+          <table class="spec" id="spec"></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="showcase" id="tampilan-3d" aria-label="Cerita produk" hidden>
+    <div class="sc-stage">
+      <div class="sc-model" id="sc-model"></div>
+      <div class="wrap sc-copy">
+        <p class="label" id="sc-label"></p>
+        <ol class="sc-steps" id="sc-steps"></ol>
+      </div>
+      <div class="sc-meter" aria-hidden="true"><b id="sc-h"></b><span>cm</span></div>
+      <div class="sc-bar" id="sc-bar" aria-hidden="true"></div>
+      <p class="sc-credit" id="sc-credit"></p>
+    </div>
+  </section>
+
+  <section class="p-gallery" id="galeri" aria-label="Galeri" data-lb="produk"></section>
+
+  <section id="fitur" class="p-features"></section>
+
+  <section class="section" id="lookbook">
+    <div class="wrap">
+      <h2>Di berbagai ruang</h2>
+      <div class="look-grid" id="look-grid"></div>
+    </div>
+  </section>
+
+  <section class="section p-specs" id="spesifikasi">
+    <div class="wrap">
+      <div class="print-head" id="print-head"></div>
+      <div><h2>Spesifikasi</h2><div class="dl-list no-print" id="downloads"></div></div>
+      <div>
+        <dl class="spec-table" id="spec-table"></dl>
+        <div class="no-print">
+          <details class="acc"><summary>Pengiriman &amp; instalasi</summary><div>Ongkir dihitung saat checkout. Instalasi untuk pesanan kantor diatur bersama tim Nera setelah pembayaran.</div></details>
+          <details class="acc"><summary>Garansi</summary><div>Daftarkan dan klaim garansi secara online. <a href="warranty.html">Cek garansi →</a></div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="lainnya" style="padding-top:0">
+    <div class="wrap">
+      <div class="head-row"><h2>Produk lain</h2><a class="link" id="more-link" href="shop.html">Lihat semua</a></div>
+      <div class="grid" id="more"></div>
+    </div>
+  </section>
+</main>
+{{FOOTER}}
+</body>
+</html>

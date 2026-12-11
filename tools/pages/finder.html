@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id" data-gaya="okamura">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Finder — Nera</title>
+<meta name="description" content="Temukan meja dan kursi yang sesuai dengan tinggi badan dan cara kerja Anda.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body data-page="finder">
+{{HEADER}}
+<main>
+  <h1 class="sr-only">Product Finder</h1>
+  <form id="finder" class="fx wrap" novalidate>
+    <div class="fx-q">
+      <div class="fx-prog" aria-hidden="true"></div>
+      <p class="fx-count" id="fx-count" aria-live="polite"></p>
+
+      <fieldset class="step" data-k="what">
+        <legend class="q">Apa yang sedang Anda cari?</legend>
+        <div class="choices fx-cards">
+          <label class="choice"><input type="radio" name="what" value="set" checked><span><b>Set lengkap</b><small>Meja dan kursi yang serasi</small></span></label>
+          <label class="choice"><input type="radio" name="what" value="chair"><span><b>Kursi saja</b><small>Sudah punya meja</small></span></label>
+          <label class="choice"><input type="radio" name="what" value="desk"><span><b>Meja saja</b><small>Sudah punya kursi</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="step" data-k="height">
+        <legend class="q">Berapa tinggi badan Anda?</legend>
+        <output class="fx-h" id="fx-h" for="fx-range"></output>
+        <input class="fx-range" id="fx-range" type="range" name="height" min="140" max="205" step="1" value="170" aria-label="Tinggi badan dalam cm">
+        <p class="muted" id="fx-ergo"></p>
+      </fieldset>
+
+      <fieldset class="step" data-k="hours" data-skip="chair">
+        <legend class="q">Berapa lama Anda bekerja di meja setiap hari?</legend>
+        <div class="choices fx-cards">
+          <label class="choice"><input type="radio" name="hours" value="short"><span><b>Kurang dari 4 jam</b><small>Sesekali</small></span></label>
+          <label class="choice"><input type="radio" name="hours" value="mid" checked><span><b>4 sampai 8 jam</b><small>Hari kerja normal</small></span></label>
+          <label class="choice"><input type="radio" name="hours" value="long"><span><b>Lebih dari 8 jam</b><small>Hampir sepanjang hari</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="step" data-k="setup" data-skip="chair">
+        <legend class="q">Apa yang biasanya ada di meja Anda?</legend>
+        <div class="choices fx-cards">
+          <label class="choice"><input type="radio" name="setup" value="laptop"><span><b>Laptop</b><small>Meja ringkas sudah cukup</small></span></label>
+          <label class="choice"><input type="radio" name="setup" value="one" checked><span><b>Satu monitor</b><small>Dengan laptop atau PC</small></span></label>
+          <label class="choice"><input type="radio" name="setup" value="two"><span><b>Dua monitor atau lebih</b><small>Butuh meja yang lebar</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="step" data-k="style" data-skip="desk">
+        <legend class="q">Kursi seperti apa yang Anda suka?</legend>
+        <div class="choices fx-cards fx-photo" id="fx-style"></div>
+      </fieldset>
+
+      <div class="step-nav"><button class="btn ghost" type="button" id="back">Kembali</button><button class="btn" id="next">Lanjut</button></div>
+    </div>
+    <figure class="fx-vis" id="fx-vis" aria-hidden="true"></figure>
+  </form>
+
+  <section id="result" class="wrap fx-result" hidden aria-live="polite" tabindex="-1"></section>
+</main>
+{{FOOTER}}
+</body>
+</html>

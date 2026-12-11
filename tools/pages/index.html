@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id" data-gaya="okamura">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nera — Furnitur Kantor</title>
+<meta name="description" content="Nera: kursi dan meja kerja untuk kantor, ruang rapat, ruang eksekutif dan lobi.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+<!-- Shopify: Organization JSON-LD rendered by Liquid in theme.liquid (url/logo from the shop settings) -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Nera"}</script>
+</head>
+<body data-page="home">
+{{HEADER}}
+<main>
+  <section class="hero">
+    <img id="hero-img" data-w="2000" data-r="1.78" data-sizes="100vw" fetchpriority="high" alt="">
+    <div class="wrap">
+      <p class="series-name" aria-hidden="true" id="hero-name"></p>
+      <h1 class="series-tag" id="hero-tag"></h1>
+      <p class="series-meta"><span id="hero-count"></span></p>
+    </div>
+    <a class="hero-link" href="collection.html"></a>
+    <a class="p-cue" href="#koleksi">Lihat koleksi</a>
+  </section>
+
+  <section aria-label="Koleksi" id="koleksi"><div id="series"></div></section>
+
+  <section class="section" id="ruang">
+    <div class="wrap">
+      <div class="head-row"><div><h2>Mulai dari ruang yang ingin Anda ubah.</h2></div><a class="link" href="shop.html">Semua produk</a></div>
+      <div class="cats spaces">
+        <a class="tile photo" href="shop.html?space=workstation"><img data-scene="workstation" data-w="900" data-r="1.333" data-sizes="(max-width: 760px) 50vw, 25vw" alt=""><div class="cap"><h3>Area kerja</h3></div></a>
+        <a class="tile photo" href="shop.html?space=meeting"><img data-scene="meeting" data-w="900" data-r="1.333" data-sizes="(max-width: 760px) 50vw, 25vw" alt=""><div class="cap"><h3>Ruang rapat</h3></div></a>
+        <a class="tile photo" href="shop.html?space=executive"><img data-scene="executive" data-w="900" data-r="1.333" data-sizes="(max-width: 760px) 50vw, 25vw" alt=""><div class="cap"><h3>Ruang eksekutif</h3></div></a>
+        <a class="tile photo" href="shop.html?space=reception"><img data-scene="reception" data-w="900" data-r="1.333" data-sizes="(max-width: 760px) 50vw, 25vw" alt=""><div class="cap"><h3>Lobi &amp; lounge</h3></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="head-row"><div><h2>Koleksi unggulan</h2></div><a class="link" href="shop.html">Semua produk</a></div>
+      <div class="grid" id="featured"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="head-row"><div><h2>Ruang yang dirancang lengkap.</h2></div><a class="link" href="projects.html">Lihat semua ruang</a></div>
+      <div class="insp-teaser" id="insp-teaser"></div>
+    </div>
+  </section>
+
+  <!-- features: editorial splits (photo + one idea + links), the pattern furniture brands use; store/help info lives in the footer -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap feat-split">
+      <figure class="fs-photo" id="fs-b2b"></figure>
+      <div class="fs-body">
+        <h2>Kantor Anda, dirancang bersama Nera.</h2>
+        <p class="muted">Dari satu ruang rapat sampai satu lantai penuh: kami bantu memilih, menata dan mengirim furnitur untuk tim Anda.</p>
+        <nav class="fs-links" aria-label="Untuk Bisnis">
+          <a href="b2b.html#karya">Lihat karya kami<span aria-hidden="true">→</span></a>
+          <a href="b2b.html#form">Minta konsultasi<span aria-hidden="true">→</span></a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="section warranty-band">
+    <div class="wrap band-grid">
+      <div><h2>Cek garansi dalam satu langkah.</h2></div>
+      <div><p>Scan QR pada kartu garansi, atau masukkan kode garansi Anda.</p><a class="btn ghost" href="warranty.html">Cek garansi</a></div>
+    </div>
+  </section>
+</main>
+{{FOOTER}}
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id" data-gaya="okamura">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hubungi Kami — Nera</title>
+<meta name="description" content="Telepon, email dan lokasi showroom Nera di Pondok Indah Mall 2, Jakarta.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body data-page="kontak">
+{{HEADER}}
+<main>
+  <section class="wrap section">
+    <div class="band-grid" style="align-items:start">
+      <div>
+        <h1 style="font-size:clamp(36px,5vw,68px)">Hubungi kami.</h1>
+        <p class="muted" style="max-width:46ch">Pertanyaan soal produk, pesanan atau pengiriman? Tim kami siap membantu.</p>
+        <dl class="ct-list">
+          <div><dt>Telepon</dt><dd><a href="tel:+6282211008668">(+62) 822-1100-8668</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:cs@rexus.id">cs@rexus.id</a></dd></div>
+          <div><dt>Garansi</dt><dd><a href="warranty.html">Cek garansi produk Anda</a></dd></div>
+        </dl>
+      </div>
+      <div>
+        <!-- Shopify: native {% form 'contact' %}; this JS only shows the thank-you state -->
+        <form id="kontak" class="form" method="post" action="/contact#contact_form">
+          <input type="hidden" name="form_type" value="contact"><input type="hidden" name="contact[tags]" value="kontak">
+          <label class="field"><span>Nama *</span><input type="text" name="contact[name]" required autocomplete="name"></label>
+          <label class="field"><span>Email *</span><input type="email" name="contact[email]" required autocomplete="email"></label>
+          <label class="field"><span>Pesan *</span><textarea name="contact[body]" rows="5" required></textarea></label>
+          <div class="step-nav"><button class="btn">Kirim pesan</button></div>
+        </form>
+        <section id="kontak-done" class="verdict" hidden tabindex="-1"><b>Pesan terkirim.</b> Kami akan membalas ke email Anda.</section>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section" id="lokasi" style="padding-top:0">
+    <h2>Lokasi</h2>
+    <div class="ct-loc">
+      <div id="locs">
+        <article class="loc"><h3>Showroom</h3><p>North Skywalk, Lantai 2, Pondok Indah Mall 2, Jakarta Selatan</p>
+          <button type="button" class="link-btn" data-q="Pondok Indah Mall 2, Jakarta Selatan" aria-pressed="true">Lihat di peta</button>
+          <a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Pondok+Indah+Mall+2+Jakarta" target="_blank" rel="noopener">Petunjuk arah ↗</a></article>
+        <article class="loc"><h3>Kantor</h3><p>Mangga Dua Mall Lantai 4 No. 1, Jakarta</p>
+          <button type="button" class="link-btn" data-q="Mangga Dua Mall, Jakarta" aria-pressed="false">Lihat di peta</button>
+          <a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Mangga+Dua+Mall+Jakarta" target="_blank" rel="noopener">Petunjuk arah ↗</a></article>
+      </div>
+      <iframe id="map" title="Peta lokasi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Pondok%20Indah%20Mall%202%2C%20Jakarta%20Selatan&amp;output=embed"></iframe>
+    </div>
+  </section>
+</main>
+{{FOOTER}}
+</body>
+</html>

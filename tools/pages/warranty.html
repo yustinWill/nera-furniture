@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id" data-gaya="okamura">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cek Garansi — Nera</title>
+<meta name="description" content="Cek garansi produk Nera dengan kode atau QR pada kartu garansi.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body data-page="warranty">
+{{HEADER}}
+<main class="wrap section">
+  <div class="band-grid" style="align-items:start">
+    <div>
+      <h1 style="font-size:clamp(36px,5vw,68px)">Cek garansi.</h1>
+      <p class="muted" style="max-width:46ch">Scan QR pada kartu garansi dengan kamera ponsel, atau masukkan kode garansi di sini untuk memeriksa garansi produk Anda.</p>
+      <details class="acc"><summary>Di mana kode garansi saya?</summary><div>Kode garansi tercetak pada label QR garansi di produk Anda. Kode diawali <b>REX</b>, 17 karakter.</div></details>
+      <details class="acc"><summary>Cek status klaim</summary><div>Masuk ke <a href="https://app.rexus.id/warranty">app.rexus.id/warranty</a>, lalu buka <b>My Warranties</b>.</div></details>
+    </div>
+    <div>
+      <form id="warranty" class="form">
+        <label class="field"><span>Kode garansi</span><input type="text" name="code" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="REX25XXXXXXXXXXXX" maxlength="40"></label>
+        <button class="btn">Cek garansi</button>
+      </form>
+      <div id="w-out" class="verdict" hidden role="status" style="margin-top:24px"></div>
+    </div>
+  </div>
+</main>
+{{FOOTER}}
+</body>
+</html>

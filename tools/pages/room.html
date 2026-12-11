@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id" data-gaya="okamura">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruang — Nera</title>
+<meta name="description" content="Satu ruang kantor Nera: foto, denah dan semua produknya.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body data-page="room">
+{{HEADER}}
+<main>
+  <figure class="rm-photo series-row k-hero" id="rm-photo" data-lb="room"></figure>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Beranda</a></li><li><a href="projects.html">Inspirasi ruang</a></li><li aria-current="page" id="rm-crumb"></li></ol></nav>
+    <div class="rm-gal" id="rm-gal" data-lb="room" hidden></div>
+    <section class="rm-set" id="isi">
+      <h2>Isi ruangan ini</h2>
+      <ul class="rm-items" id="rm-items"></ul>
+      <div class="rm-buy">
+        <p class="rm-total"><span>Total set</span><b id="rm-total"></b></p>
+        <div class="rm-act"><button type="button" class="btn" id="rm-buy">Tambah set ke keranjang</button></div>
+        <p class="muted small">Denah set ini ikut masuk ke keranjang, dan bisa Anda ubah sesuai ruangan Anda.</p>
+      </div>
+    </section>
+  </div>
+  <section class="wrap rm-more-wrap"><h2>Ruang lainnya</h2><div class="rm-more" id="rm-more"></div><a class="link" href="projects.html">Semua inspirasi ruang</a></section>
+</main>
+{{FOOTER}}
+</body>
+</html>

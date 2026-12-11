@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id" data-gaya="okamura">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semua Produk — Nera</title>
+<meta name="description" content="Kursi dan meja kerja Nera untuk kantor, ruang rapat, ruang eksekutif dan lobi.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+<script>if (/[?&]space=[a-z]/.test(location.search)) document.documentElement.classList.add("sb");</script>
+</head>
+<body data-page="shop">
+{{HEADER}}
+<main>
+  <section class="series-row k-hero sb-hero" id="space-banner" hidden></section>
+  <div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Beranda</a></li><li id="crumb-here" aria-current="page">Semua produk</li></ol></nav>
+
+  <h2 class="sh-products" id="sb-products" hidden></h2>
+  <div class="head-row" id="title-row"><div><h1 id="title" style="font-size:clamp(36px,5vw,64px);margin:0">Semua produk</h1></div></div>
+
+  <div class="shop-bar">
+    <div class="cat-tabs" role="radiogroup" aria-label="Kategori">
+      <label><input type="radio" name="type" value="" form="ff" checked><span>Semua</span></label>
+      <label><input type="radio" name="type" value="kursi" form="ff"><span>Kursi</span></label>
+      <label><input type="radio" name="type" value="meja" form="ff"><span>Meja</span></label>
+      <label><input type="radio" name="type" value="penyimpanan" form="ff"><span>Penyimpanan</span></label>
+      <label><input type="radio" name="type" value="aksesori" form="ff"><span>Aksesori</span></label>
+    </div>
+    <div class="shop-tools">
+      <span class="muted" id="count">— produk</span>
+      <button type="button" class="tool" data-open="filters"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2"/></svg>Filter<span id="fcount"></span></button>
+      <label class="sort tool"><span class="muted">Urutkan:</span><select id="sort"><option value="">Unggulan</option><option value="asc">Harga terendah</option><option value="desc">Harga tertinggi</option></select></label>
+    </div>
+  </div>
+  <div class="pills" id="active"></div>
+  <div class="grid editorial" id="grid"></div>
+
+  <aside class="drawer right" id="drawer-filters" hidden aria-label="Filter">
+    <div class="drawer-head"><h3>Filter</h3><button type="button" class="icon" data-close aria-label="Tutup">✕</button></div>
+    <div class="drawer-body">
+      <form id="ff" onsubmit="return false">
+        <fieldset><legend>Ruang</legend>
+          <label class="opt"><input type="radio" name="space" value="" checked> Semua ruang</label>
+          <label class="opt"><input type="radio" name="space" value="workstation"> Area kerja</label>
+          <label class="opt"><input type="radio" name="space" value="meeting"> Ruang rapat</label>
+          <label class="opt"><input type="radio" name="space" value="executive"> Ruang eksekutif</label>
+          <label class="opt"><input type="radio" name="space" value="reception"> Lobi &amp; lounge</label>
+        </fieldset>
+        <fieldset><legend>Fitur</legend>
+          <label class="opt"><input type="checkbox" name="adj" value="1"> Height-adjustable</label>
+        </fieldset>
+        <fieldset><legend>Harga</legend>
+          <label class="opt"><input type="radio" name="price" value="" checked> Semua harga</label>
+          <label class="opt"><input type="radio" name="price" value="lt2"> &lt; Rp 2 jt</label>
+          <label class="opt"><input type="radio" name="price" value="mid"> Rp 2–10 jt</label>
+          <label class="opt"><input type="radio" name="price" value="gt10"> &gt; Rp 10 jt</label>
+        </fieldset>
+      </form>
+    </div>
+    <div class="drawer-foot"><button type="button" class="btn" data-close id="fshow">Tampilkan produk</button></div>
+  </aside>
+  </div>
+</main>
+{{FOOTER}}
+</body>
+</html>
