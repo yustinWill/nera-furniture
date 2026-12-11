@@ -1063,7 +1063,7 @@ img[style*="background-image"]:not(.in) { filter: blur(14px); }
 .k-row { margin-bottom: clamp(56px, 7vw, 112px); }
 .k-row .head-row p { margin: 6px 0 0; }
 @media (min-width: 761px) { .k-row .grid { grid-template-columns: repeat(var(--cols), 1fr); } }
-@media (max-width: 760px) { #k-hero .p-cue { display: none; } } /* collection hero on phones: the scroll hint collided with the tagline */
+@media (max-width: 760px) { .p-cue { display: none; } } /* phones: the corner scroll hint collides with wrapped hero text (room, collection); touch users scroll anyway */
 @media (max-width: 760px) { /* "Koleksi lainnya" / "Ruang lainnya": 2 columns, an odd last tile spans both */
   .rm-more { grid-template-columns: 1fr 1fr; gap: 8px; } .rm-more img { aspect-ratio: 3 / 4; } .rm-more span { left: 12px; bottom: 10px; font-size: 16px; }
   .rm-more a:last-child:nth-child(odd) { grid-column: 1 / -1; } .rm-more a:last-child:nth-child(odd) img { aspect-ratio: 2 / 1; } }

@@ -3,6 +3,7 @@
 Static HTML/CSS/JS prototype of the Nera office-furniture storefront (target: a Shopify custom theme, go-live January 2027).
 Products, prices, promotions, manuals and collection names are **demo data**; photos are hotlinked from Unsplash.
 
+- Live: https://yustinwill.github.io/nera-furniture/ — `.github/workflows/pages.yml` publishes only `proto/` on every push to `main`.
 - `proto/` — the site. View it with `python3 -m http.server 4747 --bind 127.0.0.1 --directory proto` and open http://127.0.0.1:4747
 - `tools/pages/` — page sources; `tools/_header.html` / `_footer.html` replace `{{HEADER}}` / `{{FOOTER}}`. Rebuild a page from `tools/`:
   ```
