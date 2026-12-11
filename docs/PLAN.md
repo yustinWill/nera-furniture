@@ -450,3 +450,4 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
 - v0.6z45: Search: browser blue clear × hidden (close is the only ×); popular chips 40 px on phones.
 - v0.6z46: All pills 40 px on phones (one rule; replaces the search-only rule): room filters on Inspirasi ruang, search chips, the rest.
 - v0.6z47: Consultation form checkboxes: box at left with the text wrapping beside it (was: long text dropping under the box), 18 px, black like the rest of the site.
+- v0.6z48: Shop grid on desktop: an unfilled last row shares the space: one card left = full-width landscape card, two small left = two large half-width cards (13 products ended with one lone small card).

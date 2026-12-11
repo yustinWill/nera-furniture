@@ -1097,3 +1097,10 @@ body:has(:is(input, textarea, select):focus) .to-top { display: none; }
 @media (max-width: 760px) { #drawer-menu :is(details > div, .dm-util) { row-gap: 0; } #drawer-menu :is(details > div, .dm-util) a { display: flex; align-items: center; min-height: 44px; } } /* 44 px tap rows */
 .search-panel input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; } /* the close button is the only × */
 @media (max-width: 760px) { .pill { min-height: 40px; padding: 8px 16px; } } /* every pill: 40 px tap target on phones */
+/* desktop: an unfilled last row shares the space (filters change the count): a lone card runs full width, two small ones become two large */
+@media (min-width: 761px) {
+  .grid.editorial > .card:last-child:is(:nth-child(5n+1), :nth-child(5n+3)) { grid-column: 1 / -1; }
+  .grid.editorial > .card:last-child:is(:nth-child(5n+1), :nth-child(5n+3)) .card-img { aspect-ratio: 16 / 7; }
+  .grid.editorial > .card:nth-child(5n+3):nth-last-child(2), .grid.editorial > .card:nth-child(5n+4):last-child { grid-column: span 3; }
+  .grid.editorial > .card:nth-child(5n+3):nth-last-child(2) .card-img, .grid.editorial > .card:nth-child(5n+4):last-child .card-img { aspect-ratio: 1; }
+}
