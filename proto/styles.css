@@ -723,7 +723,8 @@ img[data-fade] { background-color: var(--surface); }
 .steps3 h3 { margin: 10px 0 8px; font-size: 20px; }
 .steps3 p { margin: 0; color: var(--muted); font-size: 14px; }
 @media (max-width: 900px) { .consult-grid { grid-template-columns: 1fr; } .karya { grid-template-columns: 1fr 1fr; } .steps3 { grid-template-columns: 1fr; } }
-@media (max-width: 560px) { .karya { grid-template-columns: 1fr; grid-auto-rows: 260px; } .karya a:first-child { grid-column: auto; grid-row: auto; } }
+@media (max-width: 560px) { .karya { grid-template-columns: 1fr 1fr; grid-auto-rows: 220px; gap: 8px; } .karya a:first-child { grid-column: auto; grid-row: auto; }
+  .karya span { left: 12px; right: 12px; bottom: 10px; font-size: 12px; } .karya b { font-size: 15px; line-height: 1.25; } } /* 6 tiles = 3 rows of 2 (was 6 stacked, ~1,750 px) */
 /* consultation: photo with the heading on it | quiet underline fields */
 .consult { padding: clamp(64px, 9vw, 128px) 0; border-top: 1px solid var(--line); }
 .consult-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 112px); align-items: stretch; }
@@ -1079,3 +1080,10 @@ html:has(#lb[open]) { overflow: hidden; }
 .to-top { position: fixed; right: var(--gutter); bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 30; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); color: var(--ink); cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.08); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .25s, transform .25s, visibility .25s; }
 .to-top.on { opacity: 1; visibility: visible; transform: none; }
 [data-page="planner"] .to-top { display: none; }
+/* back to top: out of the way while typing in a form */
+body:has(:is(input, textarea, select):focus) .to-top { display: none; }
+/* phones: hero text wraps full width over the photo, so the shade must reach up behind all of it */
+@media (max-width: 760px) {
+  .bh-photo::after { background: linear-gradient(0deg, rgba(0,0,0,.75), rgba(0,0,0,.45) 55%, rgba(0,0,0,.15) 85%); }
+  .series-row.k-hero::after { background: linear-gradient(0deg, rgba(0,0,0,.72), rgba(0,0,0,.4) 50%, transparent 85%); }
+}
