@@ -449,3 +449,4 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
 - v0.6z44: Menu on phones: every link in the sections and the Cek garansi / Hubungi kami links is a 44 px row (was 22 px + 10 px gap).
 - v0.6z45: Search: browser blue clear × hidden (close is the only ×); popular chips 40 px on phones.
 - v0.6z46: All pills 40 px on phones (one rule; replaces the search-only rule): room filters on Inspirasi ruang, search chips, the rest.
+- v0.6z47: Consultation form checkboxes: box at left with the text wrapping beside it (was: long text dropping under the box), 18 px, black like the rest of the site.
