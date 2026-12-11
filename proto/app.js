@@ -1341,6 +1341,8 @@ function planner(root, current, opts = {}) {
     if (d.c && it) it.c = d.c;
     if (d.plTo) {
       const n = {}; pl.items.forEach((x) => (n[x.h] = (n[x.h] || 0) + 1));
+      // these units are already on the plan: mark them as followed first, so the cart change doesn't place them twice
+      Object.entries(n).forEach(([h, q]) => (pl.seen = { ...pl.seen, [h]: cartQty(h) + q })); planSet(pl);
       Object.entries(n).forEach(([h, q]) => addTo(d.plTo, h, q)); openDrawer(d.plTo, b);
     }
     if (d.plFill !== undefined) fill();
