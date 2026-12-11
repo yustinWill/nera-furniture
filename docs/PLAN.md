@@ -444,3 +444,4 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
 - v0.6z39: Planner on phones: "Mulai dari templat" moved above the room-size fields (.pl-side display: contents + .pl-tpl order -1); desktop unchanged.
 - v0.6z40: Finder on phones: Kembali / Lanjut bar pinned to the bottom of the screen (sticky inside the wizard), full-width buttons; back-to-top hidden while the questions show (it would cover Lanjut).
 - v0.6z41: Shop filter: "Height-adjustable" → "Tinggi bisa diatur" (filter, card label, active chip); filter rows 44 px on phones.
+- v0.6z42: Home on phones: "Lihat karya kami" → "Lihat inspirasi ruang"; room-tile labels (.tile .cap, .insp-teaser span) inset 12 px like the other phone tiles, so "Lobi & ruang tunggu" no longer touches the edge.
