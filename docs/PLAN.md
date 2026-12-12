@@ -495,3 +495,4 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
   instead of stacking at 0,0 (seen live: 12-item meeting room put 2 chairs on top of another).
 - v0.6z73: Quote attachment marks products only partly on the plan: "6 × Kursi Rapat Krom (4 di denah)"; the theme puts it on
   the first cart line of that product ("(4 dari 6 di denah)" when the product spans several variant lines).
+- v0.6z74: Planner list (page and drawer) in cart order, accessories in their place, instead of catalogue order.

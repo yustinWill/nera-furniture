@@ -240,7 +240,8 @@ function planner(root, opts = {}) {
       const f = document.activeElement?.closest?.(".pl-list button"), key = f && (f.dataset.plAdd ? `[data-pl-add="${f.dataset.plAdd}"]` : `[data-pl-del="${f.dataset.plDel}"]`);
       // full planner: the list IS the cart. Floor items (on the plan) first, then accessories, which are not placed
       const rows = cartMode ? shown : shown.filter((p) => count(p.h) || cartQty(p.h));
-      $(".pl-list", root).innerHTML = (rows.map(row).join("") + acc().map(accRow).join(""))
+      const at = (h) => { const i = window.NERA.cart.items.findIndex((i) => i.handle === h); return i < 0 ? Infinity : i; }; // list in cart order, accessories in their place
+      $(".pl-list", root).innerHTML = [...rows.map((p) => [at(p.h), row(p)]), ...acc().map((x) => [at(x.handle), accRow(x)])].sort((a, b) => a[0] - b[0]).map((r) => r[1]).join("")
         || `<p class="muted small">${cartMode ? "Keranjang kosong. Tambahkan produk ke keranjang untuk menatanya di sini." : `Keranjang masih kosong. Pilih templat, atau tambahkan produk dari <a href="/collections/all">halaman produk</a>.`}</p>`;
       if (key) $(key, root)?.focus();
     }
