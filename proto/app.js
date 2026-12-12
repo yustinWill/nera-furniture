@@ -407,7 +407,7 @@ function header() {
       ? `<p class="label">Pencarian populer</p><div class="pills">${["Kursi ergonomis", "Meja elektrik", "Meja rapat", "Kredensa", "Lampu meja"].map((s) => `<button type="button" class="pill" data-q="${s}">${s}</button>`).join("")}</div>`
       : hits.length
         ? `<div class="grid">${hits.slice(0, 4).map(card).join("")}</div><p style="margin-top:16px"><a class="link" href="shop.html?q=${encodeURIComponent(q)}">Lihat semua ${hits.length} hasil →</a></p>`
-        : `<p>Tidak ada hasil untuk “${esc(q)}”. Coba <a href="finder.html">Rekomendasi Produk</a> atau <a href="b2b.html#form">tanya tim korporat</a>.</p>`;
+        : `<p>Tidak ada produk yang cocok dengan “${esc(q)}”. Coba kata yang lebih umum, misalnya “kursi” atau “meja”. Masih belum ketemu? <a href="finder.html">Bantu saya memilih</a> atau <a href="b2b.html#form">tanya tim Nera</a>.</p>`;
   };
   inp.addEventListener("input", draw);
   out.addEventListener("click", (e) => { const s = e.target.dataset.q; if (s) { inp.value = s; draw(); inp.focus(); } });
