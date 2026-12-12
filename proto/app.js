@@ -1261,6 +1261,9 @@ function planner(root, current, opts = {}) {
     const stat = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
     $(".pl-area", root).innerHTML = stat("Luas lantai", `${area.toLocaleString("id-ID", { maximumFractionDigits: 1 })} m²`);
     if ($(".pl-total", root)) $(".pl-total", root).innerHTML = stat("Total keranjang", rp(total));
+    // empty cart: no "Rp 0" total and no button to an empty drawer (prices are never 0, so total 0 = empty cart)
+    $$(".pl-total, [data-pl-to]", root).forEach((el) => (el.hidden = !total));
+    $$(".pl-cta a, [data-pl-clear]", root).forEach((el) => (el.hidden = !pl.items.length)); // no quote for an empty plan, nothing to empty
     const v = $(".pl-verdict", root);
     const li = (l, n) => `<ul>${l.slice(0, n).map((t) => `<li>${t}</li>`).join("")}</ul>`;
     const tips = cartMode ? [] : soft; // the cart panel reports only real problems (overlap, outside the room)
