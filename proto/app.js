@@ -794,7 +794,9 @@ const pages = {
     const what = [units ? `${fromQs.length ? "pilihan Rekomendasi Produk" : "isi keranjang"} (${units} item)` : "", pl.items.length ? "denah ruangan" : ""].filter(Boolean).join(" dan ");
     $("#attach").hidden = !what;
     $("#attach").innerHTML = `<input type="checkbox" name="att" form="b2b" checked> Sertakan ${what}`;
-    const sync = () => (att.value = form.elements.att?.checked ? [...items.map(([p, n]) => `${n} × ${p.name}`), planSummary(pl)].filter(Boolean).join("; ") : "");
+    const lines = [...items.map(([p, n]) => `${n} × ${p.name}`), planSummary(pl)].filter(Boolean);
+    $("#attach").insertAdjacentHTML("afterend", `<div class="attach-preview" hidden>${pl.items.length ? planMini(pl) : ""}<p class="small">${lines.map(esc).join("<br>")}</p></div>`);
+    const sync = () => { const on = !!what && !!form.elements.att?.checked; $(".attach-preview").hidden = !on; att.value = on ? lines.join("; ") : ""; };
     $("#attach").addEventListener("change", sync); sync(); // #attach sits outside the form
 
     const msg = (el) => (el.validity.valueMissing ? (el.type === "checkbox" ? "Centang untuk melanjutkan." : "Wajib diisi.")
