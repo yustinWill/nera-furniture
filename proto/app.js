@@ -1067,11 +1067,8 @@ const SHAPES = [
   ["Bentuk U", (w, d) => [[snap5(w / 3), 0, snap5(w / 3), snap5(d * 0.5)]]],
 ];
 const planSet = (v) => { try { sessionStorage.setItem("plan", JSON.stringify(v)); } catch {} };
-const planSummary = (pl) => {
-  if (!pl.items.length) return "";
-  const n = {}; pl.items.forEach((x) => (n[x.h] = (n[x.h] || 0) + 1));
-  return `Denah ${pl.w} × ${pl.d} cm${pl.cuts?.length ? " (tidak persegi)" : ""}: ` + Object.entries(n).map(([h, q]) => `${q} × ${byH(h).name}`).join(", ");
-};
+// the plan's items are the cart's (the planner keeps them equal) and the "Lihat denah" link carries the layout: name the room only
+const planSummary = (pl) => (pl.items.length ? `Denah ${pl.w} × ${pl.d} cm${pl.cuts?.length ? " (tidak persegi)" : ""}` : "");
 const SWATCH = [["Krem", "#e7dfd3"], ["Kayu", "#c9b293"], ["Abu-abu", "#bfc5c9"], ["Biru", "#a9bfd6"], ["Hijau", "#b3c7a5"], ["Terakota", "#dfae95"]];
 
 // geometry: r = quarter turns; front of the item points down at r=0, then left, up, right

@@ -475,3 +475,5 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
 - v0.6z65: Full planner and cart are one: + / − / Duplikat / Hapus / templates / Kosongkan change the cart's floor items;
   on arrival the plan takes the cart's floor items exactly. "Tambah semua ke keranjang" and "Isi dari keranjang" removed;
   the button is now "Lihat keranjang". Theme waits for /cart.js before syncing and sends one absolute /cart/update.js.
+- v0.6z66: Lampiran names the room only ("Denah 400 × 300 cm"): the plan's items are the cart's, so listing them twice
+  bloated the email; the "Lihat denah" link carries the layout.
