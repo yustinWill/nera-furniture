@@ -174,7 +174,7 @@ function planner(root, opts = {}) {
     const n = count(p.h), q = cartQty(p.h);
     return `<div class="pl-row">${pimg(p, 120, "48px")}
       <div><span>${esc(p.name)}</span><br><span class="muted small">${!cartMode && n >= q ? `${p.w} × ${p.d} cm · ${rp(p.price)}` : n > q ? `${n} di denah · ${q} di keranjang` : `${n} dari ${q} di denah`}</span></div>
-      <span class="stepper"><button type="button" data-pl-del="${p.h}" aria-label="Kurangi ${esc(p.name)} dari ${cartMode ? "denah" : "keranjang"}"${(cartMode ? n : q) ? "" : " disabled"}>−</button><output>${cartMode ? n : q}</output><button type="button" data-pl-add="${p.h}" aria-label="Tambah ${esc(p.name)} ke denah${cartMode || n < q ? "" : " dan keranjang"}"${full(p.h) ? " disabled" : ""}>+</button></span></div>`;
+      <span class="stepper"><button type="button" data-pl-del="${p.h}" aria-label="Kurangi ${esc(p.name)} dari denah"${n ? "" : " disabled"}>−</button><output>${n}</output><button type="button" data-pl-add="${p.h}" aria-label="Tambah ${esc(p.name)} ke denah${cartMode || n < q ? "" : " dan keranjang"}"${full(p.h) ? " disabled" : ""}>+</button></span></div>`;
   };
   // full planner: the cart's floor items follow the plan; the other way round is planFollowCart
   // the plan never holds more than the cart: plan edits only GROW the cart (Duplikat, + when every unit is placed);
@@ -198,10 +198,10 @@ function planner(root, opts = {}) {
     // a template or Kosongkan moves many items at once: say so (a single + / − shows in the list and header already)
     cartUpdate(updates).then(() => moved > 1 && toast(`${((t) => (t ? `Keranjang diperbarui: ${t} item` : "Keranjang dikosongkan"))(window.NERA.cart.item_count)} · <button type="button" class="link-btn" data-open="cart">Lihat</button>`));
   };
-  // the cart's accessories (lamps…): listed with the plan so the list equals the cart; +/− use the drawer's data-key/data-q handler
+  // the cart's accessories (lamps…): listed so the list shows the whole cart; read-only (they are not on the plan)
   const acc = () => (cartMode ? [] : window.NERA.cart.items.filter((i) => !floorItem(byH(i.handle))));
   const accRow = (i) => `<div class="pl-row">${i.image ? img(i.image, 120, "48px", 1, i.product_title) : "<span></span>"}<div><span>${esc(i.product_title)}${i.product_has_only_default_variant ? "" : ` · ${esc(i.variant_title)}`}</span><br><span class="muted small">Aksesori · tidak ditata di denah</span></div>
-      <span class="stepper"><button type="button" data-key="${i.key}" data-q="${i.quantity - 1}" aria-label="Kurangi ${esc(i.product_title)} dari keranjang">−</button><output>${i.quantity}</output><button type="button" data-key="${i.key}" data-q="${i.quantity + 1}" aria-label="Tambah ${esc(i.product_title)} ke keranjang">+</button></span></div>`;
+      <span class="small">${i.quantity} ×</span></div>`;
   if (!cartMode) document.addEventListener("cartchange", () => draw(true)); // an accessory changed in the cart
   let listSig = "";
   const extras = () => ALL().map((p) => [p, count(p.h) - cartQty(p.h)]).filter(([, n]) => n > 0);
@@ -243,7 +243,7 @@ function planner(root, opts = {}) {
     }
     // ponytail: overlapping blocked areas are subtracted twice; fine for a planning aid
     const area = (W * D - pl.cuts.reduce((a, c) => a + c.w * c.d, 0)) / 1e4;
-    const total = pl.items.reduce((a, it) => a + byH(it.h).price, 0) + acc().reduce((a, i) => a + i.final_line_price / 100, 0); // cart prices are in cents
+    const total = window.NERA.cart.total_price / 100; // the cart's (in cents), not the boxes' (a box can be off the plan)
     const stat = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
     $(".pl-area", root).innerHTML = stat("Luas lantai", `${area.toLocaleString("id-ID", { maximumFractionDigits: 1 })} m²`);
     if ($(".pl-total", root)) $(".pl-total", root).innerHTML = stat("Total keranjang", rp(total));
@@ -362,8 +362,7 @@ function planner(root, opts = {}) {
       const ex = extras(); ex.forEach(([p, n]) => (pl.seen = { ...pl.seen, [p.h]: cartQty(p.h) + n })); planSet(pl);
       for (const [p, n] of ex) await addTo(p.h, n);
     }
-    if (d.plDel && !cartMode) { const l = cartLines().filter((x) => x.h === d.plDel).pop(); if (l) cartUpdate({ [l.key]: l.qty - 1 }); } // the list is the cart
-    else if (d.plDel) { const last = pl.items.filter((x) => x.h === d.plDel).pop(); if (last) act("x", last); }
+    if (d.plDel) { const last = pl.items.filter((x) => x.h === d.plDel).pop(); if (last) act("x", last); }
     if (d.act) act(d.act, it);
     if (d.c && it) it.c = d.c;
     if (d.plTo) openDrawer("cart", b); // the cart already holds the plan

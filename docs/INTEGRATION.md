@@ -227,9 +227,9 @@ Each item is an action with the result that must appear. Do them with the store 
 - [ ] Each template button fills the plan with the products in its block; drag, rotate, duplicate and delete work
       with mouse, touch and keyboard (arrows move, Enter opens the menu, Delete removes).
 - [ ] Two items placed on top of each other are reported.
-- [ ] The planner's list is the cart: its + / − change the cart (header count and drawer match), accessories are listed
-      as "Aksesori · tidak ditata di denah". Hapus on the drawing removes only the box (row: "1 dari 2 di denah", its +
-      puts the box back without a cart request); Duplikat beyond the cart adds to it; templates and Kosongkan set it.
+- [ ] The planner lists the whole cart; accessories show as "Aksesori · tidak ditata di denah" with their quantity only.
+      − in the list and Hapus on the drawing remove only the box (row: "1 dari 2 di denah"); + puts it back without a
+      cart request, and adds to the cart only once every unit is placed (as Duplikat does); templates and Kosongkan set it.
 
 **Untuk Bisnis**
 - [ ] Submitting with an empty required field shows "Wajib diisi." under it and does not send.
@@ -266,14 +266,13 @@ DevTools › Network open, filtered on `cart`.
    → one `POST /cart/update.js`; toast "Keranjang diperbarui: N item · Lihat"; "Lihat" opens the drawer and its lines
    equal the planner list.
 4. **Colour lines survive.** Empty the plan (Kosongkan). From the desk's product page add colour A, then colour B
-   (two cart lines). Open the planner: 2 desk boxes. Press − on the desk once.
-   → the request sets colour B's line key to 0 and leaves colour A at 1 (lines are kept from the first one on).
-   Press + → colour A becomes 2; no third line appears.
+   (two cart lines). Open the planner: 2 desk boxes. Press + on the desk once (every unit is placed, so the cart grows).
+   → the request raises the last line (colour B) to 2; no third line appears. Kosongkan → both lines go to 0.
 5. **Cart → planner.** In the cart drawer press + on the chair, then open the planner.
    → one more chair box, no doubling after a reload. "Atur denah" in the drawer on this page closes the drawer and
    scrolls to the planner (no second plan view).
    Tap a chair box › Hapus → no cart request; the row says "1 dari 2 di denah". Reload: the box stays removed. Its + puts
-   the box back, again without a request; the list's − sends one `POST /cart/update.js` lowering the last line by 1.
+   the box back, again without a request. The list's − also sends no request: it removes a box, never a cart unit.
 6. **Accessories are left alone.** Add the lamp, then press Kosongkan in the planner.
    → toast "Keranjang dikosongkan · Lihat"; desks and chairs leave the cart, the lamp stays.
 7. **Quote form, plan from the planner.** Build a plan with an L shape, open the B2B page.

@@ -484,6 +484,7 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
 - v0.6z69: Planner list = the cart ("Isi keranjang"): floor items on the plan, then the cart's accessories marked "Aksesori ·
   tidak ditata di denah" with their own +/−; total = "Total keranjang". No catalogue in the planner (it can be large):
   products come from the shop or a template. A folded catalogue tried in between was dropped.
-- v0.6z70: Hapus on the drawing removes only the box; the list's +/− are the cart. Plan edits only grow the cart
+- v0.6z70: Hapus on the drawing and − in the list remove only the box (the user, 2026-12-12: removing "should only affect
+  the denah"); the cart is changed from the cart drawer. Accessory rows are read-only. Plan edits only grow the cart
   (Duplikat, + once every unit is placed); templates and Kosongkan set it exactly. On arrival the plan follows what
   changed in the cart (a removed box stays removed). Sync runs at the start of draw() so the list shows the new cart.
