@@ -27,6 +27,7 @@ const pimg = (u, w = 600, sizes = "50vw", r = 1, alt = "") =>
   u ? `<img src="${IMG(u, w, r)}" srcset="${IMG(u, w / 2, r)} ${w / 2}w, ${IMG(u, w, r)} ${w}w" sizes="${sizes}" width="${w}" height="${Math.round(w / r)}" loading="lazy" decoding="async" alt="${esc(alt)}">` : "";
 
 function toast(html) {
+  document.querySelectorAll(".toast").forEach((o) => o.remove()); // one at a time: quick taps replace, not stack
   const t = Object.assign(document.createElement("div"), { className: "toast", role: "status", innerHTML: html });
   document.body.append(t);
   setTimeout(() => t.remove(), 4500);

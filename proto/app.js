@@ -268,6 +268,7 @@ function counts() {
 const addTo = (key, h, qty, c) => { store(key, (l) => { const i = l.find((x) => x.h === h); i ? (i.qty += qty) : l.push({ h, qty }); if (c) (i || l[l.length - 1]).c = c; return l; }); counts(); };
 const changeQty = (key, h, d) => { store(key, (l) => (d === "del" ? l.filter((x) => x.h !== h) : l.map((x) => (x.h === h ? { ...x, qty: Math.max(1, x.qty + +d) } : x)))); counts(); };
 function toast(html) {
+  document.querySelectorAll(".toast").forEach((o) => o.remove()); // one at a time: quick taps replace, not stack
   const t = Object.assign(document.createElement("div"), { className: "toast", role: "status", innerHTML: html });
   document.body.append(t);
   setTimeout(() => t.remove(), 4500);
@@ -1307,7 +1308,7 @@ function planner(root, current, opts = {}) {
     if (a === "r") { const c = foot(it); it.r = (it.r + 1) % 4; const n = foot(it); it.x = snap5(c.x + (c.w - n.w) / 2); it.y = snap5(c.y + (c.h - n.h) / 2); }
     if (a === "d" && full(it.h)) return;
     if (a === "d") { const c = place(pl, it.h); c.c = it.c; pl.items.push(c); sel = c.uid; }
-    if (a === "x") { pl.items = pl.items.filter((o) => o !== it); pl.cuts = pl.cuts.filter((o) => o !== it); sel = null; menu = false; }
+    if (a === "x") { pl.items = pl.items.filter((o) => o !== it); pl.cuts = pl.cuts.filter((o) => o !== it); sel = null; menu = false; if (it.h) toast(`${byH(it.h).name} dihapus dari denah · tetap di keranjang`); }
   };
 
   // drag = move; a tap without movement opens the item menu (mouse and touch alike)

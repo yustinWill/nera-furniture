@@ -292,7 +292,7 @@ function planner(root, opts = {}) {
     if (a === "d" && (!it.h || full(it.h))) return;
     if (a === "r") { const c = foot(it); it.r = (it.r + 1) % 4; const n = foot(it); it.x = snap5(c.x + (c.w - n.w) / 2); it.y = snap5(c.y + (c.h - n.h) / 2); }
     if (a === "d") { const c = place(pl, it.h); c.c = it.c; pl.items.push(c); sel = c.uid; }
-    if (a === "x") { pl.items = pl.items.filter((o) => o !== it); pl.cuts = pl.cuts.filter((o) => o !== it); sel = null; menu = false; }
+    if (a === "x") { pl.items = pl.items.filter((o) => o !== it); pl.cuts = pl.cuts.filter((o) => o !== it); sel = null; menu = false; if (it.h) toast(`${esc(byH(it.h).name)} dihapus dari denah · tetap di keranjang`); }
   };
 
   // drag = move; a tap without movement opens the item menu (mouse and touch alike)
