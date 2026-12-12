@@ -181,6 +181,11 @@ Each item is an action with the result that must appear. Do them with the store 
 **Product** (use one product with every field filled and one with only title, price and one photo)
 - [ ] The full product shows hero, product bar, overview, story, gallery, features, size, 3D (if a model exists),
       specs, downloads, related. The sparse product shows no empty block (no story, no gallery, no 3D).
+- [ ] "Di berbagai ruang" shows the product's space collections (a chair or desk: all four), then every room set
+      that contains it; each tile opens its collection or room page.
+- [ ] "Produk lain": the network panel shows one request to `/recommendations/products?section_id=…` and the
+      four cards change to Shopify's recommendations (none of them this product or a mate from its series). On a
+      new store Shopify may return none at first: the shop's first products then stay, which is correct.
 - [ ] The product bar lists one link per section that rendered, and highlights the one in view while scrolling.
 - [ ] Choosing a colour updates the price, the photo (when that variant has its own image) and the selected
       label; a combination that does not exist shows "Tidak tersedia" and disables the button.

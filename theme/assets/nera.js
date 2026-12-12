@@ -382,8 +382,18 @@ function toTop() {
   b.addEventListener("click", () => scrollTo({ top: 0 }));
 }
 
+// "Produk lain": Shopify's related products replace the fallback list (the shop's first products) when there are any
+function related() {
+  const g = $("[data-reco-url]"); if (!g) return;
+  const skip = g.dataset.skip.split(",");
+  fetch(g.dataset.recoUrl).then((r) => (r.ok ? r.text() : "")).then((t) => {
+    const cards = $$("[data-h]", new DOMParser().parseFromString(t, "text/html")).filter((c) => !skip.includes(c.dataset.h)).slice(0, 4);
+    if (cards.length) g.replaceChildren(...cards.map((c) => c.firstElementChild));
+  }).catch(() => {});
+}
+
 $$("[data-autosubmit]").forEach((s) => s.addEventListener("change", () => s.form.submit()));
-product(); story(); gallery(); fit(); downloads(); roomSet(); warranty(); toTop();
+related(); product(); story(); gallery(); fit(); downloads(); roomSet(); warranty(); toTop();
 cartFetch().then(b2b).catch(() => b2b());
 if ($("[data-finder]") || $("#planner")) tools();
 })();

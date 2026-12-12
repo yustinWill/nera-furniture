@@ -1,8 +1,15 @@
 {%- comment -%}
-  NOT in CONTENT-MODEL §4 (proposed addition): "Dari koleksi <series>" (the rest of this product's series, which
-  sells the set) then "Produk lain". Series = a collection with template collection.series.
-  ponytail: "Produk lain" is the first products of the shop; switch to Shopify product recommendations when needed.
+  CONTENT-MODEL §4: "Dari koleksi <series>" (the rest of this product's series, which sells the set), then
+  "Produk lain". Series = a collection with template collection.series.
+  "Produk lain": the page renders the shop's first products (works without JS); nera.js then asks Shopify's
+  product recommendations (routes.product_recommendations_url, this same section rendered with
+  recommendations.performed?) and swaps them in when there are any, minus this product and its series mates.
 {%- endcomment -%}
+{%- if recommendations.performed? -%}
+  {%- for p in recommendations.products -%}
+    <div data-h="{{ p.handle }}">{% render 'nera-card', product: p, sizes: '(max-width: 760px) 50vw, 25vw' %}</div>
+  {%- endfor -%}
+{%- else -%}
 {%- liquid
   assign series = product.collections | where: 'template_suffix', 'series' | first
   assign shown = 0
@@ -23,7 +30,7 @@
         </div></div>
     {%- endif -%}
     <div class="head-row"><h2>{{ section.settings.heading | escape }}</h2><a class="link" href="{{ routes.all_products_collection_url }}">Lihat semua</a></div>
-    <div class="grid">
+    <div class="grid" data-reco-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit=8&intent=related" data-skip="{{ mates }}{{ product.handle }},">
       {%- for p in collections.all.products -%}
         {%- if shown < 4 and p.id != product.id -%}
           {%- assign key = ',' | append: p.handle | append: ',' -%}
@@ -35,6 +42,7 @@
     </div>
   </div>
 </section>
+{%- endif -%}
 
 {% schema %}
 {
