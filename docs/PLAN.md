@@ -503,3 +503,5 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
 - v0.6z77: Frosted read milky, then clear glass (40%, with a glass menu) read too blurry and out of tune. Measured HAY,
   Herman Miller, Fritz Hansen: solid headers, no blur (only Apple blurs). User picked barely-there translucency: 92% bg +
   blur 6px, menu solid white, no blur in the transparent over-the-photo state.
+- v0.6z78: Menu matches the bar (user): both 92% + blur 6px. Bar surface on .site-header::after, view-transition-name on logo/tools
+  (a backdrop root on the header blanks the menu's blur); hidden in the over-the-photo state.
