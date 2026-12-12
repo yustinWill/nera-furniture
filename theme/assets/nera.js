@@ -70,6 +70,7 @@ function renderCart() {
       + `<button type="button" class="plan-peek" data-plan-open><span><b>Muat di ruangan Anda?</b><br><span class="muted small">Atur isi keranjang ini di denah ruangan.</span></span><span class="link">Buka denah</span></button>`
     : `<p class="muted">Keranjang kosong.</p><a class="link" href="/collections/all">Lihat produk</a>`;
   $("#dcart-sum").textContent = `Subtotal ${rp(N.cart.total_price / 100)}`;
+  $("#dcart-sum").closest(".drawer-foot").hidden = !N.cart.items.length; // empty cart: no "Subtotal Rp 0", no Checkout or quote for nothing
 }
 
 /* --- tools (finder, planner) on demand --- */

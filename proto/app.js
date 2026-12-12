@@ -345,6 +345,7 @@ function renderMini(kind) {
         <button type="button" class="link-btn" data-k="${kind}" data-h="${p.h}" data-d="del">Hapus</button></div></div>`; }).join("")
     : `<p class="muted">Keranjang kosong.</p><a class="link" href="shop.html">Lihat produk</a>`;
   $(`#d${kind}-sum`).textContent = `Subtotal ${rp(total)}`;
+  $(`#d${kind}-sum`).closest(".drawer-foot").hidden = !list.length; // empty cart: no "Subtotal Rp 0", no Checkout or quote for nothing
   if (list.length) $(`#d${kind}-list`).insertAdjacentHTML("beforeend", peekHTML());
 }
 const matchQ = (p, q) => !q || [p.name, KIND_LABEL[p.kind], ...p.spaces.map((s) => SPACES[s])].join(" ").toLowerCase().includes(q.toLowerCase());
