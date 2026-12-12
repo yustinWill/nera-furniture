@@ -7,7 +7,7 @@ const N = window.NERA;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const rp = (n) => "Rp " + Math.round(n).toLocaleString("id-ID");
+const rp = (n) => "Rp\u00a0" + Math.round(n).toLocaleString("id-ID"); // no line break inside a price
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // product data printed by Liquid, keyed by handle

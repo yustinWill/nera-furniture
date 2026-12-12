@@ -171,7 +171,7 @@ const PRODUCTS = [
 
 
 const byH = (h) => PRODUCTS.find((p) => p.h === h);
-const rp = (n) => "Rp " + n.toLocaleString("id-ID");
+const rp = (n) => "Rp\u00a0" + n.toLocaleString("id-ID"); // no line break inside a price
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 

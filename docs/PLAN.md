@@ -496,3 +496,5 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
 - v0.6z73: Quote attachment marks products only partly on the plan: "6 × Kursi Rapat Krom (4 di denah)"; the theme puts it on
   the first cart line of that product ("(4 dari 6 di denah)" when the product spans several variant lines).
 - v0.6z74: Planner list (page and drawer) in cart order, accessories in their place, instead of catalogue order.
+- v0.6z75: Phone pass (375 px, live): prices never break inside (Rp + nbsp); the drawer plan hides box names except the
+  selected one, like the planner page (labels measured 4.8 px); the toast no longer blocks taps on what it covers.

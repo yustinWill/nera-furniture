@@ -387,6 +387,7 @@ legend.q { font: 400 clamp(26px, 3vw, 38px)/1.15 var(--serif); letter-spacing: -
 .done h2 { margin-bottom: 16px; }
 /* home blocks */
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--dark); color: #fff; padding: 14px 20px; font-size: 14px; z-index: 60; max-width: calc(100% - 32px); }
+.toast { pointer-events: none; } .toast button, .toast a { pointer-events: auto; }
 .notice { border: 1px dashed var(--accent); padding: 14px 16px; font-size: 13px; color: var(--accent); background: #f8f3ec; }
 
 footer.site { background: var(--dark); color: #b8ad9f; padding: 64px 0 32px; font-size: 13px; }
@@ -969,8 +970,8 @@ html:has(#lb[open]) { overflow: hidden; }
   [data-page="planner"] .pl-stage { position: sticky; top: var(--hh); z-index: 4; background: var(--bg); padding-bottom: 8px; box-shadow: 0 1px 0 var(--line); }
   [data-page="planner"] .pl-svg { max-height: 22vh; }
   [data-page="planner"] .pl-help { font-size: 12px; gap: 4px 14px; }
-  [data-page="planner"] .pl-item text { display: none; }
-  [data-page="planner"] .pl-item.sel text { display: block; }
+  [data-page="planner"] .pl-item text, .plan-panel .pl-item text { display: none; }
+  [data-page="planner"] .pl-item.sel text, .plan-panel .pl-item.sel text { display: block; }
   [data-page="planner"] .pill { min-height: 40px; padding: 8px 16px; }
   [data-page="planner"] .stepper button { width: 40px; height: 40px; }
   [data-page="planner"] .pl .link-btn { min-height: 40px; }
