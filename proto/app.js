@@ -795,8 +795,8 @@ const pages = {
     $("#attach").hidden = !what;
     $("#attach").innerHTML = `<input type="checkbox" name="att" form="b2b" checked> Sertakan ${what}`;
     const lines = [...items.map(([p, n]) => `${n} × ${p.name}`), planSummary(pl)].filter(Boolean);
-    $("#attach").insertAdjacentHTML("afterend", `<div class="attach-preview" hidden>${pl.items.length ? planMini(pl) : ""}<p class="small">${lines.map(esc).join("<br>")}</p></div>`);
-    const sync = () => { const on = !!what && !!form.elements.att?.checked; $(".attach-preview").hidden = !on; att.value = on ? lines.join("; ") : ""; };
+    if (pl.items.length) $("#attach").insertAdjacentHTML("afterend", `<div class="attach-preview" hidden>${planMini(pl)}</div>`);
+    const sync = () => { const on = !!what && !!form.elements.att?.checked; if ($(".attach-preview")) $(".attach-preview").hidden = !on; att.value = on ? lines.join("; ") : ""; };
     $("#attach").addEventListener("change", sync); sync(); // #attach sits outside the form
 
     const msg = (el) => (el.validity.valueMissing ? (el.type === "checkbox" ? "Centang untuk melanjutkan." : "Wajib diisi.")
@@ -944,7 +944,7 @@ function lookbook(p) {
 }
 
 const planMini = (pl, h) => `<svg class="pl-mini" viewBox="-4 -4 ${pl.w + 8} ${pl.d + 8}" role="img" aria-label="Denah ${pl.w} × ${pl.d} cm, ${pl.items.length} item">
-  <rect class="pl-room" width="${pl.w}" height="${pl.d}"/>${(pl.cuts || []).map((c) => `<rect class="cut" x="${c.x}" y="${c.y}" width="${c.w}" height="${c.d}"/>`).join("")}${pl.items.map((it) => { const f = foot(it);
+  <defs><pattern id="pl-mini-hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V14" stroke="#bdb4a7" stroke-width="3"/></pattern></defs><rect class="pl-room" width="${pl.w}" height="${pl.d}"/>${(pl.cuts || []).map((c) => `<rect class="cut" x="${c.x}" y="${c.y}" width="${c.w}" height="${c.d}"/>`).join("")}${pl.items.map((it) => { const f = foot(it);
     return `<rect class="${byH(it.h).type}${it.h === h ? " hl" : ""}" x="${f.x}" y="${f.y}" width="${f.w}" height="${f.h}"${it.c && !h ? ` style="fill:${it.c}"` : ""}/>`; }).join("")}</svg>`;
 
 /* --- room sets (Inspirasi ruang): one photo, one hand-laid plan, the items to buy together.

@@ -300,7 +300,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .pl-mini .storage { fill: #a99f92; }
 .pl-mini .pl-room { fill: none; stroke-width: 1.5; }
 .pl-mini .hl { fill: var(--ink); }
-.pl-mini .cut { fill: #d9d2c7; stroke: none; }
+.pl-mini .cut { fill: url(#pl-mini-hatch); stroke: none; }
 .pl-cut { cursor: grab; touch-action: none; outline: none; }
 .pl-cut .body { fill: url(#pl-hatch); stroke: var(--ink); vector-effect: non-scaling-stroke; }
 .pl-cut.sel .body, .pl-cut:focus-visible .body { stroke: #1d4ed8; stroke-width: 3; }
