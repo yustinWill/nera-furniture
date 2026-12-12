@@ -243,6 +243,54 @@ Each item is an action with the result that must appear. Do them with the store 
 
 **Performance (PLAN §5)**: Lighthouse mobile on home, product and collection meets the budget before launch.
 
+## 10.1 First run on the real store: planner, cart and quote (ordered, about 15 minutes)
+
+The demo (`proto/`) cannot prove these paths: its cart is in `sessionStorage`, Shopify's is `/cart.js`. Run this once
+on the unpublished theme (`theme dev` or the `--unpublished` push from step 7), in order, before the §10 checklist.
+Test carts only: nothing here reaches checkout.
+
+**Set-up.** One desk with **two colour variants** and one chair, both with `custom.width_cm` / `custom.depth_cm`;
+one lamp (`custom.kind` = lamp); the planner page with handle `perencana`; an empty cart. Desktop browser with
+DevTools › Network open, filtered on `cart`.
+
+1. **Cart loads before the planner syncs.** Add 2 chairs from the product page. Set Network throttling to *Slow 4G*
+   and open `/pages/perencana`.
+   → `GET /cart.js` answers before any `POST /cart/update.js`; the plan shows 2 chair boxes; the header still says 2
+   (not 0, not 4). *If not:* the `window.NERA.cartLoaded` guard in `syncCart` and the arrival block at the end of
+   `assets/nera-tools.js`.
+2. **Planner → cart.** Throttling off. Press + on the desk once.
+   → exactly one `POST /cart/update.js`, body `{"updates": {"<desk variant id>": 1}}` (`cartUpdate` in
+   `assets/nera.js`); header 3; no toast (a single step stays quiet).
+3. **Several at once.** Press a template button.
+   → one `POST /cart/update.js`; toast "Keranjang diperbarui: N item · Lihat"; "Lihat" opens the drawer and its lines
+   equal the planner list.
+4. **Colour lines survive.** Empty the plan (Kosongkan). From the desk's product page add colour A, then colour B
+   (two cart lines). Open the planner: 2 desk boxes. Press − on the desk once.
+   → the request sets colour B's line key to 0 and leaves colour A at 1 (lines are kept from the first one on).
+   Press + → colour A becomes 2; no third line appears.
+5. **Cart → planner.** In the cart drawer press + on the chair, then open the planner.
+   → one more chair box, no doubling after a reload. "Atur denah" in the drawer on this page closes the drawer and
+   scrolls to the planner (no second plan view).
+6. **Accessories are left alone.** Add the lamp, then press Kosongkan in the planner.
+   → toast "Keranjang dikosongkan · Lihat"; desks and chairs leave the cart, the lamp stays.
+7. **Quote form, plan from the planner.** Build a plan with an L shape, open the B2B page.
+   → "Sertakan isi keranjang (N item) dan denah ruangan"; ticked, the plan is drawn under it with the blocked corner
+   hatched and every item boxed (sizes come from `sz`, saved with the plan by `planSet`). Unticked, it hides.
+8. **Quote form, plan from a room set.** Empty the cart. On a room set press "Tambah set ke keranjang" and accept
+   "Ganti denah di keranjang dengan denah set ini?". Go straight to the B2B page without opening the planner.
+   → the preview still boxes every item (sizes from the cart's products, `size()` in `b2b()` of `assets/nera.js`).
+9. **The email link.** Submit the form with a real inbox as the store's contact email.
+   → "Lampiran" lists each cart line once, then "denah W × D cm (tidak persegi)", then
+   "Lihat denah: https://<store>/pages/perencana?denah=…". Open that link in a private window: the same room, blocked
+   areas, positions and rotations; the address bar drops `?denah=`. That window's cart stays as it was until the plan is
+   first edited (the sync waits for `/cart.js`), then it takes the plan's items, as in step 2.
+10. **Admin box only in the editor.** Open the planner page in Online Store › Themes › Customize.
+   → "Admin: salin ke Room set" appears above the item list (the section adds `data-admin` only when
+   `request.design_mode`); "Salin" copies; the same page outside the editor has no such box.
+
+Anything that fails here is a theme bug, not content: note the step number and the Network request, and stop before
+§11.
+
 ## 11. Go-live and rollback
 
 Go-live (PLAN §1 phase L):
