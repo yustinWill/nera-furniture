@@ -318,6 +318,8 @@ function planFollowCart() {
 }
 // the room plan opens beside the cart
 function openPlan() {
+  // on the planner page the plan is already here: one plan view, so the cart panel can't remove a box the main planner then syncs away
+  const main = $("#planner"); if (main) { closeDrawer(); main.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   const panel = $("#plan-panel"); if (!panel) return;
   if (!sessionStorage.getItem("plan")) planSet(planGet());
   planFollowCart();
@@ -1190,8 +1192,6 @@ function planner(root, current, opts = {}) {
       <span class="stepper"><button type="button" data-pl-del="${p.h}" aria-label="Kurangi ${p.name} dari denah"${n ? "" : " disabled"}>−</button><output>${n}</output><button type="button" data-pl-add="${p.h}" aria-label="Tambah ${p.name} ke denah"${full(p.h) ? " disabled" : ""}>+</button></span></div>`;
   };
   // full planner: the cart's floor items follow the plan; the other way round is planFollowCart
-  // ponytail: a box removed in the cart's own plan panel (which never shrinks the cart) comes back out of the cart on the
-  // next edit here; both panels sit on one page only on the planner page itself.
   const syncCart = () => {
     const n = {}; pl.items.forEach((x) => (n[x.h] = (n[x.h] || 0) + 1));
     const diff = PRODUCTS.filter(floorItem).map(({ h }) => h).filter((h) => (n[h] || 0) !== cartQty(h));

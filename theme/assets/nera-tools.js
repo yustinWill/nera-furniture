@@ -2,7 +2,7 @@
    Ported from proto/app.js. Products = window.NERA.products (printed by Liquid); cart = Ajax Cart API via nera.js.
    Loaded on page "rekomendasi", page "perencana", and when the cart's room plan is opened. */
 (() => {
-const { $, $$, esc, rp, pimg: img, byH: byHandle, cartLines, cartQtyByHandle, cartAdd, cartUpdate, openDrawer } = window.Nera;
+const { $, $$, esc, rp, pimg: img, byH: byHandle, cartLines, cartQtyByHandle, cartAdd, cartUpdate, openDrawer, closeDrawer } = window.Nera;
 const TYPE = { desk: "desk", table: "table", coffee: "table", storage: "storage", lamp: "accessory" };
 const byH = (h) => { const p = byHandle(h); if (p && !p.type) p.type = TYPE[p.kind] || "chair"; return p; };
 const ALL = () => Object.keys(window.NERA.products).map(byH);
@@ -177,8 +177,6 @@ function planner(root, opts = {}) {
       <span class="stepper"><button type="button" data-pl-del="${p.h}" aria-label="Kurangi ${esc(p.name)} dari denah"${n ? "" : " disabled"}>−</button><output>${n}</output><button type="button" data-pl-add="${p.h}" aria-label="Tambah ${esc(p.name)} ke denah"${full(p.h) ? " disabled" : ""}>+</button></span></div>`;
   };
   // full planner: the cart's floor items follow the plan; the other way round is planFollowCart
-  // ponytail: a box removed in the cart's own plan panel (which never shrinks the cart) comes back out of the cart on the
-  // next edit here; both panels sit on one page only on the planner page itself.
   const syncCart = () => {
     if (!window.NERA.cartLoaded) return; // before /cart.js answers, the empty cart here is not the visitor's
     const n = {}; pl.items.forEach((x) => (n[x.h] = (n[x.h] || 0) + 1));
@@ -359,6 +357,8 @@ function planner(root, opts = {}) {
 }
 
 function openPlan() {
+  // on the planner page the plan is already here: one plan view, so the cart panel can't remove a box the main planner then syncs away
+  const main = $("#planner"); if (main) { closeDrawer(); main.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   const panel = $("#plan-panel"); if (!panel) return;
   if (!sessionStorage.getItem("plan")) planSet(planGet());
   planFollowCart();

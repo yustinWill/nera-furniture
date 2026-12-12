@@ -477,3 +477,5 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
   the button is now "Lihat keranjang". Theme waits for /cart.js before syncing and sends one absolute /cart/update.js.
 - v0.6z66: Lampiran names the room only ("Denah 400 × 300 cm"): the plan's items are the cart's, so listing them twice
   bloated the email; the "Lihat denah" link carries the layout.
+- v0.6z67: On the planner page, "Atur denah" in the cart drawer closes the drawer and scrolls to the planner instead of
+  opening a second plan view (that view could remove a box the main planner then synced out of the cart).
