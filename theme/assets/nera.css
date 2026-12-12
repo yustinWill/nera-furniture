@@ -273,6 +273,8 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .pl-list { display: grid; }
 .pl-row { display: grid; grid-template-columns: 48px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.35; }
 .pl-row img { width: 48px; height: 48px; object-fit: cover; }
+.pl-more > summary { padding: 14px 0; font-size: 14px; cursor: pointer; border-bottom: 1px solid var(--line); }
+.pl-more .pl-row { opacity: .85; }
 .pl-row.cur > div > span:first-child { font-weight: 600; }
 .pl-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; margin: 0; }
 .pl-stats dt { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }

@@ -1236,7 +1236,11 @@ function planner(root, current, opts = {}) {
     if (sig !== listSig) { // rebuild only when a count changes, and keep keyboard focus on the same stepper
       listSig = sig;
       const f = document.activeElement?.closest?.(".pl-list button"), key = f && (f.dataset.plAdd ? `[data-pl-add="${f.dataset.plAdd}"]` : `[data-pl-del="${f.dataset.plDel}"]`);
-      $(".pl-list", root).innerHTML = shown.map(row).join("") || `<p class="muted small">Keranjang kosong. Tambahkan produk ke keranjang untuk menatanya di sini.</p>`;
+      // full planner: the list is what is on the plan (= the cart); the rest of the catalogue folds away, one tap to add
+      const rows = cartMode ? shown : shown.filter((p) => count(p.h)), more = cartMode ? [] : shown.filter((p) => !count(p.h));
+      const open = !rows.length || $(".pl-more", root)?.open; // stays open while adding; open when the plan is empty
+      $(".pl-list", root).innerHTML = (rows.map(row).join("") || `<p class="muted small">${cartMode ? "Keranjang kosong. Tambahkan produk ke keranjang untuk menatanya di sini." : "Denah dan keranjang masih kosong. Pilih templat atau tambahkan produk di bawah."}</p>`)
+        + (more.length ? `<details class="pl-more"${open ? " open" : ""}><summary>Tambah produk lain</summary>${more.map(row).join("")}</details>` : "");
       if (key) $(key, root)?.focus();
     }
     // ponytail: overlapping blocked areas are subtracted twice; fine for a planning aid
