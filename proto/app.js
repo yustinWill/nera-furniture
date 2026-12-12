@@ -796,6 +796,7 @@ const pages = {
     $("#attach").innerHTML = `<input type="checkbox" name="att" form="b2b" checked> Sertakan ${what}`;
     const lines = [...items.map(([p, n]) => `${n} × ${p.name}`), planSummary(pl)].filter(Boolean);
     if (pl.items.length) $("#attach").insertAdjacentHTML("afterend", `<div class="attach-preview" hidden>${planMini(pl)}</div>`);
+    if (pl.items.length) lines.push(`Lihat denah: ${new URL(`planner.html?denah=${encodeURIComponent(planCode(pl))}`, location.href).href}`);
     const sync = () => { const on = !!what && !!form.elements.att?.checked; if ($(".attach-preview")) $(".attach-preview").hidden = !on; att.value = on ? lines.join("; ") : ""; };
     $("#attach").addEventListener("change", sync); sync(); // #attach sits outside the form
 
@@ -827,7 +828,9 @@ const pages = {
   },
 
   planner() {
-    const root = $("#planner");
+    const root = $("#planner"), shared = qs.get("denah") && planFromCode(qs.get("denah"));
+    // a "Lihat denah" link from a quote email: show that plan (replaces this browser's plan), then drop it from the URL
+    if (shared) { shared.seen = Object.fromEntries(store("cart").map((x) => [x.h, x.qty])); planSet(shared); history.replaceState(null, "", location.pathname); }
     planner(root);
     if (!planGet().items.length) root.plannerFill(); // first visit: start from what's in the cart / quote list
   },
@@ -1047,6 +1050,15 @@ const planGet = () => {
   return v;
 };
 const rid = () => Math.random().toString(36).slice(2, 8);
+// plan <-> link code, so sales can reopen the exact plan from the quote email (Shopify's form sends text only)
+const planCode = (pl) => [`${pl.w}x${pl.d}`, ...pl.cuts.map((c) => "~" + [c.x, c.y, c.w, c.d].map(Math.round)), ...pl.items.map((o) => [o.h, Math.round(o.x), Math.round(o.y), o.r || 0])].join(";");
+const planFromCode = (s) => {
+  const [wd, ...t] = String(s).split(";"), [w, d] = wd.split("x").map(Number), n = (x) => x.split(",").map(Number);
+  if (!(w > 0 && d > 0)) return null;
+  const cuts = t.filter((x) => x[0] === "~").map((x) => { const [cx, cy, cw, cd] = n(x.slice(1)); return { uid: rid(), x: cx, y: cy, w: cw, d: cd }; });
+  const items = t.filter((x) => x[0] !== "~").map((x) => { const [h, ...v] = x.split(","), [ix, iy, r] = v.map(Number); return { uid: rid(), h, x: ix, y: iy, r: r || 0 }; });
+  return { w, d, cuts: cuts.filter((c) => [c.x, c.y, c.w, c.d].every(Number.isFinite)), items: items.filter((o) => byH(o.h) && Number.isFinite(o.x) && Number.isFinite(o.y)) };
+};
 const SHAPES = [
   ["Persegi panjang", () => []],
   ["Bentuk L", (w, d) => [[snap5(w * 0.55), 0, w - snap5(w * 0.55), snap5(d * 0.45)]]],

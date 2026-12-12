@@ -232,6 +232,8 @@ Each item is an action with the result that must appear. Do them with the store 
 - [ ] Submitting with an empty required field shows "Wajib diisi." under it and does not send.
 - [ ] A valid submission shows the thank-you text, and the store's contact email receives the fields, the tag
       `b2b-konsultasi` and "Lampiran" with the cart / plan summary.
+- [ ] With a plan saved, ticking "Sertakan …" draws the plan under it; the email's "Lihat denah: …/pages/perencana?denah=…"
+      link opens the planner with that exact plan (the planner page must use handle `perencana`).
 
 **Garansi**
 - [ ] A code `REX25` + 12 valid characters opens the warranty system in a new tab with `?barcode=<code>`; an

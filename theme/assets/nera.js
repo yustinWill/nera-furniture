@@ -338,7 +338,17 @@ function b2b() {
   const what = [lines.length ? `${pick.length ? "pilihan Rekomendasi Produk" : "isi keranjang"} (${lines.length} baris)` : "", plan && "denah ruangan"].filter(Boolean).join(" dan ");
   box.hidden = !what;
   $("span", box).textContent = `Sertakan ${what}`;
-  const sync = () => ($("[data-attach-value]", form).value = $("[data-attach]", box).checked ? [...lines, plan].filter(Boolean).join("; ") : "");
+  // ponytail: the planner page is assumed to be /pages/perencana (CONTENT-MODEL); add a theme setting if Rexus renames it
+  const code = pl?.items?.length ? [`${pl.w}x${pl.d}`, ...(pl.cuts || []).map((c) => "~" + [c.x, c.y, c.w, c.d].map(Math.round)), ...pl.items.map((o) => [o.h, Math.round(o.x), Math.round(o.y), o.r || 0])].join(";") : "";
+  const link = code && `Lihat denah: ${location.origin}/pages/perencana?denah=${encodeURIComponent(code)}`;
+  // preview: sizes come with the plan (planSet in nera-tools.js) or from the cart's products
+  const size = (h) => pl.sz?.[h] || (N.products[h] && [N.products[h].w, N.products[h].d, N.products[h].kind === "desk" ? "desk" : "chair"]);
+  if (code) box.insertAdjacentHTML("afterend", `<div class="attach-preview" hidden><svg class="pl-mini" viewBox="-4 -4 ${pl.w + 8} ${pl.d + 8}" role="img" aria-label="Denah ${pl.w} × ${pl.d} cm"><defs><pattern id="pl-mini-hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V14" stroke="#bdb4a7" stroke-width="3"/></pattern></defs><rect class="pl-room" width="${pl.w}" height="${pl.d}"/>${(pl.cuts || []).map((c) => `<rect class="cut" x="${+c.x}" y="${+c.y}" width="${+c.w}" height="${+c.d}"/>`).join("")}${pl.items.map((o) => { const s = size(o.h); if (!s) return ""; const [w, d] = o.r % 2 ? [s[1], s[0]] : s; return `<rect class="${esc(s[2] || "")}" x="${+o.x}" y="${+o.y}" width="${+w}" height="${+d}"/>`; }).join("")}</svg></div>`);
+  const sync = () => {
+    const on = $("[data-attach]", box).checked, prev = $(".attach-preview", form);
+    if (prev) prev.hidden = !on;
+    $("[data-attach-value]", form).value = on ? [...lines, plan, link].filter(Boolean).join("; ") : "";
+  };
   form.addEventListener("change", sync); sync();
   form.addEventListener("submit", (e) => {
     $$("small.err", form).forEach((x) => x.remove());

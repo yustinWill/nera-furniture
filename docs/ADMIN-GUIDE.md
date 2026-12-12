@@ -122,7 +122,7 @@ Tanpa data ini, fitur terkait tidak tampil. Fitur tidak rusak, hanya tersembunyi
 tambah, hapus, ubah nama, dan seret untuk mengubah urutan. Jenis field: teks, email, telepon,
 pilihan (isi opsinya satu per baris), centang, atau teks panjang. Centang **Wajib** jika perlu.
 
-Field berjenis email selalu dikirim sebagai alamat email pengirim (syarat Shopify). Isi keranjang atau denah ruangan pengunjung ikut terlampir otomatis sebagai "Lampiran", dan email diberi tag `b2b-konsultasi`. Judul, teks, foto dan pesan terima kasih formulir diatur di bagian yang sama.
+Field berjenis email selalu dikirim sebagai alamat email pengirim (syarat Shopify). Isi keranjang atau denah ruangan pengunjung ikut terlampir otomatis sebagai "Lampiran". Bila ada denah, Lampiran memuat tautan "Lihat denah": klik untuk membuka denah persis seperti yang disusun pengunjung di halaman Perencana ruang (Shopify tidak bisa melampirkan gambar). Email diberi tag `b2b-konsultasi`. Judul, teks, foto dan pesan terima kasih formulir diatur di bagian yang sama.
 
 Nama field menjadi label di email masuk. Jika namanya diubah, filter email atau aturan otomatis
 yang memakai nama lama perlu disesuaikan.
