@@ -1099,11 +1099,14 @@ function place(pl, h) {
       return it;
     }
   }
-  const taken = [...pl.items.flatMap((o) => [foot(o), zone(o)].filter(Boolean)), ...(pl.cuts || []).map(foot)];
-  for (let y = 0; y <= pl.d; y += 10) for (let x = 0; x <= pl.w; x += 10) {
-    Object.assign(it, { x, y });
-    const mine = [foot(it), zone(it)].filter(Boolean);
-    if (mine.every((a) => inside(a, pl)) && !mine.some((a) => taken.some((b) => hit(a, b, 10)))) return it;
+  // 1st pass keeps every pull-out/walk zone clear; a crowded room falls back to any spot where the furniture itself does not touch
+  for (const strict of [true, false]) {
+    const taken = [...pl.items.flatMap((o) => (strict ? [foot(o), zone(o)] : [foot(o)]).filter(Boolean)), ...(pl.cuts || []).map(foot)];
+    for (let y = 0; y <= pl.d; y += 10) for (let x = 0; x <= pl.w; x += 10) {
+      Object.assign(it, { x, y });
+      const mine = (strict ? [foot(it), zone(it)] : [foot(it)]).filter(Boolean);
+      if (mine.every((a) => inside(a, pl)) && !mine.some((a) => taken.some((b) => hit(a, b, strict ? 10 : 0)))) return it;
+    }
   }
   return Object.assign(it, { x: 0, y: 0 });
 }

@@ -490,3 +490,6 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
   changed in the cart (a removed box stays removed). Sync runs at the start of draw() so the list shows the new cart.
 - v0.6z71: Removing a box (list −, Hapus, Delete key) shows "<produk> dihapus dari denah · tetap di keranjang"; a new toast
   replaces the previous one instead of stacking.
+- v0.6z72: Room sizes read Panjang × Lebar (furniture keeps Lebar/Kedalaman); Luas lantai aligned with the inputs; empty
+  cart/plan hide the total and actions. place() gets a 2nd pass for crowded rooms: any spot where furniture does not touch,
+  instead of stacking at 0,0 (seen live: 12-item meeting room put 2 chairs on top of another).
