@@ -324,6 +324,8 @@ function openPlan() {
   panel.hidden = false;
   if (!panel.dataset.ready) { panel.dataset.ready = 1; planner($("#cart-planner"), null, { cart: true }); }
 }
+// demo only: on the real store Shopify's checkout takes over
+document.addEventListener("click", (e) => { const b = e.target.closest(".drawer-foot > button.btn"); if (b) b.textContent = "Demo: checkout di toko Shopify asli"; });
 document.addEventListener("planchange", () => { const el = $("#dcart-list .plan-peek"); if (el) el.outerHTML = peekHTML(); });
 
 function closeMega() {
@@ -792,7 +794,7 @@ const pages = {
     const what = [units ? `${fromQs.length ? "pilihan Rekomendasi Produk" : "isi keranjang"} (${units} item)` : "", pl.items.length ? "denah ruangan" : ""].filter(Boolean).join(" dan ");
     $("#attach").hidden = !what;
     $("#attach").innerHTML = `<input type="checkbox" name="att" form="b2b" checked> Sertakan ${what}`;
-    const sync = () => (att.value = form.elements.att?.checked ? [...items.map(([p, n]) => `${n} × ${p.name}`), pl.items.length ? `denah ${pl.w} × ${pl.d} cm` : ""].filter(Boolean).join("; ") : "");
+    const sync = () => (att.value = form.elements.att?.checked ? [...items.map(([p, n]) => `${n} × ${p.name}`), planSummary(pl)].filter(Boolean).join("; ") : "");
     $("#attach").addEventListener("change", sync); sync(); // #attach sits outside the form
 
     const msg = (el) => (el.validity.valueMissing ? (el.type === "checkbox" ? "Centang untuk melanjutkan." : "Wajib diisi.")

@@ -333,7 +333,8 @@ function b2b() {
   const pick = (qs.get("hs") || "").split(",").filter(Boolean).map((h) => `${Math.max(1, +qs.get("n") || 1)} × ${h}`);
   const lines = pick.length ? pick : N.cart.items.map((i) => `${i.quantity} × ${i.product_title}${i.product_has_only_default_variant ? "" : ` (${i.variant_title})`}`);
   let pl = null; try { pl = JSON.parse(sessionStorage.getItem("plan")); } catch {}
-  const plan = pl?.items?.length ? `denah ${pl.w} × ${pl.d} cm, ${pl.items.length} item` : "";
+  const n = {}; (pl?.items || []).forEach((x) => (n[x.h] = (n[x.h] || 0) + 1));
+  const plan = pl?.items?.length ? `denah ${pl.w} × ${pl.d} cm: ` + Object.entries(n).map(([h, q]) => `${q} × ${h}`).join(", ") : "";
   const what = [lines.length ? `${pick.length ? "pilihan Rekomendasi Produk" : "isi keranjang"} (${lines.length} baris)` : "", plan && "denah ruangan"].filter(Boolean).join(" dan ");
   box.hidden = !what;
   $("span", box).textContent = `Sertakan ${what}`;
