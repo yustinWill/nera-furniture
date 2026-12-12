@@ -191,7 +191,7 @@ function planner(root, opts = {}) {
     });
     pl.seen = { ...pl.seen }; diff.forEach(({ h }) => (pl.seen[h] = n[h] || 0)); // saved by draw() before the cart answers
     // a template or Kosongkan moves many items at once: say so (a single + / − shows in the list and header already)
-    cartUpdate(updates).then(() => moved > 1 && toast(`Keranjang diperbarui: ${window.NERA.cart.item_count} item · <button type="button" class="link-btn" data-open="cart">Lihat</button>`));
+    cartUpdate(updates).then(() => moved > 1 && toast(`${((t) => (t ? `Keranjang diperbarui: ${t} item` : "Keranjang dikosongkan"))(window.NERA.cart.item_count)} · <button type="button" class="link-btn" data-open="cart">Lihat</button>`));
   };
   let listSig = "";
   const extras = () => ALL().map((p) => [p, count(p.h) - cartQty(p.h)]).filter(([, n]) => n > 0);

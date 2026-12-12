@@ -1201,7 +1201,7 @@ function planner(root, current, opts = {}) {
     store("cart", (l) => { diff.forEach((h) => { const i = l.find((x) => x.h === h); if (!n[h]) l = l.filter((x) => x.h !== h); else if (i) i.qty = n[h]; else l.push({ h, qty: n[h] }); }); return l; });
     counts();
     // a template or Kosongkan moves many items at once: say so (a single + / − shows in the list and header already)
-    if (moved > 1) toast(`Keranjang diperbarui: ${store("cart").reduce((a, x) => a + x.qty, 0)} item · <button type="button" class="link-btn" data-open="cart">Lihat</button>`);
+    if (moved > 1) toast(`${((t) => (t ? `Keranjang diperbarui: ${t} item` : "Keranjang dikosongkan"))(store("cart").reduce((a, x) => a + x.qty, 0))} · <button type="button" class="link-btn" data-open="cart">Lihat</button>`);
   };
   let listSig = "";
   const extras = () => PRODUCTS.map((p) => [p, pl.items.filter((x) => x.h === p.h).length - cartQty(p.h)]).filter(([, n]) => n > 0);
