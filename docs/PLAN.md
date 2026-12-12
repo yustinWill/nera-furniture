@@ -498,3 +498,5 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
 - v0.6z74: Planner list (page and drawer) in cart order, accessories in their place, instead of catalogue order.
 - v0.6z75: Phone pass (375 px, live): prices never break inside (Rp + nbsp); the drawer plan hides box names except the
   selected one, like the planner page (labels measured 4.8 px); the toast no longer blocks taps on what it covers.
+- v0.6z76: Frosted-glass sticky header (75% bg + blur 20px, solid fallback). Promo bar stays solid (user choice: it scrolls
+  away, has nothing behind it on most pages, and a solid band sells the promotion better).

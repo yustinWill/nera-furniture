@@ -40,6 +40,11 @@ p { margin: 0 0 1em; }
 .utility nav { display: flex; gap: 22px; }
 .utility a { text-decoration: none; color: var(--ink); }
 .site-header { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--line); transition: background .2s, border-color .2s; }
+/* frosted glass while content scrolls under it; solid where blur is unsupported. Nothing inside the header may be position:fixed
+   (backdrop-filter makes the header their containing block): the search panel and drawers live outside it. */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .site-header { background: color-mix(in srgb, var(--bg) 75%, transparent); -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8); }
+}
 .site-header .bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: var(--hh); gap: 24px; }
 .wordmark { font-family: var(--serif); font-size: 26px; letter-spacing: .32em; text-decoration: none; line-height: 1; }
 .wordmark small { display: block; font: 9px/1 var(--sans); letter-spacing: .5em; margin-top: 6px; color: var(--muted); }
