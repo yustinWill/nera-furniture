@@ -1141,8 +1141,8 @@ function planner(root, current, opts = {}) {
   root.innerHTML = `<div class="pl">
     <div class="pl-main">
       <fieldset class="pl-top"><legend>Ruangan</legend>
-        <div class="pl-dims"><label class="field"><span>Lebar (cm)</span><input type="number" data-room="w" min="100" max="3000" step="10" inputmode="numeric"></label>
-          <label class="field"><span>Kedalaman (cm)</span><input type="number" data-room="d" min="100" max="3000" step="10" inputmode="numeric"></label>
+        <div class="pl-dims"><label class="field"><span>Panjang (cm)</span><input type="number" data-room="w" min="100" max="3000" step="10" inputmode="numeric"></label>
+          <label class="field"><span>Lebar (cm)</span><input type="number" data-room="d" min="100" max="3000" step="10" inputmode="numeric"></label>
           <dl class="pl-stats pl-area"></dl></div>
         <div class="pills">${SHAPES.map(([n], i) => `<button type="button" class="pill" data-shape="${i}">${n}</button>`).join("")}<button type="button" class="pill" data-shape="col">+ Kolom / area tertutup</button></div>
       </fieldset>
@@ -1155,7 +1155,7 @@ function planner(root, current, opts = {}) {
       ${cartMode ? "" : `<div class="pl-tpl"><p class="label">Mulai dari templat</p><div class="pills">${TEMPLATES.map(([n], i) => `<button type="button" class="pill" data-tpl="${i}">${n}</button>`).join("")}</div></div>`}
       <div class="pl-extra" hidden></div>
       ${admin ? `<div class="pl-admin"><p class="label">Admin: salin ke Room set</p>
-        ${[["width_cm", "Lebar (cm)"], ["depth_cm", "Kedalaman (cm)"], ["plan", "Denah"], ["extras", "Barang tambahan"]].map(([k, n]) => `<div class="field"><span>${n} · ${k}</span>
+        ${[["width_cm", "Panjang (cm)"], ["depth_cm", "Lebar (cm)"], ["plan", "Denah"], ["extras", "Barang tambahan"]].map(([k, n]) => `<div class="field"><span>${n} · ${k}</span>
           <span class="pl-copy"><input readonly data-copy="${k}" aria-label="${n}"><button type="button" class="link-btn" data-copy-btn="${k}">Salin</button></span></div>`).join("")}
         <p class="muted pl-admin-cut" hidden>Kolom dan area tertutup tidak ikut tersimpan: set ruangan selalu persegi panjang.</p></div>` : ""}
       <div class="pl-listwrap"><p class="label">${cartMode ? "Belum ada di denah" : "Isi keranjang"}</p><div class="pl-list"></div></div>
@@ -1276,8 +1276,8 @@ function planner(root, current, opts = {}) {
     if (it) {
       const p = byH(it.h), g = svg.querySelector(`[data-uid="${it.uid}"]`).getBoundingClientRect(), st = pop.parentElement.getBoundingClientRect();
       pop.innerHTML = !p ? `<p><b>Area tertutup</b><br><span class="muted small">Dinding, kolom atau ruang lain. Seret untuk memindahkan.</span></p>
-        <div class="pl-2"><label class="field"><span>Lebar (cm)</span><input type="number" data-cut="w" min="10" max="${pl.w}" step="5" inputmode="numeric" value="${it.w}"></label>
-        <label class="field"><span>Kedalaman (cm)</span><input type="number" data-cut="d" min="10" max="${pl.d}" step="5" inputmode="numeric" value="${it.d}"></label></div>
+        <div class="pl-2"><label class="field"><span>Panjang (cm)</span><input type="number" data-cut="w" min="10" max="${pl.w}" step="5" inputmode="numeric" value="${it.w}"></label>
+        <label class="field"><span>Lebar (cm)</span><input type="number" data-cut="d" min="10" max="${pl.d}" step="5" inputmode="numeric" value="${it.d}"></label></div>
         <div class="pl-pop-act"><button type="button" data-act="r">Putar 90°</button><button type="button" data-act="x">Hapus</button></div>` : `<p><b>${p.name}</b><br><span class="muted small">${foot(it).w} × ${foot(it).h} cm</span></p>
         <label class="field pl-name"><span>Label</span><input type="text" data-name maxlength="40" value="${esc(tag(it))}" placeholder="${esc(auto(it))}"></label>
         <div class="pl-sw">${SWATCH.map(([n, c]) => `<button type="button" data-c="${c}" style="background:${c}" aria-label="Warna ${n}" aria-pressed="${it.c === c}"></button>`).join("")}</div>
