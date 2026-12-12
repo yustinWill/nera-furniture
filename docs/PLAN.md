@@ -500,7 +500,6 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
   selected one, like the planner page (labels measured 4.8 px); the toast no longer blocks taps on what it covers.
 - v0.6z76: Frosted-glass sticky header (75% bg + blur 20px, solid fallback). Promo bar stays solid (user choice: it scrolls
   away, has nothing behind it on most pages, and a solid band sells the promotion better).
-- v0.6z77: Frosted read as milky (user); replaced by CLEAR glass (user pick A over a floating capsule): header 40% bg + blur 16px +
-  hairline highlight + soft shadow, Produk/Ruang menu matching glass at 78%. Glass sits on .site-header::after and view-transition-name
-  moved to logo/tools: backdrop-filter or view-transition-name on the header made it a backdrop root, so the menu inside could not
-  blur the page. :root .site-header .mega outweighs the okamura look's solid-white menu.
+- v0.6z77: Frosted read milky, then clear glass (40%, with a glass menu) read too blurry and out of tune. Measured HAY,
+  Herman Miller, Fritz Hansen: solid headers, no blur (only Apple blurs). User picked barely-there translucency: 92% bg +
+  blur 6px, menu solid white, no blur in the transparent over-the-photo state.
