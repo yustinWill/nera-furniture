@@ -2,7 +2,7 @@
    Ported from proto/app.js. Products = window.NERA.products (printed by Liquid); cart = Ajax Cart API via nera.js.
    Loaded on page "rekomendasi", page "perencana", and when the cart's room plan is opened. */
 (() => {
-const { $, $$, esc, rp, pimg: img, byH: byHandle, cartLines, cartQtyByHandle, cartAdd, cartUpdate, openDrawer, closeDrawer } = window.Nera;
+const { $, $$, esc, rp, pimg: img, byH: byHandle, cartLines, cartQtyByHandle, cartAdd, cartUpdate, openDrawer, closeDrawer, toast } = window.Nera;
 const TYPE = { desk: "desk", table: "table", coffee: "table", storage: "storage", lamp: "accessory" };
 const byH = (h) => { const p = byHandle(h); if (p && !p.type) p.type = TYPE[p.kind] || "chair"; return p; };
 const ALL = () => Object.keys(window.NERA.products).map(byH);
@@ -174,7 +174,7 @@ function planner(root, opts = {}) {
     const n = count(p.h), q = cartQty(p.h);
     return `<div class="pl-row">${pimg(p, 120, "48px")}
       <div><span>${esc(p.name)}</span><br><span class="muted small">${!cartMode ? `${p.w} × ${p.d} cm · ${rp(p.price)}` : n > q ? `${n} di denah · ${q} di keranjang` : `${n} dari ${q} di denah`}</span></div>
-      <span class="stepper"><button type="button" data-pl-del="${p.h}" aria-label="Kurangi ${esc(p.name)} dari denah"${n ? "" : " disabled"}>−</button><output>${n}</output><button type="button" data-pl-add="${p.h}" aria-label="Tambah ${esc(p.name)} ke denah"${full(p.h) ? " disabled" : ""}>+</button></span></div>`;
+      <span class="stepper"><button type="button" data-pl-del="${p.h}" aria-label="Kurangi ${esc(p.name)} dari denah${cartMode ? "" : " dan keranjang"}"${n ? "" : " disabled"}>−</button><output>${n}</output><button type="button" data-pl-add="${p.h}" aria-label="Tambah ${esc(p.name)} ke denah${cartMode ? "" : " dan keranjang"}"${full(p.h) ? " disabled" : ""}>+</button></span></div>`;
   };
   // full planner: the cart's floor items follow the plan; the other way round is planFollowCart
   const syncCart = () => {
@@ -182,6 +182,7 @@ function planner(root, opts = {}) {
     const n = {}; pl.items.forEach((x) => (n[x.h] = (n[x.h] || 0) + 1));
     const q = cartQtyByHandle(), diff = ALL().filter(floorItem).filter(({ h }) => (n[h] || 0) !== (q[h] || 0));
     if (!diff.length) return;
+    const moved = diff.reduce((a, { h }) => a + Math.abs((n[h] || 0) - (q[h] || 0)), 0);
     const updates = {};
     diff.forEach((p) => { // keep the visitor's colour lines: trim from the first line on, add to the last one
       const lines = cartLines().filter((l) => l.h === p.h); let left = n[p.h] || 0;
@@ -189,7 +190,8 @@ function planner(root, opts = {}) {
       if (left) { const l = lines[lines.length - 1]; if (l) updates[l.key] = l.qty + left; else updates[firstVariant(p).id] = left; }
     });
     pl.seen = { ...pl.seen }; diff.forEach(({ h }) => (pl.seen[h] = n[h] || 0)); // saved by draw() before the cart answers
-    cartUpdate(updates);
+    // a template or Kosongkan moves many items at once: say so (a single + / − shows in the list and header already)
+    cartUpdate(updates).then(() => moved > 1 && toast(`Keranjang diperbarui: ${window.NERA.cart.item_count} item · <button type="button" class="link-btn" data-open="cart">Lihat</button>`));
   };
   let listSig = "";
   const extras = () => ALL().map((p) => [p, count(p.h) - cartQty(p.h)]).filter(([, n]) => n > 0);

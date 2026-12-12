@@ -378,8 +378,8 @@ function header() {
   addEventListener("scroll", top, { passive: true });
   top();
 
-  $$("[data-open]").forEach((b) => b.addEventListener("click", () => openDrawer(b.dataset.open, b)));
   document.addEventListener("click", (e) => {
+    const o = e.target.closest("[data-open]"); if (o) openDrawer(o.dataset.open, o);
     if (e.target.closest("[data-close]") || e.target.id === "ov") closeDrawer();
     const b = e.target.closest("[data-k][data-d]");
     if (b) { changeQty(b.dataset.k, b.dataset.h, b.dataset.d); renderMini(b.dataset.k); window.onStoreChange?.(); document.dispatchEvent(new Event("storechange")); }
@@ -1189,16 +1189,19 @@ function planner(root, current, opts = {}) {
     const n = count(p.h), q = cartQty(p.h);
     return `<div class="pl-row${p.h === current ? " cur" : ""}">${pimg(p, 120, "48px")}
       <div><span>${p.name}</span><br><span class="muted small">${!cartMode ? `${p.w} × ${p.d} cm · ${rp(p.price)}` : n > q ? `${n} di denah · ${q} di keranjang` : `${n} dari ${q} di denah`}</span></div>
-      <span class="stepper"><button type="button" data-pl-del="${p.h}" aria-label="Kurangi ${p.name} dari denah"${n ? "" : " disabled"}>−</button><output>${n}</output><button type="button" data-pl-add="${p.h}" aria-label="Tambah ${p.name} ke denah"${full(p.h) ? " disabled" : ""}>+</button></span></div>`;
+      <span class="stepper"><button type="button" data-pl-del="${p.h}" aria-label="Kurangi ${p.name} dari denah${cartMode ? "" : " dan keranjang"}"${n ? "" : " disabled"}>−</button><output>${n}</output><button type="button" data-pl-add="${p.h}" aria-label="Tambah ${p.name} ke denah${cartMode ? "" : " dan keranjang"}"${full(p.h) ? " disabled" : ""}>+</button></span></div>`;
   };
   // full planner: the cart's floor items follow the plan; the other way round is planFollowCart
   const syncCart = () => {
     const n = {}; pl.items.forEach((x) => (n[x.h] = (n[x.h] || 0) + 1));
     const diff = PRODUCTS.filter(floorItem).map(({ h }) => h).filter((h) => (n[h] || 0) !== cartQty(h));
     if (!diff.length) return;
+    const moved = diff.reduce((a, h) => a + Math.abs((n[h] || 0) - cartQty(h)), 0);
     pl.seen = { ...pl.seen }; diff.forEach((h) => (pl.seen[h] = n[h] || 0)); planSet(pl); // first, so counts() → planFollowCart finds nothing to follow
     store("cart", (l) => { diff.forEach((h) => { const i = l.find((x) => x.h === h); if (!n[h]) l = l.filter((x) => x.h !== h); else if (i) i.qty = n[h]; else l.push({ h, qty: n[h] }); }); return l; });
     counts();
+    // a template or Kosongkan moves many items at once: say so (a single + / − shows in the list and header already)
+    if (moved > 1) toast(`Keranjang diperbarui: ${store("cart").reduce((a, x) => a + x.qty, 0)} item · <button type="button" class="link-btn" data-open="cart">Lihat</button>`);
   };
   let listSig = "";
   const extras = () => PRODUCTS.map((p) => [p, pl.items.filter((x) => x.h === p.h).length - cartQty(p.h)]).filter(([, n]) => n > 0);

@@ -479,3 +479,5 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
   bloated the email; the "Lihat denah" link carries the layout.
 - v0.6z67: On the planner page, "Atur denah" in the cart drawer closes the drawer and scrolls to the planner instead of
   opening a second plan view (that view could remove a box the main planner then synced out of the cart).
+- v0.6z68: Planner changes that move the cart by more than one item (templates, Kosongkan) show "Keranjang diperbarui:
+  N item · Lihat"; the +/− labels now say "… ke denah dan keranjang". Demo drawers open by delegation (the toast's button).
