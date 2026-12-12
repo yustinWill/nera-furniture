@@ -481,5 +481,6 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
   opening a second plan view (that view could remove a box the main planner then synced out of the cart).
 - v0.6z68: Planner changes that move the cart by more than one item (templates, Kosongkan) show "Keranjang diperbarui:
   N item · Lihat"; the +/− labels now say "… ke denah dan keranjang". Demo drawers open by delegation (the toast's button).
-- v0.6z69: Planner list = the cart: only items on the plan are listed; the rest of the catalogue folds into a closed
-  "Tambah produk lain" (<details>, open while adding and when the plan is empty).
+- v0.6z69: Planner list = the cart ("Isi keranjang"): floor items on the plan, then the cart's accessories marked "Aksesori ·
+  tidak ditata di denah" with their own +/−; total = "Total keranjang". No catalogue in the planner (it can be large):
+  products come from the shop or a template. A folded catalogue tried in between was dropped.

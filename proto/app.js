@@ -1156,7 +1156,7 @@ function planner(root, current, opts = {}) {
         ${[["width_cm", "Lebar (cm)"], ["depth_cm", "Kedalaman (cm)"], ["plan", "Denah"], ["extras", "Barang tambahan"]].map(([k, n]) => `<div class="field"><span>${n} · ${k}</span>
           <span class="pl-copy"><input readonly data-copy="${k}" aria-label="${n}"><button type="button" class="link-btn" data-copy-btn="${k}">Salin</button></span></div>`).join("")}
         <p class="muted pl-admin-cut" hidden>Kolom dan area tertutup tidak ikut tersimpan: set ruangan selalu persegi panjang.</p></div>` : ""}
-      <div class="pl-listwrap"><p class="label">${cartMode ? "Belum ada di denah" : "Item di denah"}</p><div class="pl-list"></div></div>
+      <div class="pl-listwrap"><p class="label">${cartMode ? "Belum ada di denah" : "Isi keranjang"}</p><div class="pl-list"></div></div>
       ${cartMode ? "" : `<dl class="pl-stats pl-total"></dl>
       <div class="pl-cta"><button type="button" class="btn" data-pl-to="cart">Lihat keranjang</button>
         <a class="link-btn" href="b2b.html#form">Minta penawaran untuk denah ini</a>
@@ -1203,6 +1203,11 @@ function planner(root, current, opts = {}) {
     // a template or Kosongkan moves many items at once: say so (a single + / − shows in the list and header already)
     if (moved > 1) toast(`${((t) => (t ? `Keranjang diperbarui: ${t} item` : "Keranjang dikosongkan"))(store("cart").reduce((a, x) => a + x.qty, 0))} · <button type="button" class="link-btn" data-open="cart">Lihat</button>`);
   };
+  // the cart's accessories (lamps…): listed with the plan so the list equals the cart; +/− use the cart drawer's handler
+  const acc = () => (cartMode ? [] : store("cart").filter((x) => byH(x.h) && !floorItem(byH(x.h))));
+  const accRow = (x) => { const p = byH(x.h); return `<div class="pl-row">${pimg(p, 120, "48px")}<div><span>${p.name}</span><br><span class="muted small">Aksesori · tidak ditata di denah</span></div>
+      <span class="stepper"><button type="button" data-k="cart" data-h="${p.h}" data-d="${x.qty > 1 ? -1 : "del"}" aria-label="Kurangi ${p.name} dari keranjang">−</button><output>${x.qty}</output><button type="button" data-k="cart" data-h="${p.h}" data-d="1" aria-label="Tambah ${p.name} ke keranjang">+</button></span></div>`; };
+  if (!cartMode) document.addEventListener("storechange", () => draw(true)); // an accessory changed in the cart
   let listSig = "";
   const extras = () => PRODUCTS.map((p) => [p, pl.items.filter((x) => x.h === p.h).length - cartQty(p.h)]).filter(([, n]) => n > 0);
 
@@ -1232,23 +1237,22 @@ function planner(root, current, opts = {}) {
     // side panel
     const shown = PRODUCTS.filter((p) => floorItem(p) && (!cartMode || count(p.h) < cartQty(p.h)));
     $(".pl-listwrap", root).hidden = cartMode && !shown.length;
-    const sig = shown.map((p) => `${p.h}${count(p.h)}/${cartQty(p.h)}`).join();
+    const sig = shown.map((p) => `${p.h}${count(p.h)}/${cartQty(p.h)}`).join() + acc().map((x) => x.h + x.qty).join();
     if (sig !== listSig) { // rebuild only when a count changes, and keep keyboard focus on the same stepper
       listSig = sig;
       const f = document.activeElement?.closest?.(".pl-list button"), key = f && (f.dataset.plAdd ? `[data-pl-add="${f.dataset.plAdd}"]` : `[data-pl-del="${f.dataset.plDel}"]`);
-      // full planner: the list is what is on the plan (= the cart); the rest of the catalogue folds away, one tap to add
-      const rows = cartMode ? shown : shown.filter((p) => count(p.h)), more = cartMode ? [] : shown.filter((p) => !count(p.h));
-      const open = !rows.length || $(".pl-more", root)?.open; // stays open while adding; open when the plan is empty
-      $(".pl-list", root).innerHTML = (rows.map(row).join("") || `<p class="muted small">${cartMode ? "Keranjang kosong. Tambahkan produk ke keranjang untuk menatanya di sini." : "Denah dan keranjang masih kosong. Pilih templat atau tambahkan produk di bawah."}</p>`)
-        + (more.length ? `<details class="pl-more"${open ? " open" : ""}><summary>Tambah produk lain</summary>${more.map(row).join("")}</details>` : "");
+      // full planner: the list IS the cart. Floor items (on the plan) first, then accessories, which are not placed
+      const rows = cartMode ? shown : shown.filter((p) => count(p.h));
+      $(".pl-list", root).innerHTML = (rows.map(row).join("") + acc().map(accRow).join(""))
+        || `<p class="muted small">${cartMode ? "Keranjang kosong. Tambahkan produk ke keranjang untuk menatanya di sini." : `Keranjang masih kosong. Pilih templat, atau tambahkan produk dari <a href="shop.html">halaman produk</a>.`}</p>`;
       if (key) $(key, root)?.focus();
     }
     // ponytail: overlapping blocked areas are subtracted twice; fine for a planning aid
     const area = (W * D - pl.cuts.reduce((a, c) => a + c.w * c.d, 0)) / 1e4;
-    const total = pl.items.reduce((a, it) => a + byH(it.h).price, 0);
+    const total = pl.items.reduce((a, it) => a + byH(it.h).price, 0) + acc().reduce((a, x) => a + byH(x.h).price * x.qty, 0);
     const stat = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
     $(".pl-area", root).innerHTML = stat("Luas lantai", `${area.toLocaleString("id-ID", { maximumFractionDigits: 1 })} m²`);
-    if ($(".pl-total", root)) $(".pl-total", root).innerHTML = stat("Total di denah", rp(total));
+    if ($(".pl-total", root)) $(".pl-total", root).innerHTML = stat("Total keranjang", rp(total));
     const v = $(".pl-verdict", root);
     const li = (l, n) => `<ul>${l.slice(0, n).map((t) => `<li>${t}</li>`).join("")}</ul>`;
     const tips = cartMode ? [] : soft; // the cart panel reports only real problems (overlap, outside the room)
