@@ -831,8 +831,10 @@ const pages = {
     const root = $("#planner"), shared = qs.get("denah") && planFromCode(qs.get("denah"));
     // a "Lihat denah" link from a quote email: show that plan (replaces this browser's plan), then drop it from the URL
     if (shared) { shared.seen = Object.fromEntries(store("cart").map((x) => [x.h, x.qty])); planSet(shared); history.replaceState(null, "", location.pathname); }
+    else { // on arrival the plan takes the cart's floor items exactly (seen = the boxes, so planFollowCart adds or drops the difference); afterwards edits here move the cart
+      const p = planGet(); p.seen = {}; p.items.forEach((x) => (p.seen[x.h] = (p.seen[x.h] || 0) + 1)); planSet(p); planFollowCart();
+    }
     planner(root);
-    if (!planGet().items.length) root.plannerFill(); // first visit: start from what's in the cart / quote list
   },
 
   koleksi() {
@@ -1157,9 +1159,8 @@ function planner(root, current, opts = {}) {
         <p class="muted pl-admin-cut" hidden>Kolom dan area tertutup tidak ikut tersimpan: set ruangan selalu persegi panjang.</p></div>` : ""}
       <div class="pl-listwrap"><p class="label">${cartMode ? "Belum ada di denah" : "Item di denah"}</p><div class="pl-list"></div></div>
       ${cartMode ? "" : `<dl class="pl-stats pl-total"></dl>
-      <div class="pl-cta"><button type="button" class="btn" data-pl-to="cart">Tambah semua ke keranjang</button>
+      <div class="pl-cta"><button type="button" class="btn" data-pl-to="cart">Lihat keranjang</button>
         <a class="link-btn" href="b2b.html#form">Minta penawaran untuk denah ini</a>
-        <button type="button" class="link-btn" data-pl-fill>Isi dari keranjang</button>
         <button type="button" class="link-btn" data-pl-clear>Kosongkan</button></div>`}
     </div></div>`;
   const svg = $(".pl-svg", root);
@@ -1190,6 +1191,17 @@ function planner(root, current, opts = {}) {
     return `<div class="pl-row${p.h === current ? " cur" : ""}">${pimg(p, 120, "48px")}
       <div><span>${p.name}</span><br><span class="muted small">${!cartMode ? `${p.w} × ${p.d} cm · ${rp(p.price)}` : n > q ? `${n} di denah · ${q} di keranjang` : `${n} dari ${q} di denah`}</span></div>
       <span class="stepper"><button type="button" data-pl-del="${p.h}" aria-label="Kurangi ${p.name} dari denah"${n ? "" : " disabled"}>−</button><output>${n}</output><button type="button" data-pl-add="${p.h}" aria-label="Tambah ${p.name} ke denah"${full(p.h) ? " disabled" : ""}>+</button></span></div>`;
+  };
+  // full planner: the cart's floor items follow the plan; the other way round is planFollowCart
+  // ponytail: a box removed in the cart's own plan panel (which never shrinks the cart) comes back out of the cart on the
+  // next edit here; both panels sit on one page only on the planner page itself.
+  const syncCart = () => {
+    const n = {}; pl.items.forEach((x) => (n[x.h] = (n[x.h] || 0) + 1));
+    const diff = PRODUCTS.filter(floorItem).map(({ h }) => h).filter((h) => (n[h] || 0) !== cartQty(h));
+    if (!diff.length) return;
+    pl.seen = { ...pl.seen }; diff.forEach((h) => (pl.seen[h] = n[h] || 0)); planSet(pl); // first, so counts() → planFollowCart finds nothing to follow
+    store("cart", (l) => { diff.forEach((h) => { const i = l.find((x) => x.h === h); if (!n[h]) l = l.filter((x) => x.h !== h); else if (i) i.qty = n[h]; else l.push({ h, qty: n[h] }); }); return l; });
+    counts();
   };
   let listSig = "";
   const extras = () => PRODUCTS.map((p) => [p, pl.items.filter((x) => x.h === p.h).length - cartQty(p.h)]).filter(([, n]) => n > 0);
@@ -1262,7 +1274,7 @@ function planner(root, current, opts = {}) {
         <div><button type="button" class="link-btn" data-extra="add">Tambahkan ke keranjang</button><button type="button" class="link-btn" data-extra="drop">Hapus dari denah</button></div>` : "";
     }
     if (admin) { const v = roomSet(); $$("[data-copy]", root).forEach((el) => (el.value = v[el.dataset.copy])); $(".pl-admin-cut", root).hidden = !pl.cuts.length; }
-    if (!quiet) { planSet(pl); document.dispatchEvent(new CustomEvent("planchange", { detail: root })); }
+    if (!quiet) { if (!cartMode) syncCart(); planSet(pl); document.dispatchEvent(new CustomEvent("planchange", { detail: root })); }
   }
   // another planner on the page (product page, cart panel) changed the plan: pick it up without echoing it back
   document.addEventListener("planchange", (e) => {
@@ -1342,7 +1354,7 @@ function planner(root, current, opts = {}) {
     else if (d.shape) { pl.cuts = SHAPES[d.shape][1](pl.w, pl.d).map(([x, y, w, dd]) => ({ uid: rid(), x, y, w, d: dd })); sel = null; menu = false; }
     if (d.tpl) {
       const [, w, dd, hs] = TEMPLATES[d.tpl];
-      if (pl.items.length && !confirm("Ganti denah saat ini dengan templat?")) return;
+      if (pl.items.length && !confirm("Ganti denah dan isi keranjang dengan templat?")) return;
       Object.assign(pl, { w, d: dd, items: [], cuts: [] }); hs.forEach((h) => pl.items.push(place(pl, h))); sel = null;
       $$("[data-room]", root).forEach((el) => (el.value = pl[el.dataset.room]));
     }
@@ -1355,23 +1367,10 @@ function planner(root, current, opts = {}) {
     if (d.plDel) { const last = pl.items.filter((x) => x.h === d.plDel).pop(); if (last) act("x", last); }
     if (d.act) act(d.act, it);
     if (d.c && it) it.c = d.c;
-    if (d.plTo) {
-      const n = {}; pl.items.forEach((x) => (n[x.h] = (n[x.h] || 0) + 1));
-      // these units are already on the plan: mark them as followed first, so the cart change doesn't place them twice
-      Object.entries(n).forEach(([h, q]) => (pl.seen = { ...pl.seen, [h]: cartQty(h) + q })); planSet(pl);
-      Object.entries(n).forEach(([h, q]) => addTo(d.plTo, h, q)); openDrawer(d.plTo, b);
-    }
-    if (d.plFill !== undefined) fill();
-    if (d.plClear !== undefined && pl.items.length && confirm("Kosongkan denah?")) { pl.items = []; sel = null; }
+    if (d.plTo) openDrawer(d.plTo, b); // the cart already holds the plan
+    if (d.plClear !== undefined && pl.items.length && confirm(cartMode ? "Kosongkan denah?" : "Kosongkan denah? Meja dan kursinya juga dihapus dari keranjang.")) { pl.items = []; sel = null; }
     draw();
   });
-  // bring in what the visitor already chose: every cart/quote unit that isn't on the plan yet
-  const fill = () => {
-    const want = {};
-    store("cart").filter((x) => byH(x.h)).forEach((x) => (want[x.h] = Math.max(want[x.h] || 0, x.qty)));
-    Object.entries(want).forEach(([h, q]) => { for (let i = pl.items.filter((x) => x.h === h).length; i < Math.min(q, 40); i++) pl.items.push(place(pl, h)); });
-  };
-  root.plannerFill = () => { fill(); draw(); };
   draw();
 }
 

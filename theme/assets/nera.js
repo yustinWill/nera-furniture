@@ -36,7 +36,12 @@ function toast(html) {
 N.cart = { items: [], total_price: 0, item_count: 0 };
 const json = (url, body) => fetch(url, { method: body ? "POST" : "GET", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: body && JSON.stringify(body) })
   .then(async (r) => { const d = await r.json().catch(() => ({})); if (!r.ok) throw d; return d; });
-async function cartFetch() { N.cart = await json(N.routes.cart + ".js"); counts(); return N.cart; }
+async function cartFetch() { N.cart = await json(N.routes.cart + ".js"); N.cartLoaded = true; counts(); return N.cart; }
+// absolute quantities by line key or variant id, in one request (the full planner keeps the cart equal to the plan)
+async function cartUpdate(updates) {
+  try { N.cart = await json(N.routes.cart + "/update.js", { updates }); } catch (e) { toast(esc(e.description || "Gagal mengubah keranjang.")); await cartFetch().catch(() => {}); }
+  counts();
+}
 // lines by handle, the shape the planner used (proto store("cart"))
 const cartLines = () => N.cart.items.map((i) => ({ h: i.handle, qty: i.quantity, key: i.key, c: i.variant_title, id: i.variant_id }));
 const cartQtyByHandle = () => cartLines().reduce((a, l) => ((a[l.h] = (a[l.h] || 0) + l.qty), a), {});
@@ -91,7 +96,7 @@ function openDrawer(name, opener) {
 function closeMega() {
   $$(".mm > button[aria-expanded=true]").forEach((b) => { b.setAttribute("aria-expanded", "false"); $("#" + b.getAttribute("aria-controls")).hidden = true; });
 }
-window.Nera = { $, $$, esc, rp, IMG, pimg, byH, toast, cartLines, cartQtyByHandle, cartAdd, cartFetch, openDrawer, closeDrawer };
+window.Nera = { $, $$, esc, rp, IMG, pimg, byH, toast, cartLines, cartQtyByHandle, cartAdd, cartUpdate, cartFetch, openDrawer, closeDrawer };
 
 $$(".mm > button").forEach((b) => b.addEventListener("click", (e) => {
   e.stopPropagation();

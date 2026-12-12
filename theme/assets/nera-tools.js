@@ -2,7 +2,7 @@
    Ported from proto/app.js. Products = window.NERA.products (printed by Liquid); cart = Ajax Cart API via nera.js.
    Loaded on page "rekomendasi", page "perencana", and when the cart's room plan is opened. */
 (() => {
-const { $, $$, esc, rp, pimg: img, byH: byHandle, cartLines, cartQtyByHandle, cartAdd, openDrawer } = window.Nera;
+const { $, $$, esc, rp, pimg: img, byH: byHandle, cartLines, cartQtyByHandle, cartAdd, cartUpdate, openDrawer } = window.Nera;
 const TYPE = { desk: "desk", table: "table", coffee: "table", storage: "storage", lamp: "accessory" };
 const byH = (h) => { const p = byHandle(h); if (p && !p.type) p.type = TYPE[p.kind] || "chair"; return p; };
 const ALL = () => Object.keys(window.NERA.products).map(byH);
@@ -145,9 +145,8 @@ function planner(root, opts = {}) {
         <p class="muted pl-admin-cut" hidden>Kolom dan area tertutup tidak ikut tersimpan: set ruangan selalu persegi panjang.</p></div>` : ""}
       <div class="pl-listwrap"><p class="label">${cartMode ? "Belum ada di denah" : "Item di denah"}</p><div class="pl-list"></div></div>
       ${cartMode ? "" : `<dl class="pl-stats pl-total"></dl>
-      <div class="pl-cta"><button type="button" class="btn" data-pl-to="cart">Tambah semua ke keranjang</button>
+      <div class="pl-cta"><button type="button" class="btn" data-pl-to="cart">Lihat keranjang</button>
         <a class="link-btn" href="${esc(b2b)}#form">Minta penawaran untuk denah ini</a>
-        <button type="button" class="link-btn" data-pl-fill>Isi dari keranjang</button>
         <button type="button" class="link-btn" data-pl-clear>Kosongkan</button></div>`}
     </div></div>`;
   const svg = $(".pl-svg", root);
@@ -176,6 +175,23 @@ function planner(root, opts = {}) {
     return `<div class="pl-row">${pimg(p, 120, "48px")}
       <div><span>${esc(p.name)}</span><br><span class="muted small">${!cartMode ? `${p.w} × ${p.d} cm · ${rp(p.price)}` : n > q ? `${n} di denah · ${q} di keranjang` : `${n} dari ${q} di denah`}</span></div>
       <span class="stepper"><button type="button" data-pl-del="${p.h}" aria-label="Kurangi ${esc(p.name)} dari denah"${n ? "" : " disabled"}>−</button><output>${n}</output><button type="button" data-pl-add="${p.h}" aria-label="Tambah ${esc(p.name)} ke denah"${full(p.h) ? " disabled" : ""}>+</button></span></div>`;
+  };
+  // full planner: the cart's floor items follow the plan; the other way round is planFollowCart
+  // ponytail: a box removed in the cart's own plan panel (which never shrinks the cart) comes back out of the cart on the
+  // next edit here; both panels sit on one page only on the planner page itself.
+  const syncCart = () => {
+    if (!window.NERA.cartLoaded) return; // before /cart.js answers, the empty cart here is not the visitor's
+    const n = {}; pl.items.forEach((x) => (n[x.h] = (n[x.h] || 0) + 1));
+    const q = cartQtyByHandle(), diff = ALL().filter(floorItem).filter(({ h }) => (n[h] || 0) !== (q[h] || 0));
+    if (!diff.length) return;
+    const updates = {};
+    diff.forEach((p) => { // keep the visitor's colour lines: trim from the first line on, add to the last one
+      const lines = cartLines().filter((l) => l.h === p.h); let left = n[p.h] || 0;
+      lines.forEach((l) => { const k = Math.min(l.qty, left); left -= k; if (k !== l.qty) updates[l.key] = k; });
+      if (left) { const l = lines[lines.length - 1]; if (l) updates[l.key] = l.qty + left; else updates[firstVariant(p).id] = left; }
+    });
+    pl.seen = { ...pl.seen }; diff.forEach(({ h }) => (pl.seen[h] = n[h] || 0)); // saved by draw() before the cart answers
+    cartUpdate(updates);
   };
   let listSig = "";
   const extras = () => ALL().map((p) => [p, count(p.h) - cartQty(p.h)]).filter(([, n]) => n > 0);
@@ -245,7 +261,7 @@ function planner(root, opts = {}) {
         <div><button type="button" class="link-btn" data-extra="add">Tambahkan ke keranjang</button><button type="button" class="link-btn" data-extra="drop">Hapus dari denah</button></div>` : "";
     }
     if (admin) { const v = roomSet(); $$("[data-copy]", root).forEach((el) => (el.value = v[el.dataset.copy])); $(".pl-admin-cut", root).hidden = !pl.cuts.length; }
-    if (!quiet) { planSet(pl); document.dispatchEvent(new CustomEvent("planchange", { detail: root })); }
+    if (!quiet) { if (!cartMode) syncCart(); planSet(pl); document.dispatchEvent(new CustomEvent("planchange", { detail: root })); }
   }
   document.addEventListener("planchange", (e) => {
     if (e.detail === root) return;
@@ -322,7 +338,7 @@ function planner(root, opts = {}) {
     else if (d.shape) { pl.cuts = SHAPES[d.shape][1](pl.w, pl.d).map(([x, y, w, dd]) => ({ uid: rid(), x, y, w, d: dd })); sel = null; menu = false; }
     if (d.tpl) {
       const [, w, dd, hs] = TEMPLATES[d.tpl];
-      if (pl.items.length && !confirm("Ganti denah saat ini dengan templat?")) return;
+      if (pl.items.length && !confirm("Ganti denah dan isi keranjang dengan templat?")) return;
       Object.assign(pl, { w, d: dd, items: [], cuts: [] }); hs.forEach((h) => pl.items.push(place(pl, h))); sel = null;
       $$("[data-room]", root).forEach((el) => (el.value = pl[el.dataset.room]));
     }
@@ -335,20 +351,10 @@ function planner(root, opts = {}) {
     if (d.plDel) { const last = pl.items.filter((x) => x.h === d.plDel).pop(); if (last) act("x", last); }
     if (d.act) act(d.act, it);
     if (d.c && it) it.c = d.c;
-    if (d.plTo) {
-      const n = {}; pl.items.forEach((x) => (n[x.h] = (n[x.h] || 0) + 1));
-      pl.seen = { ...cartQtyByHandle() }; Object.entries(n).forEach(([h, q]) => (pl.seen[h] = (pl.seen[h] || 0) + q)); planSet(pl);
-      await cartAdd(Object.entries(n).map(([h, q]) => ({ id: firstVariant(byH(h)).id, quantity: q }))).catch(() => {});
-      openDrawer("cart", b);
-    }
-    if (d.plFill !== undefined) fill();
-    if (d.plClear !== undefined && pl.items.length && confirm("Kosongkan denah?")) { pl.items = []; sel = null; }
+    if (d.plTo) openDrawer("cart", b); // the cart already holds the plan
+    if (d.plClear !== undefined && pl.items.length && confirm(cartMode ? "Kosongkan denah?" : "Kosongkan denah? Meja dan kursinya juga dihapus dari keranjang.")) { pl.items = []; sel = null; }
     draw();
   });
-  // bring in what the visitor already chose: every cart unit that isn't on the plan yet
-  const fill = () => Object.entries(cartQtyByHandle()).filter(([h]) => floorItem(byH(h)))
-    .forEach(([h, q]) => { for (let i = count(h); i < Math.min(q, 40); i++) pl.items.push(place(pl, h)); });
-  root.plannerFill = () => { fill(); draw(); };
   draw();
 }
 
@@ -530,6 +536,10 @@ if ($("#planner")) {
   const r = $("#planner"), shared = new URLSearchParams(location.search).get("denah");
   const pl = shared && planFromCode(shared); // a "Lihat denah" link from a quote email
   if (pl) { pl.seen = cartQtyByHandle(); planSet(pl); history.replaceState(null, "", location.pathname); }
-  planner(r); if (!planGet().items.length) r.plannerFill();
+  else { // on arrival the plan takes the cart's floor items exactly (seen = the boxes, so planFollowCart adds or drops the difference); afterwards edits here move the cart
+    const p = planGet(); p.seen = {}; p.items.forEach((x) => (p.seen[x.h] = (p.seen[x.h] || 0) + 1)); planSet(p);
+    if (window.NERA.cartLoaded) planFollowCart(); // otherwise it runs on "cartchange" when /cart.js answers
+  }
+  planner(r);
 }
 })();

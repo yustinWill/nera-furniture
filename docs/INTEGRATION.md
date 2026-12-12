@@ -226,7 +226,9 @@ Each item is an action with the result that must appear. Do them with the store 
 **Perencana ruang**
 - [ ] Each template button fills the plan with the products in its block; drag, rotate, duplicate and delete work
       with mouse, touch and keyboard (arrows move, Enter opens the menu, Delete removes).
-- [ ] Two items placed on top of each other are reported; "Tambah semua ke keranjang" adds the plan's items.
+- [ ] Two items placed on top of each other are reported.
+- [ ] The planner's + / − / Duplikat / Hapus / templates change the cart too (header count and cart drawer match the
+      list); a desk added from a product page appears on the plan; accessories in the cart are left alone.
 
 **Untuk Bisnis**
 - [ ] Submitting with an empty required field shows "Wajib diisi." under it and does not send.
