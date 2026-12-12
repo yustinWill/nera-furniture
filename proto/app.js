@@ -797,7 +797,8 @@ const pages = {
     const what = [units ? `${fromQs.length ? "pilihan Rekomendasi Produk" : "isi keranjang"} (${units} item)` : "", pl.items.length ? "denah ruangan" : ""].filter(Boolean).join(" dan ");
     $("#attach").hidden = !what;
     $("#attach").innerHTML = `<input type="checkbox" name="att" form="b2b" checked> Sertakan ${what}`;
-    const lines = [...items.map(([p, n]) => `${n} × ${p.name}`), planSummary(pl)].filter(Boolean);
+    const onPlan = (h) => pl.items.filter((o) => o.h === h).length; // fewer drawn than bought → "(4 di denah)"
+    const lines = [...items.map(([p, n]) => `${n} × ${p.name}${!fromQs.length && pl.items.length && floorItem(p) && onPlan(p.h) < n ? ` (${onPlan(p.h)} di denah)` : ""}`), planSummary(pl)].filter(Boolean);
     if (pl.items.length) $("#attach").insertAdjacentHTML("afterend", `<div class="attach-preview" hidden>${planMini(pl)}</div>`);
     if (pl.items.length) lines.push(`Lihat denah: ${new URL(`planner.html?denah=${encodeURIComponent(planCode(pl))}`, location.href).href}`);
     const sync = () => { const on = !!what && !!form.elements.att?.checked; if ($(".attach-preview")) $(".attach-preview").hidden = !on; att.value = on ? lines.join("; ") : ""; };

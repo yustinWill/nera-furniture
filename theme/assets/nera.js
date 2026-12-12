@@ -339,7 +339,16 @@ function b2b() {
   const pick = (qs.get("hs") || "").split(",").filter(Boolean).map((h) => `${Math.max(1, +qs.get("n") || 1)} × ${h}`);
   const lines = pick.length ? pick : N.cart.items.map((i) => `${i.quantity} × ${i.product_title}${i.product_has_only_default_variant ? "" : ` (${i.variant_title})`}`);
   let pl = null; try { pl = JSON.parse(sessionStorage.getItem("plan")); } catch {}
-  // the plan's items are the cart's (the planner keeps them equal) and the "Lihat denah" link carries the layout: name the room only
+  // a product only partly on the plan says how many are drawn ("6 × Kursi (4 di denah)"); the "Lihat denah" link carries the layout
+  if (!pick.length && pl?.items?.length) {
+    const drawn = {}, done = new Set(); pl.items.forEach((o) => (drawn[o.h] = (drawn[o.h] || 0) + 1));
+    const qty = {}; N.cart.items.forEach((i) => (qty[i.handle] = (qty[i.handle] || 0) + i.quantity));
+    N.cart.items.forEach((i, k) => {
+      const h = i.handle, n = drawn[h] || 0;
+      if (done.has(h) || !(h in (pl.seen || {}) || pl.sz?.[h]) || n >= qty[h]) return; done.add(h);
+      lines[k] += qty[h] === i.quantity ? ` (${n} di denah)` : ` (${n} dari ${qty[h]} di denah)`;
+    });
+  }
   const plan = pl?.items?.length ? `denah ${pl.w} × ${pl.d} cm${pl.cuts?.length ? " (tidak persegi)" : ""}` : "";
   const what = [lines.length ? `${pick.length ? "pilihan Rekomendasi Produk" : "isi keranjang"} (${lines.length} baris)` : "", plan && "denah ruangan"].filter(Boolean).join(" dan ");
   box.hidden = !what;

@@ -493,3 +493,5 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
 - v0.6z72: Room sizes read Panjang × Lebar (furniture keeps Lebar/Kedalaman); Luas lantai aligned with the inputs; empty
   cart/plan hide the total and actions. place() gets a 2nd pass for crowded rooms: any spot where furniture does not touch,
   instead of stacking at 0,0 (seen live: 12-item meeting room put 2 chairs on top of another).
+- v0.6z73: Quote attachment marks products only partly on the plan: "6 × Kursi Rapat Krom (4 di denah)"; the theme puts it on
+  the first cart line of that product ("(4 dari 6 di denah)" when the product spans several variant lines).
