@@ -173,23 +173,28 @@ function planner(root, opts = {}) {
   const row = (p) => {
     const n = count(p.h), q = cartQty(p.h);
     return `<div class="pl-row">${pimg(p, 120, "48px")}
-      <div><span>${esc(p.name)}</span><br><span class="muted small">${!cartMode ? `${p.w} × ${p.d} cm · ${rp(p.price)}` : n > q ? `${n} di denah · ${q} di keranjang` : `${n} dari ${q} di denah`}</span></div>
-      <span class="stepper"><button type="button" data-pl-del="${p.h}" aria-label="Kurangi ${esc(p.name)} dari denah${cartMode ? "" : " dan keranjang"}"${n ? "" : " disabled"}>−</button><output>${n}</output><button type="button" data-pl-add="${p.h}" aria-label="Tambah ${esc(p.name)} ke denah${cartMode ? "" : " dan keranjang"}"${full(p.h) ? " disabled" : ""}>+</button></span></div>`;
+      <div><span>${esc(p.name)}</span><br><span class="muted small">${!cartMode && n >= q ? `${p.w} × ${p.d} cm · ${rp(p.price)}` : n > q ? `${n} di denah · ${q} di keranjang` : `${n} dari ${q} di denah`}</span></div>
+      <span class="stepper"><button type="button" data-pl-del="${p.h}" aria-label="Kurangi ${esc(p.name)} dari ${cartMode ? "denah" : "keranjang"}"${(cartMode ? n : q) ? "" : " disabled"}>−</button><output>${cartMode ? n : q}</output><button type="button" data-pl-add="${p.h}" aria-label="Tambah ${esc(p.name)} ke denah${cartMode || n < q ? "" : " dan keranjang"}"${full(p.h) ? " disabled" : ""}>+</button></span></div>`;
   };
   // full planner: the cart's floor items follow the plan; the other way round is planFollowCart
+  // the plan never holds more than the cart: plan edits only GROW the cart (Duplikat, + when every unit is placed);
+  // a box removed from the drawing stays in the cart ("1 dari 2 di denah"). Templates and Kosongkan set it exactly.
+  let exact = false;
   const syncCart = () => {
     if (!window.NERA.cartLoaded) return; // before /cart.js answers, the empty cart here is not the visitor's
     const n = {}; pl.items.forEach((x) => (n[x.h] = (n[x.h] || 0) + 1));
-    const q = cartQtyByHandle(), diff = ALL().filter(floorItem).filter(({ h }) => (n[h] || 0) !== (q[h] || 0));
+    const q = cartQtyByHandle(), w = {}; ALL().filter(floorItem).forEach(({ h }) => (w[h] = exact ? n[h] || 0 : Math.max(n[h] || 0, q[h] || 0)));
+    exact = false;
+    const diff = ALL().filter(floorItem).filter(({ h }) => w[h] !== (q[h] || 0));
     if (!diff.length) return;
-    const moved = diff.reduce((a, { h }) => a + Math.abs((n[h] || 0) - (q[h] || 0)), 0);
+    const moved = diff.reduce((a, { h }) => a + Math.abs(w[h] - (q[h] || 0)), 0);
     const updates = {};
     diff.forEach((p) => { // keep the visitor's colour lines: trim from the first line on, add to the last one
-      const lines = cartLines().filter((l) => l.h === p.h); let left = n[p.h] || 0;
+      const lines = cartLines().filter((l) => l.h === p.h); let left = w[p.h];
       lines.forEach((l) => { const k = Math.min(l.qty, left); left -= k; if (k !== l.qty) updates[l.key] = k; });
       if (left) { const l = lines[lines.length - 1]; if (l) updates[l.key] = l.qty + left; else updates[firstVariant(p).id] = left; }
     });
-    pl.seen = { ...pl.seen }; diff.forEach(({ h }) => (pl.seen[h] = n[h] || 0)); // saved by draw() before the cart answers
+    pl.seen = { ...pl.seen }; diff.forEach(({ h }) => (pl.seen[h] = w[h])); // saved by draw() before the cart answers
     // a template or Kosongkan moves many items at once: say so (a single + / − shows in the list and header already)
     cartUpdate(updates).then(() => moved > 1 && toast(`${((t) => (t ? `Keranjang diperbarui: ${t} item` : "Keranjang dikosongkan"))(window.NERA.cart.item_count)} · <button type="button" class="link-btn" data-open="cart">Lihat</button>`));
   };
@@ -202,6 +207,7 @@ function planner(root, opts = {}) {
   const extras = () => ALL().map((p) => [p, count(p.h) - cartQty(p.h)]).filter(([, n]) => n > 0);
 
   function draw(quiet) {
+    if (!quiet && !cartMode) syncCart(); // first, so the list below shows the cart as it now is
     const W = pl.w, D = pl.d, fs = Math.max(W, D) / 42, pad = fs * 3, { out, bad, soft, warn } = issues();
     svg.setAttribute("viewBox", `${-pad} ${-pad} ${W + pad * 2} ${D + pad * 2.6}`);
     let s = "";
@@ -230,7 +236,7 @@ function planner(root, opts = {}) {
       listSig = sig;
       const f = document.activeElement?.closest?.(".pl-list button"), key = f && (f.dataset.plAdd ? `[data-pl-add="${f.dataset.plAdd}"]` : `[data-pl-del="${f.dataset.plDel}"]`);
       // full planner: the list IS the cart. Floor items (on the plan) first, then accessories, which are not placed
-      const rows = cartMode ? shown : shown.filter((p) => count(p.h));
+      const rows = cartMode ? shown : shown.filter((p) => count(p.h) || cartQty(p.h));
       $(".pl-list", root).innerHTML = (rows.map(row).join("") + acc().map(accRow).join(""))
         || `<p class="muted small">${cartMode ? "Keranjang kosong. Tambahkan produk ke keranjang untuk menatanya di sini." : `Keranjang masih kosong. Pilih templat, atau tambahkan produk dari <a href="/collections/all">halaman produk</a>.`}</p>`;
       if (key) $(key, root)?.focus();
@@ -269,7 +275,7 @@ function planner(root, opts = {}) {
         <div><button type="button" class="link-btn" data-extra="add">Tambahkan ke keranjang</button><button type="button" class="link-btn" data-extra="drop">Hapus dari denah</button></div>` : "";
     }
     if (admin) { const v = roomSet(); $$("[data-copy]", root).forEach((el) => (el.value = v[el.dataset.copy])); $(".pl-admin-cut", root).hidden = !pl.cuts.length; }
-    if (!quiet) { if (!cartMode) syncCart(); planSet(pl); document.dispatchEvent(new CustomEvent("planchange", { detail: root })); }
+    if (!quiet) { planSet(pl); document.dispatchEvent(new CustomEvent("planchange", { detail: root })); }
   }
   document.addEventListener("planchange", (e) => {
     if (e.detail === root) return;
@@ -347,7 +353,7 @@ function planner(root, opts = {}) {
     if (d.tpl) {
       const [, w, dd, hs] = TEMPLATES[d.tpl];
       if (pl.items.length && !confirm("Ganti denah dan isi keranjang dengan templat?")) return;
-      Object.assign(pl, { w, d: dd, items: [], cuts: [] }); hs.forEach((h) => pl.items.push(place(pl, h))); sel = null;
+      exact = true; Object.assign(pl, { w, d: dd, items: [], cuts: [] }); hs.forEach((h) => pl.items.push(place(pl, h))); sel = null;
       $$("[data-room]", root).forEach((el) => (el.value = pl[el.dataset.room]));
     }
     if (d.plAdd && !full(d.plAdd)) { const n = place(pl, d.plAdd); pl.items.push(n); sel = n.uid; menu = false; fresh = { uid: n.uid, t: performance.now() }; }
@@ -356,11 +362,12 @@ function planner(root, opts = {}) {
       const ex = extras(); ex.forEach(([p, n]) => (pl.seen = { ...pl.seen, [p.h]: cartQty(p.h) + n })); planSet(pl);
       for (const [p, n] of ex) await addTo(p.h, n);
     }
-    if (d.plDel) { const last = pl.items.filter((x) => x.h === d.plDel).pop(); if (last) act("x", last); }
+    if (d.plDel && !cartMode) { const l = cartLines().filter((x) => x.h === d.plDel).pop(); if (l) cartUpdate({ [l.key]: l.qty - 1 }); } // the list is the cart
+    else if (d.plDel) { const last = pl.items.filter((x) => x.h === d.plDel).pop(); if (last) act("x", last); }
     if (d.act) act(d.act, it);
     if (d.c && it) it.c = d.c;
     if (d.plTo) openDrawer("cart", b); // the cart already holds the plan
-    if (d.plClear !== undefined && pl.items.length && confirm(cartMode ? "Kosongkan denah?" : "Kosongkan denah? Meja dan kursinya juga dihapus dari keranjang.")) { pl.items = []; sel = null; }
+    if (d.plClear !== undefined && pl.items.length && confirm(cartMode ? "Kosongkan denah?" : "Kosongkan denah? Meja dan kursinya juga dihapus dari keranjang.")) { pl.items = []; sel = null; exact = !cartMode; }
     draw();
   });
   draw();
@@ -546,8 +553,8 @@ if ($("#planner")) {
   const r = $("#planner"), shared = new URLSearchParams(location.search).get("denah");
   const pl = shared && planFromCode(shared); // a "Lihat denah" link from a quote email
   if (pl) { pl.seen = cartQtyByHandle(); planSet(pl); history.replaceState(null, "", location.pathname); }
-  else { // on arrival the plan takes the cart's floor items exactly (seen = the boxes, so planFollowCart adds or drops the difference); afterwards edits here move the cart
-    const p = planGet(); p.seen = {}; p.items.forEach((x) => (p.seen[x.h] = (p.seen[x.h] || 0) + 1)); planSet(p);
+  else { // follow what changed in the cart since the last visit; a box removed here stays removed
+    if (!sessionStorage.getItem("plan")) planSet(planGet());
     if (window.NERA.cartLoaded) planFollowCart(); // otherwise it runs on "cartchange" when /cart.js answers
   }
   planner(r);

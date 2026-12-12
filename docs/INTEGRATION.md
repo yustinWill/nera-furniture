@@ -227,8 +227,9 @@ Each item is an action with the result that must appear. Do them with the store 
 - [ ] Each template button fills the plan with the products in its block; drag, rotate, duplicate and delete work
       with mouse, touch and keyboard (arrows move, Enter opens the menu, Delete removes).
 - [ ] Two items placed on top of each other are reported.
-- [ ] The planner's + / − / Duplikat / Hapus / templates change the cart too (header count and cart drawer match the
-      list); a desk added from a product page appears on the plan; accessories in the cart are left alone.
+- [ ] The planner's list is the cart: its + / − change the cart (header count and drawer match), accessories are listed
+      as "Aksesori · tidak ditata di denah". Hapus on the drawing removes only the box (row: "1 dari 2 di denah", its +
+      puts the box back without a cart request); Duplikat beyond the cart adds to it; templates and Kosongkan set it.
 
 **Untuk Bisnis**
 - [ ] Submitting with an empty required field shows "Wajib diisi." under it and does not send.
@@ -271,6 +272,8 @@ DevTools › Network open, filtered on `cart`.
 5. **Cart → planner.** In the cart drawer press + on the chair, then open the planner.
    → one more chair box, no doubling after a reload. "Atur denah" in the drawer on this page closes the drawer and
    scrolls to the planner (no second plan view).
+   Tap a chair box › Hapus → no cart request; the row says "1 dari 2 di denah". Reload: the box stays removed. Its + puts
+   the box back, again without a request; the list's − sends one `POST /cart/update.js` lowering the last line by 1.
 6. **Accessories are left alone.** Add the lamp, then press Kosongkan in the planner.
    → toast "Keranjang dikosongkan · Lihat"; desks and chairs leave the cart, the lamp stays.
 7. **Quote form, plan from the planner.** Build a plan with an L shape, open the B2B page.
