@@ -204,6 +204,13 @@ above their ideal height, and the finder now recommends a footrest.
 - Does this store connect to SmartSeller (order sync, loyalty, warranty) like the main Rexus store?
 - Who on Rexus's side approves design, and by when, given the holidays?
 
+## 9a. Backlog (deferred by the user; not in phase 1)
+
+- **Pencarian populer** (removed from the demo 2026-12-13). Search pills shown before typing. Shopify has no API for a store's
+  top searches: Predictive Search (`/search/suggest.json`) only suggests while typing, and the top terms live in an admin report
+  (Analytics, "Top online store searches") that a theme cannot read. Build it as a team-maintained theme setting (a comma-separated
+  list in Customize), rendered as pills that run the search; the team refreshes it from that report. About 10 lines.
+
 ## 10. Sources (verified 2026-12-10 unless noted)
 - Xendit × Shopify: https://docs.xendit.co/docs/shopify · https://help.xendit.co/hc/en-us/articles/360028907851-How-can-I-integrate-my-Shopify-with-Xendit · https://help.xendit.co/hc/en-us/articles/4411307446809-What-are-the-available-payment-channels-in-Shopify · https://apps.shopify.com/payments-by-xendit
 - Biteship app listing: https://apps.shopify.com/biteship
