@@ -133,7 +133,7 @@ if (inp) {
     out.innerHTML = hits.length
       ? `<div class="grid">${hits.map((p) => `<article class="card"><a class="card-img" href="${p.url}" tabindex="-1" aria-hidden="true">${pimg(p.image, 600, "(max-width: 760px) 50vw, 25vw")}</a><div class="meta"><a class="name" href="${p.url}">${esc(p.title)}</a><span>${rp(+p.price)}</span></div></article>`).join("")}</div>
         <p style="margin-top:16px"><a class="link" href="/search?type=product&q=${encodeURIComponent(q)}">Lihat semua hasil →</a></p>`
-      : `<p>Tidak ada produk yang cocok dengan “${esc(q)}”. Coba kata yang lebih umum, misalnya “kursi” atau “meja”. Masih belum ketemu? <a href="/pages/rekomendasi">Bantu saya memilih</a> atau <a href="/pages/b2b#form">tanya tim Nera</a>.</p>`;
+      : `<p>Tidak ada hasil untuk “${esc(q)}”. Coba kata lain atau <a href="/pages/rekomendasi">bantu saya memilih</a>.</p>`;
   };
   inp.addEventListener("input", () => { clearTimeout(t); t = setTimeout(draw, 200); });
 }

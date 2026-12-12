@@ -407,7 +407,7 @@ function header() {
       ? "" // empty until typing, as in the theme (popular searches: PLAN.md backlog)
       : hits.length
         ? `<div class="grid">${hits.slice(0, 4).map(card).join("")}</div><p style="margin-top:16px"><a class="link" href="shop.html?q=${encodeURIComponent(q)}">Lihat semua ${hits.length} hasil →</a></p>`
-        : `<p>Tidak ada produk yang cocok dengan “${esc(q)}”. Coba kata yang lebih umum, misalnya “kursi” atau “meja”. Masih belum ketemu? <a href="finder.html">Bantu saya memilih</a> atau <a href="b2b.html#form">tanya tim Nera</a>.</p>`;
+        : `<p>Tidak ada hasil untuk “${esc(q)}”. Coba kata lain atau <a href="finder.html">bantu saya memilih</a>.</p>`;
   };
   inp.addEventListener("input", draw);
   $("#q-form").addEventListener("submit", (e) => { e.preventDefault(); location.href = "shop.html?q=" + encodeURIComponent(inp.value.trim()); });
