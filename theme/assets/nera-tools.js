@@ -55,6 +55,17 @@ const hit = (a, b, m = 0) => a.x < b.x + b.w + m && b.x < a.x + a.w + m && a.y <
 const inside = (a, pl) => a.x >= 0 && a.y >= 0 && a.x + a.w <= pl.w && a.y + a.h <= pl.d;
 const isChair = (it) => byH(it.h).type === "chair";
 
+const SEAT_AT = { meeting: "table", lounge: "coffee" }; // chairs that gather round a table
+// seats round table t for chair product p, facing it: both long sides middle-out (alternating sides), then the ends.
+// g = the chair's legroom (FRONT): a lounge chair stays 45 cm off the coffee table, a meeting chair tucks in
+function seats(t, p) {
+  const g = FRONT[p.kind] || 0, f = foot(t), mid = (n) => [...Array(n).keys()].sort((a, b) => Math.abs(a - (n - 1) / 2) - Math.abs(b - (n - 1) / 2));
+  const along = (len) => { const n = Math.max(1, Math.floor(len / (p.w + 10))); return mid(n).map((i) => Math.round((i + 0.5) * len / n - p.w / 2)); };
+  const tb = along(f.w).flatMap((o) => [{ x: f.x + o, y: f.y - p.d - g, r: 0 }, { x: f.x + o, y: f.y + f.h + g, r: 2 }]);
+  const lr = along(f.h).flatMap((o) => [{ x: f.x - p.d - g, y: f.y + o, r: 3 }, { x: f.x + f.w + g, y: f.y + o, r: 1 }]);
+  return f.w >= f.h ? [...tb, ...lr] : [...lr, ...tb];
+}
+
 // a work chair goes into the first desk zone without a chair, facing the desk; anything else takes the first free spot
 function place(pl, h) {
   const p = byH(h), it = { uid: rid(), h, x: 0, y: 0, r: 0 };
@@ -65,6 +76,18 @@ function place(pl, h) {
       const f = foot(it); it.x = snap5(z.x + (z.w - f.w) / 2); it.y = snap5(z.y + (z.h - f.h) / 2);
       return it;
     }
+  }
+  const at = SEAT_AT[p.kind];
+  if (at) { // a meeting/lounge chair takes the first free seat round its kind of table
+    const taken = [...pl.items.map(foot), ...pl.cuts.map(foot)];
+    for (const t of pl.items.filter((o) => byH(o.h).kind === at))
+      for (const s of seats(t, p)) { Object.assign(it, s); const f = foot(it); if (inside(f, pl) && !taken.some((b) => hit(f, b))) return it; }
+    Object.assign(it, { x: 0, y: 0, r: 0 });
+  }
+  if (Object.values(SEAT_AT).includes(p.kind)) { // a table chairs gather round starts mid-room, when that spot is free
+    const f = foot(it); Object.assign(it, { x: snap5((pl.w - f.w) / 2), y: snap5((pl.d - f.h) / 2) });
+    const taken = [...pl.items.flatMap((o) => [foot(o), zone(o)]).filter(Boolean), ...pl.cuts.map(foot)], g = foot(it);
+    if (inside(g, pl) && !taken.some((b) => hit(g, b, 10))) return it;
   }
   // 1st pass keeps every pull-out/walk zone clear; a crowded room falls back to any spot where the furniture itself does not touch
   for (const strict of [true, false]) {
@@ -136,7 +159,7 @@ function planner(root, opts = {}) {
       </fieldset>
       <div class="pl-stage"><svg class="pl-svg" role="group" aria-label="Denah ruangan, tampak atas"></svg>
         <div class="pl-pop" hidden></div>
-        <div class="pl-help"><span>Seret untuk memindahkan · ketuk untuk opsi</span><span class="pl-key"><i class="k-cut"></i>Bukan lantai</span><span class="pl-key"><i class="k-zone"></i>Saran ruang gerak</span></div></div>
+        <div class="pl-help"><span>Seret untuk memindahkan · ketuk untuk opsi</span><span class="pl-key"><i class="k-cut"></i>Bukan lantai</span><span class="pl-key"><i class="k-zone"></i>Saran ruang gerak</span></div><button type="button" class="pl-big link-btn">Perbesar denah</button></div>
       <div class="verdict pl-verdict" role="status" aria-live="polite"></div>
     </div>
     <div class="pl-side">
@@ -324,6 +347,10 @@ function planner(root, opts = {}) {
   svg.addEventListener("pointerup", end);
   svg.addEventListener("pointercancel", end);
   document.addEventListener("pointerdown", (e) => { if (menu && !e.target.closest(".pl-stage")) { menu = false; draw(); } });
+  root.addEventListener("click", (e) => { // phones: Perbesar = the plan full screen; Selesai = back to the pinned overview
+    const b = e.target.closest(".pl-big"); if (!b) return;
+    const on = b.closest(".pl-stage").classList.toggle("big"); b.textContent = on ? "Selesai" : "Perbesar denah"; document.body.classList.toggle("locked", on);
+  });
   svg.addEventListener("keydown", (e) => {
     const it = find(e.target.closest("[data-uid]")?.dataset.uid);
     if (!it) return;
@@ -360,7 +387,7 @@ function planner(root, opts = {}) {
     if (d.tpl) {
       const [, w, dd, hs] = TEMPLATES[d.tpl];
       if (pl.items.length && !confirm("Ganti denah dan isi keranjang dengan templat?")) return;
-      exact = true; Object.assign(pl, { w, d: dd, items: [], cuts: [] }); hs.forEach((h) => pl.items.push(place(pl, h))); sel = null;
+      exact = true; Object.assign(pl, { w, d: dd, items: [], cuts: [] }); [...hs].sort((a, b) => isChair({ h: a }) - isChair({ h: b })).forEach((h) => pl.items.push(place(pl, h))); /* tables first, so chairs can sit round them */ sel = null;
       $$("[data-room]", root).forEach((el) => (el.value = pl[el.dataset.room]));
     }
     if (d.plAdd && !full(d.plAdd)) { const n = place(pl, d.plAdd); pl.items.push(n); sel = n.uid; menu = false; fresh = { uid: n.uid, t: performance.now() }; }
