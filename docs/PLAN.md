@@ -524,3 +524,7 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
 - v0.6z81: Sizes with their own footprint now reach the product page's Ukuran table and the planner: a 160 × 80 desk in the
   cart is drawn 160 × 80 (was the product's 140 × 70). Demo: opts vals w/d matched against the cart line; theme: the variant
   width_cm/depth_cm. Ceiling (theme): one product bought in two sizes draws every box at its first cart line's size.
+- v0.6z82: Finder phone pass. A step answered after scrolling down now brings the next question up under the header
+  (it opened below the fold). "Lihat rekomendasi" no longer wraps (buttons grow from their text). The drawing's 7 px
+  labels are hidden on phones (they repeat the numbers under the slider and in the reasons). An alternative chair no longer
+  says "Belum ada kursi mesh untuk tinggi ini" when the first pick IS mesh; it says "Pilihan lain: kursi kulit".

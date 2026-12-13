@@ -494,7 +494,7 @@ function recommend(root, a, edit, restart) {
     }
     return [`Untuk tinggi badan ${p.userMin}–${p.userMax} cm`,
       e.seat < p.min ? `Dudukan terendah ${p.min} cm sedikit di atas ideal Anda (≈${e.seat} cm): tambahkan sandaran kaki` : `Dudukan ${p.min}–${p.max} cm mencakup tinggi ideal Anda (≈${e.seat} cm)`,
-      ...(a.style && p.finder.style !== a.style ? [`Belum ada kursi ${styleTxt(a.style)} untuk tinggi ini`] : [])];
+      ...(a.style && p.finder.style !== a.style ? [chairs.some((c) => c.finder.style === a.style) ? `Pilihan lain: kursi ${styleTxt(p.finder.style)}` : `Belum ada kursi ${styleTxt(a.style)} untuk tinggi ini`] : [])];
   };
   const render = () => {
     const desk = desks[pick.desk], chair = chairs[pick.chair], items = [desk, chair].filter(Boolean);
@@ -559,6 +559,7 @@ function finder(root) {
   const show = () => {
     const L = live(), pad = (k) => String(k).padStart(2, "0");
     form.hidden = false; $("#result").hidden = true;
+    if (form.getBoundingClientRect().top < 0) form.scrollIntoView({ block: "start" }); // scrolled down to answer: the next step starts at its question
     steps.forEach((s) => s.classList.toggle("on", s === L[i]));
     $(".fx-prog", form).innerHTML = L.map((_, k) => `<i${k <= i ? ' class="on"' : ""}></i>`).join("");
     $("#fx-count").textContent = `${pad(i + 1)} / ${pad(L.length)}`;
