@@ -32,7 +32,7 @@
   <script src="{{ 'nera.js' | asset_url }}" defer></script>
   {{ content_for_header }}
 </head>
-<body data-template="{{ template.name }}{% if template.suffix %}.{{ template.suffix }}{% endif %}">
+<body data-template="{{ template.name }}{% if template.suffix %}.{{ template.suffix }}{% endif %}"{% if template.suffix == 'perencana' %} data-page="planner"{% endif %}>{%- comment -%} data-page: nera.css shares the demo's page selectors; only the planner's are switched on so far {%- endcomment -%}
   <a class="sr-only" href="#main">Langsung ke konten</a>
   {% sections 'header-group' %}
   <main id="main">

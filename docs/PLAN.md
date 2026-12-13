@@ -512,3 +512,9 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
   blur 6px, menu solid white, no blur in the transparent over-the-photo state.
 - v0.6z78: Menu matches the bar (user): both 92% + blur 6px. Bar surface on .site-header::after, view-transition-name on logo/tools
   (a backdrop root on the header blanks the menu's blur); hidden in the over-the-photo state.
+- v0.6z79: Phone pass on the planner (user picks). Meeting chairs take free seats round a meeting table and lounge chairs
+  round a coffee table (45 cm legroom), facing it; that table starts mid-room; templates place tables first. All five templates:
+  'Semua item muat', no clearance warnings. Phones get 'Perbesar denah': the plan full screen (a chair 23 → 36 px, names
+  shown), 'Selesai' back. Toasts use the full width on phones. Theme: body gets data-page="planner" on page.perencana,
+  so nera.css's planner phone rules (pinned plan, 40 px targets, bottom sheet) apply at all; they never did before.
+  Still inert in the theme: the transparent-over-hero header rules (data-page home/product/koleksi/room/projects/shop).
