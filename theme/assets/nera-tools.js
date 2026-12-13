@@ -32,7 +32,7 @@ const planGet = () => {
   v.items = v.items.filter((x) => byH(x.h)); // a product this page has no data for is left out of the drawing
   return v;
 };
-const planSet = (v) => { v.sz = Object.fromEntries(v.items.map((o) => { const p = byH(o.h); return [o.h, [p.w, p.d, p.type]]; })); try { sessionStorage.setItem("plan", JSON.stringify(v)); } catch {} };
+const planSet = (v) => { v.sz = Object.fromEntries(v.items.map((o) => { const p = byH(o.h), z = sized(o.h); return [o.h, [z.w, z.d, p.type]]; })); try { sessionStorage.setItem("plan", JSON.stringify(v)); } catch {} };
 const rid = () => Math.random().toString(36).slice(2, 8);
 // plan <-> link code, so sales can reopen the exact plan from the quote email (Shopify's form sends text only)
 const planCode = (pl) => [`${pl.w}x${pl.d}`, ...pl.cuts.map((c) => "~" + [c.x, c.y, c.w, c.d].map(Math.round)), ...pl.items.map((o) => [o.h, Math.round(o.x), Math.round(o.y), o.r || 0])].join(";");
@@ -45,7 +45,10 @@ const planFromCode = (s) => {
 };
 const snap5 = (v) => Math.round(v / 5) * 5;
 // geometry: r = quarter turns; front of the item points down at r=0, then left, up, right
-const foot = (it) => { if (!it.h) return { x: it.x, y: it.y, w: it.w, h: it.d }; const p = byH(it.h); return { x: it.x, y: it.y, w: it.r % 2 ? p.d : p.w, h: it.r % 2 ? p.w : p.d }; };
+// footprint of the variant in the cart (variant width_cm/depth_cm), else the product's
+// ponytail: a product bought in two sizes draws every box at its first cart line's size; keep the variant per box if that matters
+const sized = (h) => { const p = byH(h), id = cartLines().find((l) => l.h === h)?.id, v = id && p.variants?.find((x) => x.id === id); return v?.w ? { w: v.w, d: v.d || p.d } : p; };
+const foot = (it) => { if (!it.h) return { x: it.x, y: it.y, w: it.w, h: it.d }; const p = sized(it.h); return { x: it.x, y: it.y, w: it.r % 2 ? p.d : p.w, h: it.r % 2 ? p.w : p.d }; };
 function zone(it) {
   const c = it.h && FRONT[byH(it.h).kind], f = foot(it);
   if (!c) return null;
@@ -199,7 +202,7 @@ function planner(root, opts = {}) {
   const row = (p) => {
     const n = count(p.h), q = cartQty(p.h);
     return `<div class="pl-row">${pimg(p, 120, "48px")}
-      <div><span>${esc(p.name)}</span><br><span class="muted small">${!cartMode && n >= q ? `${p.w} × ${p.d} cm · ${rp(p.price)}` : n > q ? `${n} di denah · ${q} di keranjang` : `${n} dari ${q} di denah`}</span></div>
+      <div><span>${esc(p.name)}</span><br><span class="muted small">${!cartMode && n >= q ? `${sized(p.h).w} × ${sized(p.h).d} cm · ${rp(p.price)}` : n > q ? `${n} di denah · ${q} di keranjang` : `${n} dari ${q} di denah`}</span></div>
       <span class="stepper"><button type="button" data-pl-del="${p.h}" aria-label="Kurangi ${esc(p.name)} dari denah"${n ? "" : " disabled"}>−</button><output>${n}</output><button type="button" data-pl-add="${p.h}" aria-label="Tambah ${esc(p.name)} ke denah${cartMode || n < q ? "" : " dan keranjang"}"${full(p.h) ? " disabled" : ""}>+</button></span></div>`;
   };
   // full planner: the cart's floor items follow the plan; the other way round is planFollowCart

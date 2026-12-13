@@ -521,3 +521,6 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
 - v0.6z80: Theme header goes transparent over an opening photo, as in the demo. Not by template name: every theme hero
   (nera-hero, collection banner, series page, room set, product) makes its photo optional, so the rule is
   body:has(> main > .shopify-section:first-child > :is(.hero, .k-hero, .p-hero) > img). No photo = solid header.
+- v0.6z81: Sizes with their own footprint now reach the product page's Ukuran table and the planner: a 160 × 80 desk in the
+  cart is drawn 160 × 80 (was the product's 140 × 70). Demo: opts vals w/d matched against the cart line; theme: the variant
+  width_cm/depth_cm. Ceiling (theme): one product bought in two sizes draws every box at its first cart line's size.

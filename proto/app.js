@@ -1080,7 +1080,9 @@ const planSummary = (pl) => (pl.items.length ? `Denah ${pl.w} × ${pl.d} cm${pl.
 const SWATCH = [["Krem", "#e7dfd3"], ["Kayu", "#c9b293"], ["Abu-abu", "#bfc5c9"], ["Biru", "#a9bfd6"], ["Hijau", "#b3c7a5"], ["Terakota", "#dfae95"]];
 
 // geometry: r = quarter turns; front of the item points down at r=0, then left, up, right
-const foot = (it) => { if (!it.h) return { x: it.x, y: it.y, w: it.w, h: it.d }; const p = byH(it.h); return { x: it.x, y: it.y, w: it.r % 2 ? p.d : p.w, h: it.r % 2 ? p.w : p.d }; };
+// footprint of the size in the cart, when that size has its own (opts vals w/d); demo cart: one line per product
+const sized = (h) => { const p = byH(h), c = (store("cart").find((x) => x.h === h)?.c || "").split(" / "); return (p.opts || []).flatMap((o) => o.vals).find((v) => v.w && c.includes(v.n)) || p; };
+const foot = (it) => { if (!it.h) return { x: it.x, y: it.y, w: it.w, h: it.d }; const p = sized(it.h); return { x: it.x, y: it.y, w: it.r % 2 ? p.d : p.w, h: it.r % 2 ? p.w : p.d }; };
 function zone(it) {
   const c = it.h && FRONT[byH(it.h).kind], f = foot(it);
   if (!c) return null;
@@ -1220,7 +1222,7 @@ function planner(root, current, opts = {}) {
   const row = (p) => {
     const n = count(p.h), q = cartQty(p.h);
     return `<div class="pl-row${p.h === current ? " cur" : ""}">${pimg(p, 120, "48px")}
-      <div><span>${p.name}</span><br><span class="muted small">${!cartMode && n >= q ? `${p.w} × ${p.d} cm · ${rp(p.price)}` : n > q ? `${n} di denah · ${q} di keranjang` : `${n} dari ${q} di denah`}</span></div>
+      <div><span>${p.name}</span><br><span class="muted small">${!cartMode && n >= q ? `${sized(p.h).w} × ${sized(p.h).d} cm · ${rp(p.price)}` : n > q ? `${n} di denah · ${q} di keranjang` : `${n} dari ${q} di denah`}</span></div>
       <span class="stepper"><button type="button" data-pl-del="${p.h}" aria-label="Kurangi ${p.name} dari denah"${n ? "" : " disabled"}>−</button><output>${n}</output><button type="button" data-pl-add="${p.h}" aria-label="Tambah ${p.name} ke denah${cartMode || n < q ? "" : " dan keranjang"}"${full(p.h) ? " disabled" : ""}>+</button></span></div>`;
   };
   // full planner: the cart's floor items follow the plan; the other way round is planFollowCart
