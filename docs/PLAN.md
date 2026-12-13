@@ -518,3 +518,6 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
   shown), 'Selesai' back. Toasts use the full width on phones. Theme: body gets data-page="planner" on page.perencana,
   so nera.css's planner phone rules (pinned plan, 40 px targets, bottom sheet) apply at all; they never did before.
   Still inert in the theme: the transparent-over-hero header rules (data-page home/product/koleksi/room/projects/shop).
+- v0.6z80: Theme header goes transparent over an opening photo, as in the demo. Not by template name: every theme hero
+  (nera-hero, collection banner, series page, room set, product) makes its photo optional, so the rule is
+  body:has(> main > .shopify-section:first-child > :is(.hero, .k-hero, .p-hero) > img). No photo = solid header.
