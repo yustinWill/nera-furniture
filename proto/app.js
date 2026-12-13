@@ -557,10 +557,12 @@ const pages = {
     $("#price").innerHTML = priceHTML(p) + (p.was > p.price ? `<small>Hemat ${rp(p.was - p.price)}</small>` : "");
     $("#pn-price").textContent = rp(p.price);
     const hLabel = p.type === "chair" ? "Tinggi dudukan" : "Tinggi";
-    const dims = [["Lebar", p.w], ["Kedalaman", p.d], [p.adj ? "Rentang tinggi" : hLabel, p.min && (p.min === p.max ? p.min : p.min + "–" + p.max)], ["Tinggi pengguna", p.userMin && p.userMin + "–" + p.userMax], ...(p.dims || [])].filter((r) => r[1]);
+    const spec = (z) => { // Ukuran table: the chosen size's own footprint (opts vals with w/d), else the product's
+    const dims = [["Lebar", z.w], ["Kedalaman", z.d], [p.adj ? "Rentang tinggi" : hLabel, p.min && (p.min === p.max ? p.min : p.min + "–" + p.max)], ["Tinggi pengguna", p.userMin && p.userMin + "–" + p.userMax], ...(p.dims || [])].filter((r) => r[1]);
     const row = ([k, v]) => `<tr><td>${k}</td><td>${v} cm</td></tr>`;
     $("#spec").innerHTML = (dims.length > 5 ? dims.slice(0, 4).map(row).join("") + `<tr><td colspan="2"><a class="link" href="#spesifikasi">Semua ${dims.length} ukuran</a></td></tr>` : dims.map(row).join(""))
       || "<tr><td>Dimensi</td><td>lihat spec sheet</td></tr>";
+    };
 
     showcase(p);
     // The photo follows the colour when the product has a photo for it (vimg), otherwise it stays on the packshot.
@@ -572,6 +574,7 @@ const pages = {
       $("#opts").innerHTML = optsHTML(p, sel);
       $("#add").disabled = !ok(sel);
       $("#add").textContent = ok(sel) ? "Tambah ke keranjang" : "Tidak tersedia";
+      spec(variantOpts(p).flatMap((o, i) => o.vals.filter((v) => v.w && v.n === sel[i]))[0] || p);
       // photos: the chosen colour's photo first, then the product's other angles; a new colour starts at its own photo
       if (sel[0] !== colour) { colour = sel[0]; shot = 0; }
       const shots = [...new Set([p.vimg?.[sel[0]] || p.imgs[0], ...(p.angles || [])])], key = shots.join() + shot;
@@ -617,7 +620,7 @@ const pages = {
     const listId = (a) => a.join(", ").replace(/, ([^,]*)$/, " dan $1");
     $("#spec-table").innerHTML = [
       ["Kategori", KIND_LABEL[p.kind]],
-      ["Dimensi (L × D)", `${p.w} × ${p.d} cm`],
+      !(p.opts || []).some((o) => o.vals.some((v) => v.w)) && ["Dimensi (L × D)", `${p.w} × ${p.d} cm`], // sized variants: the Ukuran row lists them
       [p.type === "chair" ? "Tinggi dudukan" : p.type === "desk" || p.type === "table" ? "Tinggi meja" : "Tinggi", p.min === p.max ? `${p.min} cm` : `${p.min}–${p.max} cm${p.adj ? ", elektrik" : ", dapat diatur"}`],
       p.userMin && ["Tinggi pengguna", `${p.userMin}–${p.userMax} cm`],
       ...(p.dims || []).map(([k, v]) => [k, `${v} cm`]),

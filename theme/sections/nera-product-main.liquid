@@ -103,9 +103,9 @@
 
         {%- if m.width_cm != blank or lo != blank -%}
           <h3 class="label">Ukuran</h3>
-          <table class="spec" id="spec">
-            {%- if m.width_cm != blank %}<tr><td>Lebar</td><td>{{ m.width_cm.value }} cm</td></tr>{% endif -%}
-            {%- if m.depth_cm != blank %}<tr><td>Kedalaman</td><td>{{ m.depth_cm.value }} cm</td></tr>{% endif -%}
+          <table class="spec" id="spec" data-vdims="{% for v in product.variants %}{{ v.id }}:{{ v.metafields.custom.width_cm.value }}x{{ v.metafields.custom.depth_cm.value }}{% unless forloop.last %},{% endunless %}{% endfor %}">
+            {%- if m.width_cm != blank %}<tr><td>Lebar</td><td id="spec-w" data-base="{{ m.width_cm.value }}">{{ m.width_cm.value }} cm</td></tr>{% endif -%}
+            {%- if m.depth_cm != blank %}<tr><td>Kedalaman</td><td id="spec-d" data-base="{{ m.depth_cm.value }}">{{ m.depth_cm.value }} cm</td></tr>{% endif -%}
             {%- if lo != blank -%}
               <tr><td>{% if m.height_adjustable.value %}Rentang tinggi{% elsif is_chair %}Tinggi dudukan{% else %}Tinggi{% endif %}</td><td>{% if lo == hi %}{{ lo }}{% else %}{{ lo }}–{{ hi }}{% endif %} cm</td></tr>
             {%- endif -%}

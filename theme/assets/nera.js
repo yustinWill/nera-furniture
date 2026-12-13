@@ -178,6 +178,7 @@ function product() {
   let v = variants.find((x) => String(x.id) === select.value) || variants[0];
   const sel = [...v.options];
   const find = (opts) => variants.find((x) => x.options.every((o, i) => o === opts[i]));
+  const vd = Object.fromEntries(($("#spec")?.dataset.vdims || "").split(",").map((s) => s.split(":"))); // variant id → "160x80"; "x" = the product's size
   const imgs = $$("#buy-img img"), thumbs = $$("#buy-thumbs [data-shot]");
   const shot = (k) => {
     imgs.forEach((im, i) => (im.hidden = i !== k));
@@ -186,6 +187,8 @@ function product() {
   const paint = () => {
     v = find(sel);
     if (v) select.value = v.id;
+    const [w, d] = (vd[v?.id] || "x").split("x"); // the Ukuran table follows a size that changes the footprint
+    [["#spec-w", w], ["#spec-d", d]].forEach(([s, n]) => { const td = $(s); if (td) td.textContent = (n || td.dataset.base) + " cm"; });
     add.disabled = !v?.available;
     add.textContent = v?.available ? "Tambah ke keranjang" : "Tidak tersedia";
     if (v) $("#price").innerHTML = `${rp(v.price / 100)}${v.compare_at_price > v.price ? ` <s>${rp(v.compare_at_price / 100)}</s><small>Hemat ${rp((v.compare_at_price - v.price) / 100)}</small>` : ""}`;
