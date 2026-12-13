@@ -398,7 +398,7 @@ legend.q { font: 400 clamp(26px, 3vw, 38px)/1.15 var(--serif); letter-spacing: -
 .timeline b { font-weight: 500; }
 .done h2 { margin-bottom: 16px; }
 /* home blocks */
-.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--dark); color: #fff; padding: 14px 20px; font-size: 14px; z-index: 60; max-width: calc(100% - 32px); }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--dark); color: #fff; padding: 14px 20px; font-size: 14px; z-index: 60; width: max-content; max-width: calc(100% - 32px); } /* max-content: left:50% would otherwise cap it at half the screen */
 .toast { pointer-events: none; } .toast button, .toast a { pointer-events: auto; }
 .notice { border: 1px dashed var(--accent); padding: 14px 16px; font-size: 13px; color: var(--accent); background: #f8f3ec; }
 
