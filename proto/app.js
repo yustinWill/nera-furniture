@@ -795,14 +795,14 @@ const pages = {
     const form = $("#b2b"), att = form.elements["contact[lampiran]"];
     const fromQs = (qs.get("hs") || "").split(",").map((h) => [h, qs.get("n")])
       .filter(([h]) => byH(h)).map(([h, q]) => [byH(h), Math.max(1, +q || 1)]);
-    const items = fromQs.length ? fromQs : store("cart").map(({ h, qty }) => [byH(h), qty]).filter(([p]) => p);
+    const items = fromQs.length ? fromQs : store("cart").map(({ h, qty, c }) => [byH(h), qty, c]).filter(([p]) => p);
     const pl = planGet();
     const units = items.reduce((a, [, n]) => a + n, 0);
     const what = [units ? `${fromQs.length ? "pilihan Rekomendasi Produk" : "isi keranjang"} (${units} item)` : "", pl.items.length ? "denah ruangan" : ""].filter(Boolean).join(" dan ");
     $("#attach").hidden = !what;
     $("#attach").innerHTML = `<input type="checkbox" name="att" form="b2b" checked> Sertakan ${what}`;
     const onPlan = (h) => pl.items.filter((o) => o.h === h).length; // fewer drawn than bought → "(4 di denah)"
-    const lines = [...items.map(([p, n]) => `${n} × ${p.name}${!fromQs.length && pl.items.length && floorItem(p) && onPlan(p.h) < n ? ` (${onPlan(p.h)} di denah)` : ""}`), planSummary(pl)].filter(Boolean);
+    const lines = [...items.map(([p, n, c]) => `${n} × ${p.name}${c ? ` (${c})` : ""}${!fromQs.length && pl.items.length && floorItem(p) && onPlan(p.h) < n ? ` (${onPlan(p.h)} di denah)` : ""}`), planSummary(pl)].filter(Boolean);
     if (pl.items.length) $("#attach").insertAdjacentHTML("afterend", `<div class="attach-preview" hidden>${planMini(pl)}</div>`);
     if (pl.items.length) lines.push(`Lihat denah: ${new URL(`planner.html?denah=${encodeURIComponent(planCode(pl))}`, location.href).href}`);
     const sync = () => { const on = !!what && !!form.elements.att?.checked; if ($(".attach-preview")) $(".attach-preview").hidden = !on; att.value = on ? lines.join("; ") : ""; };

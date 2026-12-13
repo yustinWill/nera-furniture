@@ -528,3 +528,5 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
   (it opened below the fold). "Lihat rekomendasi" no longer wraps (buttons grow from their text). The drawing's 7 px
   labels are hidden on phones (they repeat the numbers under the slider and in the reasons). An alternative chair no longer
   says "Belum ada kursi mesh untuk tinggi ini" when the first pick IS mesh; it says "Pilihan lain: kursi kulit".
+- v0.6z83: Quote form phone pass: fine (17 px fields, autofill hints, errors, thank-you). The demo's Lampiran dropped the
+  chosen colour and size ("2 × Meja Elektrik Dual-Motor"); it now reads "(Walnut / 160 × 80 cm)" like the theme already did.
