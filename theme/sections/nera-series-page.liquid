@@ -62,8 +62,10 @@
     {%- endif -%}
   {%- endif -%}
   <section class="k-products"><h2>Dalam koleksi ini</h2>
-    <div class="grid k-grid" style="--n:{{ collection.products_count | at_most: 4 }}">
-      {%- for p in collection.products limit: 24 %}{% render 'nera-card', product: p, sizes: '(max-width: 760px) 50vw, 25vw' %}{% endfor -%}
+    {%- assign kn = collection.products_count | at_most: 4 | at_least: 1 -%}
+    {%- capture ks %}(max-width: 760px) 50vw, {{ 100 | divided_by: kn }}vw{% endcapture -%}
+    <div class="grid k-grid" style="--n:{{ kn }}">
+      {%- for p in collection.products limit: 24 %}{% render 'nera-card', product: p, sizes: ks %}{% endfor -%}
     </div>
   </section>
 </div>

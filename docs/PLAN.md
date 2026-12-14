@@ -539,3 +539,7 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
   The editorial grid's big cards were fetched as if small (one hint for every card, 600 px max): phone full-width card
   1.7 → 3.5 px/pt, desktop half-width cards ~1.0 → 2.1. Hint and file size now follow the card's place in the 5-card
   pattern (demo shop grid + theme nera-collection-grid).
+- v0.6z86: Collection phone pass: hero, gallery, lightbox (arrows, caption link, close), cards, "Koleksi lainnya" all fine
+  on all 4 collections. The 6th gallery photo spans the row on phones but was fetched half-width: 1.3 → 2.7 px/pt
+  (collection + room galleries; theme room-set also sizes its first photo wide). Collections with 2–3 products show
+  wider cards on a computer but kept the 4-across hint: Sola 0.8 → 1.7 (demo koleksi + theme nera-series-page).

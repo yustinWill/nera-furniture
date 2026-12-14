@@ -35,7 +35,12 @@
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{{ routes.root_url }}">Beranda</a></li><li aria-current="page">{{ r.name.value | escape }}</li></ol></nav>
   {%- if r.gallery != blank -%}
     <div class="rm-gal" data-lb="room">
-      {%- for img in r.gallery.value %}<figure>{{ img | image_url: width: 1400 | image_tag: widths: '600,900,1400', sizes: '(max-width: 760px) 50vw, 33vw', loading: 'lazy', alt: r.name.value }}</figure>{% endfor -%}
+      {%- for img in r.gallery.value -%}
+        {%- comment %} the first photo is 2 columns wide; on phones an even count leaves the last one alone on its row (nera.css) {% endcomment -%}
+        {%- assign odd = forloop.length | modulo: 2 -%}
+        {%- if forloop.first %}{% assign s = '(max-width: 760px) 100vw, 66vw' %}{% elsif forloop.last and odd == 0 %}{% assign s = '(max-width: 760px) 100vw, 33vw' %}{% else %}{% assign s = '(max-width: 760px) 50vw, 33vw' %}{% endif -%}
+        <figure>{{ img | image_url: width: 1400 | image_tag: widths: '600,900,1400', sizes: s, loading: 'lazy', alt: r.name.value }}</figure>
+      {%- endfor -%}
     </div>
   {%- endif -%}
   <section class="rm-set" id="isi">

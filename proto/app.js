@@ -461,7 +461,7 @@ const pages = {
     $("#rm-photo").innerHTML = `${photo(s.photo, 2000, 2, s.name, BLEED, true)}
       <figcaption class="series-cap"><h1>${s.name}</h1><span class="series-tag">${s.story}</span></figcaption><a class="p-cue" href="#isi">Lihat isi ruangan</a>`;
     $("#rm-gal").hidden = !s.gallery;
-    $("#rm-gal").innerHTML = (s.gallery || []).map((id, k) => `<figure>${photo(id, k ? 900 : 1400, 1.333, s.name, k ? "(max-width: 760px) 50vw, 33vw" : "(max-width: 760px) 100vw, 66vw")}</figure>`).join("");
+    $("#rm-gal").innerHTML = (s.gallery || []).map((id, k) => `<figure>${photo(id, k ? 900 : 1400, 1.333, s.name, k ? GAL(k) : "(max-width: 760px) 100vw, 66vw")}</figure>`).join("");
     $("#rm-items").innerHTML = setItems(s).map(([h, q]) => { const p = byH(h); return `<li><a href="product.html?p=${h}">${pimg(p, 160, "64px")}<span>${p.name}<br><span class="muted small">${rp(p.price)} / unit</span></span></a><span class="muted">${q} ×</span><span>${rp(p.price * q)}</span></li>`; }).join("");
     $("#rm-total").textContent = rp(setTotal(s));
     $("#rm-buy").addEventListener("click", (e) => buySet(s, e.currentTarget));
@@ -863,9 +863,10 @@ const pages = {
     let gal = s.gallery ? s.gallery.map((id) => [id]) : items.flatMap((p) => [[pic(p, 2), p], [pic(p, 3), p]]).filter(([id]) => !seen.has(id) && seen.add(id));
     gal = gal.slice(0, gal.length >= 6 ? 6 : gal.length >= 3 ? 3 : gal.length);
     $("#k-gal").dataset.n = gal.length;
-    $("#k-gal").innerHTML = gal.map(([id, p], k) => `<figure${p ? ` data-cap="${esc(p.name)}" data-href="product.html?p=${p.h}"` : ""}>${photo(id, k ? 900 : 1400, 1.333, p ? p.name : `Koleksi ${s.name}`, k ? "(max-width: 760px) 50vw, 33vw" : "(max-width: 760px) 100vw, 66vw")}</figure>`).join("");
-    $("#k-grid").style.setProperty("--n", Math.min(items.length, 4));
-    $("#k-grid").innerHTML = items.map(card).join("");
+    $("#k-gal").innerHTML = gal.map(([id, p], k) => `<figure${p ? ` data-cap="${esc(p.name)}" data-href="product.html?p=${p.h}"` : ""}>${photo(id, k ? 900 : 1400, 1.333, p ? p.name : `Koleksi ${s.name}`, k ? GAL(k) : "(max-width: 760px) 100vw, 66vw")}</figure>`).join("");
+    const n = Math.min(items.length, 4); // fewer products = wider cards on a computer, so a bigger photo
+    $("#k-grid").style.setProperty("--n", n);
+    $("#k-grid").innerHTML = items.map((p) => card(p, { w: n < 4 ? 1200 : 600, sizes: `(max-width: 760px) 50vw, ${Math.round(100 / n)}vw` })).join("");
     $("#k-more").innerHTML = SERIES.filter((x) => x !== s).map((x) => { const p = byH(x.lead); return `<a href="collection.html?k=${x.slug}">${photo(pic(p, 2), 900, 0.8, x.name, "(max-width: 760px) 100vw, 33vw")}<span>${x.name}</span></a>`; }).join("");
   },
 
@@ -1034,6 +1035,7 @@ const setPlan = (s) => ({ w: s.w, d: s.d, cuts: [], items: s.plan.map(([h, x, y,
 const setItems = (s) => { const n = {}; s.plan.forEach(([h]) => (n[h] = (n[h] || 0) + 1)); (s.extra || []).forEach(([h, q]) => (n[h] = (n[h] || 0) + q)); return Object.entries(n); };
 const setTotal = (s) => setItems(s).reduce((a, [h, q]) => a + byH(h).price * q, 0);
 // full-bleed photos are cropped tall (heroes) or square on phones: the browser must fetch a wider file than the screen
+const GAL = (k) => `(max-width: 760px) ${k === 5 ? 100 : 50}vw, 33vw`; // .rm-gal photo k>0; on phones the 6th spans the row (styles.css)
 const BLEED = "(max-width: 760px) 300vw, 100vw", BLEED_SQ = "(max-width: 760px) 180vw, 100vw";
 const photo = (id, w, r, alt, sizes, eager) => `<img src="${IMG(id, w, r)}" srcset="${srcset(id, w, r)}" sizes="${sizes}" ${lq(id, w, r)} width="${w}" height="${Math.round(w / r)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" alt="${alt}">`;
 // add a whole set: cart first, then (if the visitor agrees) the set's own layout becomes the plan
