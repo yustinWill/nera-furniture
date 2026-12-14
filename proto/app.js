@@ -228,7 +228,7 @@ document.addEventListener("keydown", (e) => {
   all[(all.indexOf(b) + d + all.length) % all.length].click();
   $('#buy-thumbs [aria-current="true"]')?.focus(); // the click may re-render the row
 });
-const qs =new URLSearchParams(location.search);
+const qs = new URLSearchParams(location.search);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const KIND_LABEL = { task: "Kursi kerja", exec: "Kursi eksekutif", meeting: "Kursi rapat", lounge: "Kursi lounge", desk: "Meja kerja", chair: "Kursi",
   table: "Meja rapat", coffee: "Meja kopi", storage: "Penyimpanan", lamp: "Lampu kerja", kursi: "Kursi", meja: "Meja", penyimpanan: "Penyimpanan", aksesori: "Aksesori" };
