@@ -1,8 +1,6 @@
 {
   "current": "Default",
   "presets": {
-    "Default": {
-      "style_preset": "okamura"
-    }
+    "Default": {}
   }
 }

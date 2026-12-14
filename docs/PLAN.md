@@ -244,7 +244,7 @@ Weight after the rework: critical path ≈73 KB gz (HTML 2.8 + CSS 4.0 + hero 66
 New open questions for Rexus: which products are quote-first; does Rexus have case studies with client permission; showroom/dealer addresses; do they want marketplace links on the site; corporate account terms (Plus or not).
 
 ### 11a. Second style: Okamura (v0.2, 2026-12-10)
-Switch: the "Gaya" toggle in the prototype banner, or `?gaya=okamura`. Same pages, same content, same functions.
+**The only style since 2026-12-14** (hangat retired): fixed `data-gaya="okamura"` in every prototype page and in the theme layouts; the theme has no style setting. The hangat base CSS stays under the overrides until it is flattened (see v0.6 note).
 - Visual: white/grey, ink #272727, a single light sans (Avenir Next as a stand-in for Duplicate Sans, which is commercial), sentence case, rounded buttons, photos in greyscale.
 - Home: hero = huge thin series name + tagline; "series" section (lifestyle photo | product on grey, alternating).
 - Shopify: a **style preset** in `settings_data.json` (colours + font_picker) plus one "series" section with blocks. Not a second theme. CSS for both styles ≈5 KB gz.
@@ -567,3 +567,4 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
 - v0.6z92: "Koleksi lainnya" / "Ruang lainnya" on phones: the lone full-width tile was a 2:1 strip out of the middle
   of a 4:5 crop (Arka showed a window and a lamp, Lobi a ceiling). Now 4:3, cropped low (object-position 50% 70%),
   and the demo fetches that tile square: Arka shows the chair at the desk, Lobi the reception desk and sofa.
+- v0.6z93: Okamura is the only style: theme setting "Gaya tampilan" removed, layouts fixed to okamura. New `proto/garansi/`: mobile-first Nera warranty app (cek kode, daftar, klaim, lacak; no loyalty), design for the SmartSeller storefront second brand, in the okamura look.
