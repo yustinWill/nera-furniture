@@ -10,7 +10,7 @@
     {%- endif -%}
   </a>
   <div class="meta">
-    <span class="label">{% render 'nera-kind-label', kind: m.kind.value %}{% if m.height_adjustable.value %} · Tinggi bisa diatur{% endif %}</span>
+    <span class="label">{% if m.height_adjustable.value %}<span class="kind">{% render 'nera-kind-label', kind: m.kind.value %} · </span>Tinggi bisa diatur{% else %}{% render 'nera-kind-label', kind: m.kind.value %}{% endif %}</span>
     <a class="name" href="{{ product.url }}">{{ product.title | escape }}</a>
     <span class="muted">{% render 'nera-dims', product: product %}</span>
     <span>{% render 'nera-price', item: product %}{% if m.quote_first.value %} <span class="muted">· volume via penawaran</span>{% endif %}</span>

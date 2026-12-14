@@ -551,3 +551,8 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
   input rule), and iOS zooms the page into any field under 16px: on touch screens all fields are now 16px (also the
   cart stepper, planner size/copy boxes and shop sort; the quote form keeps 17px), demo + theme. Demo only: the
   printed warranty link pushed the page 4px sideways; it now wraps (the theme opens the link instead of printing it).
+- v0.6z89: Kontak phone pass: links, map switch, form checks and thank-you all fine. Small tap targets fixed on touch
+  screens (same look, padding + negative margin): contact phone/email/garansi links and the map/directions links
+  21-22 → 46-48px tall, "lanjutkan saja" on Garansi 19 → 46px, every drawer ✕ 28×35 → 44×44. Lightbox caption sits
+  above the arrows on phones (its "Lihat produk" link was 15px under the next button). Phone cards show "Tinggi bisa
+  diatur" instead of the cut-off "Meja kerja · Tinggi bisa dia…" (demo card + theme nera-card).

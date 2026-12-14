@@ -248,7 +248,7 @@ const pimg = (p, w = 600, sizes = "(max-width: 760px) 50vw, 25vw", id = p.img, r
 
 const spec = (p) => `${p.type === "accessory" ? "" : `${p.w} × ${p.d} cm · `}${p.type === "chair" ? "dudukan " : "tinggi "}${p.min === p.max ? p.min : p.min + "–" + p.max} cm`;
 const card = (p, o = {}) => `<article class="card"><a class="card-img" href="product.html?p=${p.h}" tabindex="-1" aria-hidden="true">${pimg(p, o.w, o.sizes)}${p.imgs[1] ? pimg(p, o.w || 600, o.sizes || "(max-width: 760px) 50vw, 33vw", p.imgs[1], 1, "").replace("<img ", '<img class="alt" ') : ""}</a>
-  <div class="meta"><span class="label">${[KIND_LABEL[p.kind], p.adj && "Tinggi bisa diatur"].filter(Boolean).join(" · ")}</span><a class="name" href="product.html?p=${p.h}">${p.name}</a><span class="muted">${spec(p)}</span><span>${priceHTML(p)}${p.quote ? ' <span class="muted">· volume via penawaran</span>' : ""}</span></div></article>`;
+  <div class="meta"><span class="label">${p.adj ? `<span class="kind">${KIND_LABEL[p.kind]} · </span>Tinggi bisa diatur` : KIND_LABEL[p.kind]}</span><a class="name" href="product.html?p=${p.h}">${p.name}</a><span class="muted">${spec(p)}</span><span>${priceHTML(p)}${p.quote ? ' <span class="muted">· volume via penawaran</span>' : ""}</span></div></article>`;
 
 
 /* --- per-viewer state (prototype). Shopify: cart = /cart.js; quote list = cart attribute or localStorage + contact form --- */

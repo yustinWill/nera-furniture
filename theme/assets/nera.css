@@ -827,7 +827,7 @@ html:has(#lb[open]) { overflow: hidden; }
 .lb-cap { position: absolute; left: 80px; bottom: 6px; margin: 0; font-size: 14px; color: #fff; }
 .lb-cap a { color: rgba(255,255,255,.8); margin-left: 12px; }
 @media (prefers-reduced-motion: reduce) { #lb.loading::before { animation: none; width: 100%; opacity: .4; } }
-@media (max-width: 760px) { .lb-cap { left: 16px; right: 16px; bottom: 40px; text-align: center; } }
+@media (max-width: 760px) { .lb-cap { left: 16px; right: 16px; bottom: 72px; text-align: center; } } /* above the arrows, so "Lihat produk" is not under the next button */
 /* image loading: the layout and text show at once; each photo fades in over its neutral tone once it has fully arrived */
 @media (prefers-reduced-motion: no-preference) { img[data-fade].in { animation: img-in .45s ease both; } }
 @keyframes img-in { from { opacity: 0; } }
@@ -1173,3 +1173,10 @@ body:has(:is(input, textarea, select):focus) .to-top { display: none; }
 
 /* touch screens: iOS zooms the page into any field under 16px on focus (the quote form's 17px stays) */
 @media (pointer: coarse) { input[type=text], input[type=email], input[type=tel], input[type=number], input[type=search], select, textarea, .stepper input, .pl-pop input, .sort select, .pl-copy input { font-size: 16px; } }
+
+/* touch screens: small links and close buttons get a 44px-tall touch area; padding + equal negative margin = same layout */
+@media (pointer: coarse) {
+  .icon[data-close] { min-width: 44px; min-height: 44px; }
+  :is(.ct-list a, .loc .link-btn, .loc .link, .verdict a, .lb-cap a) { display: inline-block; padding-block: 12px; margin-block: -12px; }
+}
+@media (max-width: 760px) { .card .meta .label .kind { display: none; } } /* phones: "Tinggi bisa diatur" instead of "Meja kerja · Tinggi bisa dia…" */
