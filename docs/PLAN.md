@@ -205,6 +205,24 @@ above their ideal height, and the finder now recommends a footrest.
 - Does this store connect to SmartSeller (order sync, loyalty, warranty) like the main Rexus store?
 - Who on Rexus's side approves design, and by when, given the holidays?
 
+## 9b. Demo assets to replace in the real store (added 2026-12-14)
+
+The demo runs on stand-ins. Each row is something the real Shopify store needs from Rexus, and where it goes.
+
+| Demo stand-in | Real asset needed | Where it goes in the theme |
+|---|---|---|
+| `proto/favicon.svg` (a plain "N" made for the demo) | Nera icon, square PNG at least 96 px (512 px is safer) | Theme settings → favicon (`settings.favicon`, `layout/theme.liquid`) |
+| "NERA" text wordmark | Nera logo (SVG preferred) | `nera-header` section, `logo` setting (the footer stays a text wordmark) |
+| Unsplash photos (hotlinked, demo-only licence use) | Rexus product and room photography, landscape for desktop heroes | Product media, collection images, hero section image settings |
+| Portrait phone crops of heroes (Unsplash `w`/`h` crop in the demo; centre crop in `snippets/nera-hero-img`) | Photos whose subject survives a 4:5 / ~3:5 centre crop, or a focal point set per image in Shopify Files | Same image settings; if subjects get cut, switch the snippet to `crop: 'region'` from the image focal point |
+| Avenir Next from the visitor's device (system font stack) | Licensed or look-alike web font files (WOFF2) | `assets/` + `@font-face`; then add ONE `<link rel="preload">` for the hero weight (deliberately not added yet, there is no file to preload) |
+| Share image: none | One 1200×630 social image for links shared in WhatsApp etc. | Shopify admin → Online Store → Preferences → social sharing image; `snippets/nera-meta-tags` already outputs it as `og:image` |
+| Placeholder products, prices, dimensions | Launch SKU list (see §9) | Products + metafields |
+| Showroom address, phone, email in the footer | Confirmed contact details | Footer section settings |
+| WebMCP tool descriptions (English, written for the demo forms) | Review that names and descriptions match the final forms and policies | `toolname` / `tooldescription` / `toolparamdescription` attributes in the sections |
+
+Demo-only, do not carry over: the `noindex` tag on every demo page, and the hash-routed warranty app prototype in `proto/garansi/` (the real one lives on the SmartSeller warranty site).
+
 ## 9a. Backlog (deferred by the user; not in phase 1)
 
 - **Pencarian populer** (removed from the demo 2026-12-13). Search pills shown before typing. Shopify has no API for a store's
