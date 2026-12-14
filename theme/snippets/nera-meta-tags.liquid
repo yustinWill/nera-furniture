@@ -10,3 +10,18 @@
   <script type="application/ld+json">{{ product | structured_data }}</script>
 {%- endif %}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":{{ shop.name | json }},"url":{{ shop.url | json }}}</script>
+{%- comment -%}
+  BreadcrumbList mirrors the visible .crumbs trail (Beranda → page), which only nera-series-page (collection.series)
+  and nera-room-set (metaobject/room_set) render. Add a branch here when another template gets visible crumbs.
+{%- endcomment -%}
+{%- liquid
+  assign crumb = blank
+  if template.name == 'collection' and template.suffix == 'series'
+    assign crumb = collection.title
+  elsif metaobject.system.type == 'room_set'
+    assign crumb = metaobject.name.value
+  endif
+-%}
+{%- if crumb != blank %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Beranda","item":{{ shop.url | append: routes.root_url | json }}},{"@type":"ListItem","position":2,"name":{{ crumb | json }},"item":{{ canonical_url | json }}}]}</script>
+{%- endif %}
