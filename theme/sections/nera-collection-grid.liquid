@@ -59,7 +59,12 @@
   </div>
   {%- if collection.products.size > 0 -%}
     <div class="grid editorial" style="--cols:{{ section.settings.columns }}">
-      {%- for p in collection.products %}{% render 'nera-card', product: p, sizes: '(max-width: 760px) 50vw, 33vw' %}{% endfor -%}
+      {%- comment -%} editorial grid: of every 5, the 1st is full width on phones and the 1st two are half width on desktop {%- endcomment -%}
+      {%- for p in collection.products -%}
+        {%- assign m = forloop.index0 | modulo: 5 -%}
+        {%- if m == 0 %}{% assign s = '(max-width: 760px) 100vw, 50vw' %}{% elsif m == 1 %}{% assign s = '50vw' %}{% else %}{% assign s = '(max-width: 760px) 50vw, 33vw' %}{% endif -%}
+        {%- render 'nera-card', product: p, sizes: s -%}
+      {%- endfor -%}
     </div>
   {%- else -%}
     <div class="empty"><p>Tidak ada produk untuk kombinasi filter ini.</p><a class="btn ghost" href="{{ collection.url }}">Hapus semua filter</a></div>

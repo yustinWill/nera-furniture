@@ -535,3 +535,7 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
   heroes (max-width: 760px) 300vw, square rows and feature blocks 180vw, product story 180vw. Demo home hero 0.8 → 1.6 px/pt
   (file 39 → ~100 KB); product hero file raised to 2000 px. Desktop picks unchanged. Theme: 8 image tags, the crop still
   follows the image's Shopify focal point.
+- v0.6z85: Shop phone pass: tabs, filter panel (live count, chips, empty state, focus back to Filter), sort all fine.
+  The editorial grid's big cards were fetched as if small (one hint for every card, 600 px max): phone full-width card
+  1.7 → 3.5 px/pt, desktop half-width cards ~1.0 → 2.1. Hint and file size now follow the card's place in the 5-card
+  pattern (demo shop grid + theme nera-collection-grid).

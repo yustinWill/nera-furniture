@@ -486,7 +486,10 @@ const pages = {
         && (!s.adj || p.adj) && (!s.price || PRICE[s.price](p)) && matchQ(p, q));
       if (sort.value === "asc") list = [...list].sort((a, b) => a.price - b.price);
       if (sort.value === "desc") list = [...list].sort((a, b) => b.price - a.price);
-      grid.innerHTML = list.map(card).join("") || '<div class="empty"><p>Tidak ada produk untuk kombinasi filter ini.</p><button class="btn ghost" type="button" data-clear>Hapus semua filter</button></div>';
+      // editorial grid (CSS .grid.editorial): of every 5, the 1st is full width on phones and the 1st two are half width on desktop
+      // ponytail: the last-card span rules (phones, styles.css) are not mirrored here; a lone last card is a little soft
+      const ed = (i) => (i % 5 > 1 ? { w: 900, sizes: "(max-width: 760px) 50vw, 33vw" } : { w: 1200, sizes: i % 5 ? "50vw" : "(max-width: 760px) 100vw, 50vw" });
+      grid.innerHTML = list.map((p, i) => card(p, ed(i))).join("") || '<div class="empty"><p>Tidak ada produk untuk kombinasi filter ini.</p><button class="btn ghost" type="button" data-clear>Hapus semua filter</button></div>';
 
       const title = q ? `Hasil untuk “${q}”` : s.space ? SPACES[s.space] : s.type ? KIND_LABEL[s.type] : "Semua produk";
       $("#space-banner").hidden = $("#sb-products").hidden = !s.space;
