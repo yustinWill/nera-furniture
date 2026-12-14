@@ -1170,3 +1170,6 @@ body:has(:is(input, textarea, select):focus) .to-top { display: none; }
 .attach-preview { margin: -12px 0 0 30px; max-width: 240px; }
 .pl-copy { display: flex; gap: 10px; align-items: center; }
 .pl-copy input { flex: 1; min-width: 0; font: 12px ui-monospace, monospace; padding: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+
+/* touch screens: iOS zooms the page into any field under 16px on focus (the quote form's 17px stays) */
+@media (pointer: coarse) { input[type=text], input[type=email], input[type=tel], input[type=number], input[type=search], select, textarea, .stepper input, .pl-pop input, .sort select, .pl-copy input { font-size: 16px; } }

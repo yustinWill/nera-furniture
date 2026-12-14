@@ -547,3 +547,7 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
   Rp 54.200.000 for Studio kolaborasi) and carries the plan, drawer opens with focus on its close button. Phones
   only: "2 ×" now sits over the line total beside the product instead of the total dropping to its own row; item
   rows 141 → 101 px (demo + theme CSS).
+- v0.6z88: Garansi phone pass: help folds, empty/unknown/valid code all behave. Every text field was 15px (the shared
+  input rule), and iOS zooms the page into any field under 16px: on touch screens all fields are now 16px (also the
+  cart stepper, planner size/copy boxes and shop sort; the quote form keeps 17px), demo + theme. Demo only: the
+  printed warranty link pushed the page 4px sideways; it now wraps (the theme opens the link instead of printing it).
