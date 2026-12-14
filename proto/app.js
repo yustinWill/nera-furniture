@@ -441,8 +441,7 @@ const pages = {
     $("#fs-b2b").innerHTML = photo(SETS.find((r) => r.slug === "ruang-rapat-pimpinan").photo, 1600, 1.25, "Kantor dengan furnitur Nera", "(max-width: 900px) 100vw, 55vw");
     // the cover is the first collection, from the same data (and the same photo URL) as its collection page
     const L = SERIES[0], lp = byH(L.lead);
-    setImg($("#hero-img"), pic(lp, 2));
-    $("#hero-img").alt = `Koleksi ${L.name}`;
+    // #hero-img (pic(lp, 2), phone crop included) is written in index.html, so the browser fetches it before this script runs (LCP)
     $("#hero-name").textContent = L.name.toUpperCase();
     $("#hero-tag").textContent = L.tag || lp.tag;
     $("#hero-count").textContent = L.items.length + " produk";
@@ -476,7 +475,7 @@ const pages = {
     const i = Math.max(0, SETS.findIndex((s) => s.slug === qs.get("r"))), s = SETS[i];
     document.title = s.name + " — Nera";
     $("#rm-crumb").textContent = s.name;
-    $("#rm-photo").innerHTML = `${photo(s.photo, 2000, 2, s.name, BLEED, true)}
+    $("#rm-photo").innerHTML = `${heroPhoto(s.photo, 2, s.name, 0.8)}
       <figcaption class="series-cap"><h1>${s.name}</h1><span class="series-tag">${s.story}</span></figcaption><a class="p-cue" href="#isi">Lihat isi ruangan</a>`;
     $("#rm-gal").hidden = !s.gallery;
     $("#rm-gal").innerHTML = (s.gallery || []).map((id, k) => `<figure>${photo(id, k ? 900 : 1400, 1.333, s.name, k ? GAL(k) : "(max-width: 760px) 100vw, 66vw")}</figure>`).join("");
@@ -573,7 +572,8 @@ const pages = {
       if (body.scrollHeight <= body.clientHeight + 4) { d.classList.add("open"); more.hidden = true; } // short: no fade, no button
       more.onclick = () => { const open = d.classList.toggle("open"); more.textContent = open ? "Tutup" : "Baca selengkapnya"; more.setAttribute("aria-expanded", open); };
     }
-    Object.assign($("#p-hero-img"), { src: IMG(p.img, 2000, 1.777), srcset: srcset(p.img, 2000, 1.777), sizes: BLEED, width: 2000, height: 1125, alt: p.name });
+    $("#p-hero-src").srcset = srcset(p.img, 1000, 0.56).replaceAll("fit=crop", "fit=crop&crop=focalpoint&fp-x=.3"); // phone portrait crop; fp-x = the 30% object-position phones use (styles.css)
+    Object.assign($("#p-hero-img"), { src: IMG(p.img, 2000, 1.777), srcset: srcset(p.img, 2000, 1.777), sizes: "100vw", width: 2000, height: 1125, alt: p.name });
 
     $("#price").innerHTML = priceHTML(p) + (p.was > p.price ? `<small>Hemat ${rp(p.was - p.price)}</small>` : "");
     $("#pn-price").textContent = rp(p.price);
@@ -871,7 +871,7 @@ const pages = {
     const s = SERIES.find((x) => x.slug === qs.get("k")) || SERIES[0], lead = byH(s.lead), items = s.items.map(byH);
     document.title = `Koleksi ${s.name} — Nera`;
     $("#k-crumb").textContent = s.name;
-    $("#k-hero").innerHTML = `${photo(pic(lead, 2), 2000, 1.78, `Koleksi ${s.name}`, BLEED, true)}
+    $("#k-hero").innerHTML = `${heroPhoto(pic(lead, 2), 1.78, `Koleksi ${s.name}`, 0.8)}
       <span class="series-cap"><h1 class="series-name">${s.name.toUpperCase()}</h1><span class="series-tag">${s.tag || lead.tag}</span><span class="series-meta"><span>${items.length} produk</span></span></span><a class="p-cue" href="#k-story">Lihat koleksi</a>`;
     $("#k-story").textContent = s.story;
     // gallery: the collection's own campaign photos (Shopify: a collection metafield, list of images) when it has them;
@@ -1056,6 +1056,9 @@ const setTotal = (s) => setItems(s).reduce((a, [h, q]) => a + byH(h).price * q, 
 const GAL = (k) => `(max-width: 760px) ${k === 5 ? 100 : 50}vw, 33vw`; // .rm-gal photo k>0; on phones the 6th spans the row (styles.css)
 const BLEED = "(max-width: 760px) 300vw, 100vw", BLEED_SQ = "(max-width: 760px) 180vw, 100vw";
 const photo = (id, w, r, alt, sizes, eager) => `<img src="${IMG(id, w, r)}" srcset="${srcset(id, w, r)}" sizes="${sizes}" ${lq(id, w, r)} width="${w}" height="${Math.round(w / r)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" alt="${alt}">`;
+// heroes: phones get their own portrait crop at the box ratio pr (styles.css), not a 300vw slice of the 2000px landscape.
+// ponytail: built here per URL param, so no preload; the real theme renders heroes in Liquid
+const heroPhoto = (id, r, alt, pr) => `<picture><source media="(max-width: 760px)" srcset="${srcset(id, 1000, pr)}" sizes="100vw">${photo(id, 2000, r, alt, "100vw", true)}</picture>`;
 // add a whole set: cart first, then (if the visitor agrees) the set's own layout becomes the plan
 function buySet(s, btn) {
   const replace = !planGet().items.length || confirm("Ganti denah di keranjang dengan denah set ini?");

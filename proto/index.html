@@ -53,7 +53,11 @@
 
 <main>
   <section class="hero">
-    <img id="hero-img" data-w="2000" data-r="1.78" data-sizes="(max-width: 760px) 300vw, 100vw" fetchpriority="high" alt="">
+    <!-- ponytail: SERIES[0] lead photo (pic(lp, 2)) written out so the browser finds it without app.js (LCP); phones get a 0.56 portrait crop, not a slice of the landscape. The theme renders this in Liquid -->
+    <picture>
+      <source media="(max-width: 760px)" srcset="https://images.unsplash.com/photo-1688578735122-f37256f1b8b0?w=500&amp;h=893&amp;fit=crop&amp;q=70&amp;auto=format 500w, https://images.unsplash.com/photo-1688578735122-f37256f1b8b0?w=1000&amp;h=1786&amp;fit=crop&amp;q=70&amp;auto=format 1000w" sizes="100vw">
+      <img id="hero-img" src="https://images.unsplash.com/photo-1688578735122-f37256f1b8b0?w=2000&amp;h=1124&amp;fit=crop&amp;q=70&amp;auto=format" srcset="https://images.unsplash.com/photo-1688578735122-f37256f1b8b0?w=1000&amp;h=562&amp;fit=crop&amp;q=70&amp;auto=format 1000w, https://images.unsplash.com/photo-1688578735122-f37256f1b8b0?w=2000&amp;h=1124&amp;fit=crop&amp;q=70&amp;auto=format 2000w" sizes="100vw" width="2000" height="1124" fetchpriority="high" alt="Koleksi Lumo">
+    </picture>
     <div class="wrap">
       <p class="series-name" aria-hidden="true" id="hero-name">LUMO</p>
       <h1 class="series-tag" id="hero-tag">Tubuh nyaman, pikiran jernih.</h1>
