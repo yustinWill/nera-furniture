@@ -646,7 +646,7 @@ img[data-fade] { background-color: var(--surface); }
 .rm-act .btn { width: 100%; justify-content: center; }
 .rm-buy p.muted { margin: 0; }
 @media (max-width: 900px) { .rm-set { grid-template-columns: 1fr; } .rm-buy { position: static; margin-top: 24px; } .rm-photo img { aspect-ratio: 4 / 3; } }
-@media (max-width: 520px) { .rm-items li { grid-template-columns: 1fr auto; } .rm-items li > span:last-child { grid-column: 2; } }
+@media (max-width: 520px) { .rm-items li { grid-template-columns: 1fr auto; row-gap: 2px; } .rm-items li > a { grid-row: span 2; } .rm-items li > span { text-align: right; } .rm-items li > .muted { align-self: end; } .rm-items li > span:last-child { align-self: start; } } /* phones: "2 ×" over the line total, beside the product */
 /* home: inspiration teaser (one tall + two stacked) */
 .insp-teaser { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: 1fr 1fr; gap: 16px; height: clamp(480px, 56vw, 760px); }
 .insp-teaser a { position: relative; overflow: hidden; color: #fff; text-decoration: none; }

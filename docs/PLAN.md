@@ -543,3 +543,7 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
   on all 4 collections. The 6th gallery photo spans the row on phones but was fetched half-width: 1.3 → 2.7 px/pt
   (collection + room galleries; theme room-set also sizes its first photo wide). Collections with 2–3 products show
   wider cards on a computer but kept the 4-across hint: Sola 0.8 → 1.7 (demo koleksi + theme nera-series-page).
+- v0.6z87: Room phone pass (all 8 rooms): hero, gallery, totals add up, "Tambah set" fills the cart (11 items,
+  Rp 54.200.000 for Studio kolaborasi) and carries the plan, drawer opens with focus on its close button. Phones
+  only: "2 ×" now sits over the line total beside the product instead of the total dropping to its own row; item
+  rows 141 → 101 px (demo + theme CSS).
