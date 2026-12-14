@@ -405,7 +405,7 @@ legend.q { font: 400 clamp(26px, 3vw, 38px)/1.15 var(--serif); letter-spacing: -
 
 footer.site { background: var(--dark); color: #b8ad9f; padding: 64px 0 32px; font-size: 13px; }
 footer.site .cols { display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: 32px; }
-footer.site h4 { color: #efe9e0; font-weight: 400; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 12px; }
+footer.site h2 { color: #efe9e0; font-weight: 400; font-size: 11px; line-height: 1.6; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 12px; }
 footer.site ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 footer.site a { text-decoration: none; }
 footer.site .wordmark { color: #efe9e0; display: inline-block; }
@@ -540,11 +540,11 @@ img[data-fade] { background-color: var(--surface); }
    Shopify: second style preset (colors + font_picker), not a separate theme.
    ponytail: system "Avenir Next" stands in for Duplicate Sans (commercial); final = licensed or free look-alike self-hosted. */
 [data-gaya="okamura"] {
-  --bg: #ffffff; --surface: #efefef; --ink: #272727; --muted: #7a7a7a; --line: #e4e4e4; --accent: #272727; --dark: #111111; --field: #ffffff;
+  --bg: #ffffff; --surface: #efefef; --ink: #272727; --muted: #666666; --line: #e4e4e4; --accent: #272727; --dark: #111111; --field: #ffffff;
   --serif: "Avenir Next", Avenir, "Helvetica Neue", -apple-system, "Segoe UI", Arial, sans-serif; --sans: var(--serif);
 }
 [data-gaya="okamura"] h1, [data-gaya="okamura"] h2, [data-gaya="okamura"] h3, [data-gaya="okamura"] legend.q { font-weight: 300; letter-spacing: -.015em; line-height: 1.1; }
-[data-gaya="okamura"] :is(.label, .btn, .link, footer.site h4, .field > span, legend, details.acc summary, .tabs button, .mega-h) { text-transform: none; letter-spacing: .01em; }
+[data-gaya="okamura"] :is(.label, .btn, .link, footer.site h2, .field > span, legend, details.acc summary, .tabs button, .mega-h) { text-transform: none; letter-spacing: .01em; }
 [data-gaya="okamura"] :is(.label, .field > span, legend, details.acc summary, .tabs button) { font-size: 13px; }
 [data-gaya="okamura"] .btn, [data-gaya="okamura"] .link { font-size: 14px; }
 [data-gaya="okamura"] .btn { border-radius: 999px; }
@@ -571,7 +571,7 @@ img[data-fade] { background-color: var(--surface); }
 [data-gaya="okamura"] .notice { background: #f6f6f6; }
 [data-gaya="okamura"] .rec, [data-gaya="okamura"] .bundle { border-radius: 4px; }
 [data-gaya="okamura"] footer.site { color: #9a9a9a; }
-[data-gaya="okamura"] :is(footer.site h4, footer.site .wordmark) { color: #eee; }
+[data-gaya="okamura"] :is(footer.site h2, footer.site .wordmark) { color: #eee; }
 
 /* series: huge thin name + lifestyle photo | product on grey (Okamura home pattern) */
 .series-name { display: block; font-weight: 200; font-size: clamp(56px, 9vw, 140px); line-height: .9; letter-spacing: -.02em; margin: 0 0 16px; }
