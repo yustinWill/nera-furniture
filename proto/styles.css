@@ -844,12 +844,13 @@ html:has(#lb[open]) { overflow: hidden; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
 /* photo under the header (pages that open with a full-width photo) */
+/* at the top it stays transparent on hover (user call 2026-12-15: the flash to white hurt); keyboard focus and an open mega menu still turn it white */
 :is([data-page="home"], [data-page="koleksi"], [data-page="room"], [data-page="product"], [data-page="b2b"], [data-page="projects"], .sb [data-page="shop"]) main > :first-child { margin-top: calc(-1 * var(--hh)); }
 .site-header { transition: background .2s, color .2s, border-color .2s; }
-:is([data-page="home"], [data-page="koleksi"], [data-page="room"], [data-page="product"], [data-page="b2b"], [data-page="projects"], .sb [data-page="shop"]) .site-header.at-top:not(:hover, :focus-within, :has(.mega:not([hidden]))) { background: transparent; color: #fff; }
-:is([data-page="home"], [data-page="koleksi"], [data-page="room"], [data-page="product"], [data-page="b2b"], [data-page="projects"], .sb [data-page="shop"]) .site-header.at-top:not(:hover, :focus-within, :has(.mega:not([hidden])))::after { display: none; }
-:is([data-page="home"], [data-page="koleksi"], [data-page="room"], [data-page="product"], [data-page="b2b"], [data-page="projects"], .sb [data-page="shop"]) .site-header.at-top:not(:hover, :focus-within, :has(.mega:not([hidden])))::before { content: ""; position: absolute; inset: 0 0 -56px; z-index: -1; background: linear-gradient(rgba(0,0,0,.34), transparent); pointer-events: none; }
-:is([data-page="home"], [data-page="koleksi"], [data-page="room"], [data-page="product"], [data-page="b2b"], [data-page="projects"], .sb [data-page="shop"]) .site-header.at-top:not(:hover, :focus-within, :has(.mega:not([hidden]))) .tool { border-color: rgba(255,255,255,.55); }
+:is([data-page="home"], [data-page="koleksi"], [data-page="room"], [data-page="product"], [data-page="b2b"], [data-page="projects"], .sb [data-page="shop"]) .site-header.at-top:not(:has(:focus-visible), :has(.mega:not([hidden]))) { background: transparent; color: #fff; }
+:is([data-page="home"], [data-page="koleksi"], [data-page="room"], [data-page="product"], [data-page="b2b"], [data-page="projects"], .sb [data-page="shop"]) .site-header.at-top:not(:has(:focus-visible), :has(.mega:not([hidden])))::after { display: none; }
+:is([data-page="home"], [data-page="koleksi"], [data-page="room"], [data-page="product"], [data-page="b2b"], [data-page="projects"], .sb [data-page="shop"]) .site-header.at-top:not(:has(:focus-visible), :has(.mega:not([hidden])))::before { content: ""; position: absolute; inset: 0 0 -56px; z-index: -1; background: linear-gradient(rgba(0,0,0,.34), transparent); pointer-events: none; }
+:is([data-page="home"], [data-page="koleksi"], [data-page="room"], [data-page="product"], [data-page="b2b"], [data-page="projects"], .sb [data-page="shop"]) .site-header.at-top:not(:has(:focus-visible), :has(.mega:not([hidden]))) .tool { border-color: rgba(255,255,255,.55); }
 /* mobile menu groups */
 #dm-body .dm-h { margin: 14px 0 0; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 #dm-body .dm-h:first-child { margin-top: 0; }
