@@ -154,8 +154,8 @@ document.addEventListener("click", (e) => {
   const img = e.target.closest("[data-lb] img"); if (!img) return;
   let lb = $("#lb");
   if (!lb) {
-    document.body.insertAdjacentHTML("beforeend", `<dialog id="lb" aria-label="Galeri foto"><img alt=""><p class="lb-cap"></p><span class="lb-c"></span>
-      <button type="button" class="lb-x" aria-label="Tutup">✕</button><button type="button" class="lb-p" aria-label="Foto sebelumnya">←</button><button type="button" class="lb-n" aria-label="Foto berikutnya">→</button></dialog>`);
+    document.body.insertAdjacentHTML("beforeend", `<dialog id="lb" aria-label="Galeri foto"><img alt=""><p class="lb-cap"></p><span class="lb-c" aria-live="polite"></span>
+      <button type="button" class="lb-x" aria-label="Tutup" autofocus>✕</button><button type="button" class="lb-p" aria-label="Foto sebelumnya">←</button><button type="button" class="lb-n" aria-label="Foto berikutnya">→</button></dialog>`);
     lb = $("#lb");
     lb.addEventListener("click", (ev) => {
       if (ev.target === lb || ev.target.closest(".lb-x")) lb.close();
@@ -168,6 +168,24 @@ document.addEventListener("click", (e) => {
   lb.classList.toggle("single", lb.list.length < 2);
   lbShow(lb, lb.list.indexOf(img));
   lb.showModal();
+});
+// keyboard: every viewer photo is a tab stop that opens on Enter/Space; showModal() then traps focus and close() returns it here
+// ponytail: role="button" on the <img>, not a wrapping <button>; galleries render in ~8 places (proto + theme), wrap them if an audit wants native buttons
+const lbArm = () => $$("[data-lb] img:not([tabindex])").forEach((im) => {
+  im.tabIndex = 0; im.setAttribute("role", "button"); im.setAttribute("aria-haspopup", "dialog");
+  if (!im.alt) im.setAttribute("aria-label", "Perbesar foto");
+});
+new MutationObserver(lbArm).observe(document.body, { childList: true, subtree: true });
+lbArm();
+document.addEventListener("keydown", (e) => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches?.("[data-lb] img")) { e.preventDefault(); e.target.click(); }
+  // thumbnail rows: Left/Right step through the photos, wrapping
+  const b = e.target.closest?.("#buy-thumbs [data-shot]"), d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (!b || !d) return;
+  const all = $$("[data-shot]", b.parentNode);
+  e.preventDefault();
+  all[(all.indexOf(b) + d + all.length) % all.length].click();
+  $('#buy-thumbs [aria-current="true"]')?.focus(); // the click may re-render the row
 });
 
 /* --- product page --- */
