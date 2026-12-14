@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f5f2ec">
+<title>Garansi — Nera</title>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="../styles.css">
+<style>
+/* Nera warranty app — design prototype for the SmartSeller storefront (second brand). Mobile first; screens = #hash routes.
+   Tokens and .btn/.label come from ../styles.css so the warranty site and the shop read as one brand. */
+html { background: var(--surface); scroll-padding-top: 72px; }
+body { max-width: 480px; margin: 0 auto; min-height: 100dvh; background: var(--bg); padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+.g-top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; height: 60px; padding: 0 20px; background: rgba(245,242,236,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.g-top .wordmark { font-size: 20px; }
+.g-top .wordmark small { font-family: var(--sans); font-size: 10px; letter-spacing: .2em; margin-left: 10px; color: var(--muted); vertical-align: 3px; }
+.g-top .who { width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-size: 12px; letter-spacing: .06em; text-decoration: none; }
+main > section { display: none; padding: 20px 20px 32px; }
+main > section.on { display: block; animation: g-in .2s ease-out; }
+@keyframes g-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { main > section.on { animation: none; } }
+h1.g-h { font-size: 40px; margin: 8px 0 10px; }
+h2.g-h { font-size: 30px; margin: 4px 0 8px; }
+.g-sub { color: var(--muted); margin: 0 0 20px; }
+.g-back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 13px; text-decoration: none; color: var(--muted); }
+.g-card { background: var(--field); border: 1px solid var(--line); padding: 18px; margin: 0 0 14px; }
+.g-sec { margin-top: 32px; }
+.g-sec > .label { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.btn { width: 100%; }
+.btn.ghost { background: transparent; color: var(--ink); }
+.g-or { display: flex; align-items: center; gap: 12px; margin: 14px 0; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.g-or::before, .g-or::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+/* fields */
+.g-f { display: grid; gap: 6px; margin: 0 0 16px; }
+.g-f > span { font-size: 12px; letter-spacing: .06em; color: var(--muted); }
+.g-f > span b { color: var(--warn); font-weight: 400; }
+.g-f input, .g-f textarea, .g-f select { width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 0; background: var(--field); font: 16px var(--sans); color: var(--ink); }
+.g-f textarea { min-height: 110px; resize: vertical; }
+.g-f input:focus, .g-f textarea:focus, .g-f select:focus { outline: none; border-color: var(--ink); }
+.g-code { display: flex; } .g-code input { flex: 1; text-transform: uppercase; letter-spacing: .08em; border-right: 0; } .g-code input::placeholder { text-transform: none; letter-spacing: 0; } .g-code .btn { width: auto; padding: 0 22px; }
+.g-err { display: none; margin: -6px 0 14px; font-size: 13px; color: var(--warn); }
+.g-err.on { display: block; }
+.g-hint { font-size: 12px; color: var(--muted); margin: -8px 0 16px; }
+/* product rows */
+.g-item { display: grid; grid-template-columns: 72px 1fr; gap: 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); text-decoration: none; }
+.g-item:last-of-type { border-bottom: 1px solid var(--line); }
+.g-item img, .g-mini img { width: 72px; height: 72px; object-fit: cover; background: var(--surface); }
+.g-item b, .g-mini b { display: block; font-weight: 500; font-size: 15px; line-height: 1.3; }
+.g-item .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; font-size: 12px; color: var(--muted); }
+.g-item .why { grid-column: 2; margin: -4px 0 0; padding: 10px 12px; background: #f6e7e1; font-size: 12px; color: var(--warn); }
+.g-mini { display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; }
+.g-mini img { width: 56px; height: 56px; }
+.g-mini span { font-size: 12px; color: var(--muted); letter-spacing: .06em; }
+/* status: one vocabulary everywhere (warranty + claim) */
+.st { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; }
+.st::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.st.ok { color: var(--ok); } .st.wait { color: #9a6b12; } .st.bad { color: var(--warn); } .st.off { color: var(--muted); } .st.go { color: #3f5a7a; }
+/* detail */
+.g-hero { margin: 0 -20px 18px; aspect-ratio: 4 / 3; background: var(--surface); }
+.g-hero img { width: 100%; height: 100%; object-fit: cover; }
+.g-state { display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; margin: 0 0 18px; background: #e3ece4; color: var(--ok); font-size: 14px; }
+.g-state.wait { background: #f4ead2; color: #7a5410; } .g-state.bad { background: #f6e7e1; color: var(--warn); }
+.g-dl { display: grid; grid-template-columns: auto 1fr; margin: 0 0 20px; font-size: 14px; }
+.g-dl dt, .g-dl dd { margin: 0; padding: 11px 0; border-top: 1px solid var(--line); }
+.g-dl dt { color: var(--muted); padding-right: 16px; } .g-dl dd { text-align: right; }
+.g-dl dd.mono { font-family: ui-monospace, Menlo, monospace; font-size: 13px; letter-spacing: .04em; }
+.g-list { margin: 0; padding-left: 18px; font-size: 14px; color: var(--muted); } .g-list li { margin: 4px 0; }
+.g-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 56px; padding: 10px 0; border-top: 1px solid var(--line); text-decoration: none; font-size: 14px; }
+.g-row:last-child { border-bottom: 1px solid var(--line); }
+.g-row small { display: block; color: var(--muted); font-size: 12px; }
+/* register */
+.g-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 0 22px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.g-steps span { padding-top: 10px; border-top: 2px solid var(--line); } .g-steps .done, .g-steps .now { color: var(--ink); border-color: var(--ink); }
+.g-drop { display: grid; place-items: center; gap: 4px; min-height: 140px; padding: 20px; border: 1px dashed var(--muted); background: var(--field); text-align: center; cursor: pointer; font-size: 14px; }
+.g-drop small { color: var(--muted); font-size: 12px; }
+.g-drop.has { border-style: solid; border-color: var(--ok); color: var(--ok); }
+.g-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.g-req { margin: 0 0 14px; padding: 14px 16px; background: var(--surface); font-size: 13px; }
+.g-req ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); }
+.btn:disabled { opacity: .35; cursor: not-allowed; }
+/* success */
+.g-done { text-align: center; padding-top: 28px; }
+.g-done .tick { width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 50%; border: 1px solid var(--ok); color: var(--ok); display: grid; place-items: center; font-size: 26px; }
+.g-num { margin: 18px 0 24px; padding: 16px; border: 1px solid var(--line); background: var(--field); }
+.g-num b { display: block; margin-top: 4px; font-family: ui-monospace, Menlo, monospace; font-size: 18px; letter-spacing: .08em; font-weight: 500; }
+.g-done .btn + .btn { margin-top: 10px; }
+/* claim */
+.g-free { padding: 14px 16px; margin: 0 0 18px; background: #e3ece4; color: var(--ok); font-size: 13px; }
+.g-free b { display: block; font-size: 14px; font-weight: 500; }
+.g-pick { display: grid; gap: 10px; margin: 0 0 18px; }
+.g-pick label { display: grid; grid-template-columns: 20px 1fr; gap: 12px; padding: 16px; border: 1px solid var(--line); background: var(--field); cursor: pointer; font-size: 14px; }
+.g-pick label small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.g-pick input { accent-color: var(--ink); width: 18px; height: 18px; margin: 2px 0 0; }
+.g-pick label:has(input:checked) { border-color: var(--ink); }
+.g-via { display: none; } #f-klaim:has(#via-kurir:checked) .g-via.kurir, #f-klaim:has(#via-drop:checked) .g-via.drop { display: block; }
+.g-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 0 8px; }
+.g-thumbs > * { aspect-ratio: 1; object-fit: cover; width: 100%; background: var(--surface); }
+.g-thumbs label { display: grid; place-items: center; border: 1px dashed var(--muted); font-size: 22px; color: var(--muted); cursor: pointer; }
+.g-thumbs label input { display: none; }
+.g-h3 { font-family: var(--sans); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); font-weight: 400; margin: 26px 0 12px; }
+/* tracking */
+.g-claim-head { padding: 18px; background: var(--dark); color: #efe9e0; margin: 0 0 18px; }
+.g-claim-head .label { color: #b8ad9f; }
+.g-claim-head h2 { font-size: 30px; margin: 6px 0 4px; color: #efe9e0; }
+.g-claim-head .st { color: #d4bf86; }
+.g-track { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 16px 0 4px; }
+.g-track span { height: 3px; background: #4a433c; } .g-track span.done { background: #d4bf86; }
+.g-track-l { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: .08em; color: #b8ad9f; }
+.g-tl { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+.g-tl li { position: relative; padding: 0 0 18px 18px; font-size: 14px; }
+.g-tl li::before { content: ""; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 1px solid var(--muted); }
+.g-tl li:first-child::before { background: var(--ink); border-color: var(--ink); }
+.g-tl small { display: block; color: var(--muted); font-size: 12px; }
+/* bottom tabs */
+.g-tabs { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); z-index: 6; width: 100%; max-width: 480px; display: grid; grid-template-columns: repeat(3, 1fr); padding-bottom: env(safe-area-inset-bottom); background: var(--bg); border-top: 1px solid var(--line); }
+.g-tabs a { display: grid; justify-items: center; gap: 4px; padding: 10px 0 12px; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; color: var(--muted); }
+.g-tabs a svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+.g-tabs a.on { color: var(--ink); }
+.g-note { margin: 28px 0 0; padding: 12px 14px; border: 1px dashed var(--line); font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="g-top">
+  <a class="wordmark" href="#beranda">NERA<small>GARANSI</small></a>
+  <a class="who" href="#akun" aria-label="Akun saya">AW</a>
+</header>
+
+<main>
+<!-- 1. Beranda: cek kode + garansi saya (Rexus /warranty) -->
+<section id="beranda">
+  <p class="label">Garansi Nera</p>
+  <h1 class="g-h">Cek garansi produk Anda</h1>
+  <p class="g-sub">Masukkan kode di label produk, atau pindai kode QR-nya.</p>
+  <form class="g-card" id="f-cek" novalidate>
+    <label class="g-f"><span>Kode garansi</span>
+      <span class="g-code"><input name="kode" autocomplete="off" autocapitalize="characters" placeholder="Mis. REX17A9K2M4Q"><button class="btn" type="submit">Cek</button></span>
+    </label>
+    <p class="g-err" id="e-cek">Masukkan kode garansi terlebih dahulu.</p>
+    <div class="g-or">atau</div>
+    <button class="btn ghost" type="button">Pindai kode QR</button>
+  </form>
+
+  <div class="g-sec">
+    <div class="label"><span>Garansi saya</span><span>3 produk</span></div>
+    <a class="g-item" href="#detail">
+      <img src="https://images.unsplash.com/photo-1688578735427-994ecdea3ea4?w=200&h=200&fit=crop&q=70&auto=format" alt="">
+      <div><b>Kursi Ergonomis Mesh</b><div class="meta"><span>Berlaku s.d. 14 Des 2031</span><span class="st ok">Aktif</span></div></div>
+    </a>
+    <a class="g-item" href="#detail-tunggu">
+      <img src="https://images.unsplash.com/photo-1623177623442-979c1e42c255?w=200&h=200&fit=crop&q=70&auto=format" alt="">
+      <div><b>Meja Elektrik Dual-Motor</b><div class="meta"><span>Didaftarkan 13 Des 2026</span><span class="st wait">Ditinjau</span></div></div>
+    </a>
+    <a class="g-item" href="#daftar">
+      <img src="https://images.unsplash.com/photo-1612372606404-0ab33e7187ee?w=200&h=200&fit=crop&q=70&auto=format" alt="">
+      <div><b>Kursi Eksekutif Kulit</b><div class="meta"><span>Didaftarkan 2 Des 2026</span><span class="st bad">Ditolak</span></div></div>
+      <p class="why">Nota tidak terbaca. Ketuk untuk mendaftar ulang dengan foto nota yang jelas.</p>
+    </a>
+    <a class="btn ghost" href="#daftar" style="margin-top:18px">Daftarkan produk baru</a>
+  </div>
+</section>
+
+<!-- 2. Detail garansi: one screen for Rexus /warranty/details + /warranty/status -->
+<section id="detail">
+  <a class="g-back" href="#beranda">← Garansi saya</a>
+  <div class="g-hero"><img src="https://images.unsplash.com/photo-1688578735427-994ecdea3ea4?w=960&h=720&fit=crop&q=70&auto=format" alt="Kursi Ergonomis Mesh"></div>
+  <span class="st ok">Aktif</span>
+  <h2 class="g-h">Kursi Ergonomis Mesh</h2>
+  <p class="g-sub">Abu-abu · Model NR-KE01</p>
+  <div class="g-state">Garansi aktif sampai 14 Desember 2031. Ajukan klaim jika produk bermasalah.</div>
+  <dl class="g-dl">
+    <dt>Kode garansi</dt><dd class="mono">REX17A9K2M4Q</dd>
+    <dt>Tanggal beli</dt><dd>14 Des 2026</dd>
+    <dt>Masa garansi</dt><dd>5 tahun</dd>
+    <dt>Berlaku sampai</dt><dd>14 Des 2031</dd>
+  </dl>
+  <a class="btn" href="#klaim">Ajukan klaim</a>
+  <div class="g-sec">
+    <div class="label"><span>Klaim produk ini</span></div>
+    <a class="g-row" href="#lacak"><span>Klaim #31<small>Diajukan 3 Mar 2027</small></span><span class="st go">Diperbaiki</span></a>
+  </div>
+  <div class="g-sec">
+    <div class="label"><span>Yang ditanggung</span></div>
+    <ul class="g-list"><li>Kerusakan rangka, mekanisme naik-turun dan roda</li><li>Perbaikan atau penggantian suku cadang tanpa biaya</li><li>Ongkos kirim gratis untuk klaim dalam 8 hari kerja setelah beli</li></ul>
+  </div>
+</section>
+
+<!-- 2b. same screen, waiting state -->
+<section id="detail-tunggu">
+  <a class="g-back" href="#beranda">← Garansi saya</a>
+  <div class="g-hero"><img src="https://images.unsplash.com/photo-1623177623442-979c1e42c255?w=960&h=720&fit=crop&q=70&auto=format" alt="Meja Elektrik Dual-Motor"></div>
+  <span class="st wait">Ditinjau</span>
+  <h2 class="g-h">Meja Elektrik Dual-Motor</h2>
+  <p class="g-sub">Kayu ek · Model NR-ME02</p>
+  <div class="g-state wait">Nota Anda sedang ditinjau. Kami konfirmasi dalam 1×24 jam lewat email.</div>
+  <dl class="g-dl">
+    <dt>Kode garansi</dt><dd class="mono">REX17B3T8W1Z</dd>
+    <dt>Didaftarkan</dt><dd>13 Des 2026</dd>
+    <dt>Masa garansi</dt><dd>5 tahun</dd>
+  </dl>
+  <a class="btn ghost" href="#beranda">Kembali ke garansi saya</a>
+</section>
+
+<!-- 3. Daftarkan garansi (Rexus /warranty/register) -->
+<section id="daftar">
+  <a class="g-back" href="#beranda">← Garansi saya</a>
+  <h2 class="g-h">Daftarkan garansi</h2>
+  <p class="g-sub">Aktifkan garansi dengan foto nota pembelian.</p>
+  <div class="g-steps"><span class="done">1 · Kode produk</span><span class="now">2 · Bukti beli</span></div>
+  <form id="f-daftar" novalidate>
+    <div class="g-card g-mini">
+      <img src="https://images.unsplash.com/photo-1612372606404-0ab33e7187ee?w=120&h=120&fit=crop&q=70&auto=format" alt="">
+      <div><b>Kursi Eksekutif Kulit</b><span>REX17C6P0L5N · garansi 5 tahun</span></div>
+    </div>
+    <div class="g-req"><b>Syarat foto nota</b><ul><li>Nama produk, tanggal dan nama toko terlihat</li><li>Tulisan terbaca, tidak buram</li><li>JPG, PNG atau PDF, maksimal 5 MB</li></ul></div>
+    <label class="g-drop" id="drop"><input type="file" accept="image/jpeg,image/png,application/pdf" id="nota"><span id="drop-t">Ketuk untuk unggah foto nota</span><small>JPG, PNG atau PDF · maks. 5 MB</small></label>
+    <button class="btn" type="submit" id="b-daftar" disabled style="margin-top:20px">Daftarkan garansi</button>
+  </form>
+</section>
+
+<!-- 4. Pendaftaran terkirim (Rexus success dialog, as a screen) -->
+<section id="terkirim">
+  <div class="g-done">
+    <div class="tick">✓</div>
+    <h2 class="g-h">Pendaftaran terkirim</h2>
+    <p class="g-sub">Tim kami meninjau nota Anda dan mengonfirmasi dalam 1×24 jam.</p>
+    <div class="g-num"><span class="label">Kode garansi</span><b>REX17C6P0L5N</b></div>
+    <a class="btn" href="#detail-tunggu">Lihat status garansi</a>
+    <a class="btn ghost" href="#beranda">Kembali ke garansi saya</a>
+  </div>
+</section>
+
+<!-- 5. Ajukan klaim (Rexus /warranty/claim) -->
+<section id="klaim">
+  <a class="g-back" href="#detail">← Detail garansi</a>
+  <h2 class="g-h">Ajukan klaim</h2>
+  <p class="g-sub">Ceritakan masalahnya. Klaim diproses dalam 2–3 hari kerja.</p>
+  <form id="f-klaim" novalidate>
+    <div class="g-card g-mini">
+      <img src="https://images.unsplash.com/photo-1688578735427-994ecdea3ea4?w=120&h=120&fit=crop&q=70&auto=format" alt="">
+      <div><b>Kursi Ergonomis Mesh</b><span>REX17A9K2M4Q</span></div>
+    </div>
+    <div class="g-free"><b>Ongkos kirim gratis</b>Produk dibeli kurang dari 8 hari kerja, ongkir ditanggung Nera.</div>
+
+    <h3 class="g-h3">Masalahnya</h3>
+    <label class="g-f"><span>Deskripsi masalah <b>*</b></span><textarea placeholder="Contoh: sandaran tidak bisa dikunci di posisi tegak sejak minggu lalu."></textarea></label>
+    <div class="g-f"><span>Foto atau video</span></div>
+    <div class="g-thumbs">
+      <img src="https://images.unsplash.com/photo-1688578735352-9a6f2ac3b70a?w=200&h=200&fit=crop&q=70&auto=format" alt="Foto 1">
+      <label aria-label="Tambah foto">+<input type="file" accept="image/*,video/*,application/pdf" multiple></label>
+    </div>
+    <p class="g-hint" style="margin-top:0">Foto maks. 5 MB, video atau dokumen maks. 10 MB.</p>
+
+    <h3 class="g-h3">Kontak</h3>
+    <label class="g-f"><span>Nama lengkap <b>*</b></span><input value="Andi Wijaya" autocomplete="name"></label>
+    <label class="g-f"><span>Email <b>*</b></span><input type="email" value="andi@contoh.id" autocomplete="email"></label>
+    <label class="g-f"><span>Nomor telepon</span><input type="tel" placeholder="08xx" autocomplete="tel"></label>
+
+    <h3 class="g-h3">Pengiriman produk <b style="color:var(--warn);font-weight:400">*</b></h3>
+    <div class="g-pick">
+      <label><input type="radio" name="via" id="via-kurir" checked><span>Kirim ke service center<small>Dijemput kurir di rumah, atau antar ke agen kurir</small></span></label>
+      <label><input type="radio" name="via" id="via-drop"><span>Antar ke drop point<small>Bawa sendiri ke titik terdekat</small></span></label>
+    </div>
+    <div class="g-via kurir">
+      <label class="g-f"><span>Kota / kecamatan <b>*</b></span><input placeholder="Cari kota, kecamatan, kelurahan" value="Kebayoran Baru, Jakarta Selatan"></label>
+      <label class="g-f"><span>Alamat lengkap <b>*</b></span><input placeholder="Nama jalan, nomor rumah" value="Jl. Wijaya I No. 12"></label>
+      <label class="g-f"><span>Cara kirim <b>*</b></span><select><option>Dijemput di rumah</option><option selected>Antar ke agen kurir</option></select></label>
+      <label class="g-f"><span>Layanan kurir <b>*</b></span><select><option>JNE Reguler · 2–3 hari</option><option>SiCepat REG · 1–2 hari</option><option>Anteraja Reguler · 2–3 hari</option></select></label>
+      <p class="g-hint">Ongkir gratis untuk klaim ini. Tanpa pembayaran.</p>
+    </div>
+    <div class="g-via drop">
+      <label class="g-f"><span>Drop point <b>*</b></span><select><option>Showroom Nera, Pondok Indah Mall 2 · 3,1 km</option><option>Kantor Rexus, Mangga Dua Mall · 14,8 km</option></select></label>
+      <label class="g-f"><span>Catatan (opsional)</span><textarea style="min-height:80px" placeholder="Misal: datang Sabtu siang"></textarea></label>
+    </div>
+    <button class="btn" type="submit" style="margin-top:10px">Kirim klaim</button>
+  </form>
+</section>
+
+<!-- 6. Lacak klaim (Rexus /warranty/claim/:id) -->
+<section id="lacak">
+  <a class="g-back" href="#detail">← Detail garansi</a>
+  <div class="g-claim-head">
+    <span class="label">Klaim #31 · Kursi Ergonomis Mesh</span>
+    <h2>Sedang diperbaiki</h2>
+    <span class="st">Diperbaiki</span>
+    <div class="g-track"><span class="done"></span><span class="done"></span><span class="done"></span><span></span><span></span></div>
+    <div class="g-track-l"><span>Diajukan</span><span>Diterima</span><span>Diperbaiki</span><span>Dikirim</span><span>Selesai</span></div>
+  </div>
+
+  <h3 class="g-h3">Riwayat</h3>
+  <ol class="g-tl">
+    <li>Masuk perbaikan<small>Teknisi mengganti tuas pengunci sandaran · 8 Mar 2027, 10.12</small></li>
+    <li>Diterima service center<small>6 Mar 2027, 14.40</small></li>
+    <li>Dikirim ke service center<small>JNE · resi JNE0123456789 · 4 Mar 2027</small></li>
+    <li>Klaim diajukan<small>3 Mar 2027, 19.05</small></li>
+  </ol>
+
+  <h3 class="g-h3">Pengiriman</h3>
+  <div class="g-row" style="border-top:1px solid var(--line)"><span>Resi ke service center<small>JNE0123456789</small></span><a class="link-btn" href="#lacak">Lacak</a></div>
+  <div class="g-row"><span>Ongkos kirim<small>Pembelian kurang dari 8 hari kerja</small></span><span class="st ok">Gratis</span></div>
+
+  <h3 class="g-h3">Masalah yang dilaporkan</h3>
+  <p style="font-size:14px">Sandaran tidak bisa dikunci di posisi tegak sejak minggu lalu.</p>
+  <div class="g-thumbs">
+    <img src="https://images.unsplash.com/photo-1688578735352-9a6f2ac3b70a?w=200&h=200&fit=crop&q=70&auto=format" alt="Foto 1">
+    <img src="https://images.unsplash.com/photo-1688578735122-f37256f1b8b0?w=200&h=200&fit=crop&q=70&auto=format" alt="Foto 2">
+    <label aria-label="Tambah foto">+<input type="file" accept="image/*,video/*,application/pdf" multiple></label>
+  </div>
+
+  <h3 class="g-h3">Garansi</h3>
+  <dl class="g-dl"><dt>Kode garansi</dt><dd class="mono">REX17A9K2M4Q</dd><dt>Berlaku sampai</dt><dd>14 Des 2031</dd></dl>
+</section>
+
+<!-- 7. Klaim saya (tab) -->
+<section id="klaim-saya">
+  <p class="label">Klaim saya</p>
+  <h2 class="g-h">Klaim</h2>
+  <p class="g-sub">Semua klaim garansi Anda, terbaru di atas.</p>
+  <a class="g-row" href="#lacak" style="border-top:1px solid var(--line)"><span>Kursi Ergonomis Mesh<small>Klaim #31 · 3 Mar 2027</small></span><span class="st go">Diperbaiki</span></a>
+  <a class="g-row" href="#lacak"><span>Kursi Rapat Krom<small>Klaim #18 · 9 Jan 2027</small></span><span class="st ok">Selesai</span></a>
+  <p class="g-note">Untuk tim: tab ini butuh daftar semua klaim milik pelanggan. Rexus hanya menampilkan klaim per garansi; cek apakah endpoint-nya sudah ada.</p>
+</section>
+
+<!-- 8. Akun (tab) -->
+<section id="akun">
+  <p class="label">Akun</p>
+  <h2 class="g-h">Andi Wijaya</h2>
+  <p class="g-sub">andi@contoh.id · 0812 3456 7890</p>
+  <h3 class="g-h3">Bantuan</h3>
+  <a class="g-row" href="https://wa.me/6282211008668" style="border-top:1px solid var(--line)"><span>WhatsApp layanan pelanggan<small>Setiap hari, 09.00–18.00</small></span><span>→</span></a>
+  <a class="g-row" href="../contact.html"><span>Showroom Nera<small>Pondok Indah Mall 2, Jakarta Selatan</small></span><span>→</span></a>
+  <a class="g-row" href="../index.html"><span>Belanja di nera.id<small>Kembali ke toko</small></span><span>→</span></a>
+  <button class="btn ghost" type="button" style="margin-top:24px">Keluar</button>
+</section>
+</main>
+
+<nav class="g-tabs" aria-label="Menu utama">
+  <a href="#beranda" data-tab="beranda detail detail-tunggu daftar terkirim"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Garansi</a>
+  <a href="#klaim-saya" data-tab="klaim-saya klaim lacak"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Klaim</a>
+  <a href="#akun" data-tab="akun"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Akun</a>
+</nav>
+
+<script>
+// ponytail: hash router for a design prototype; the real screens are the SmartSeller storefront routes.
+const show = () => {
+  const id = document.getElementById(location.hash.slice(1)) ? location.hash.slice(1) : "beranda";
+  document.querySelectorAll("main > section").forEach((s) => s.classList.toggle("on", s.id === id));
+  document.querySelectorAll(".g-tabs a").forEach((a) => a.classList.toggle("on", a.dataset.tab.split(" ").includes(id)));
+  scrollTo(0, 0);
+};
+addEventListener("hashchange", show); show();
+const go = (h) => (location.hash = h);
+document.getElementById("f-cek").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const empty = !e.target.kode.value.trim();
+  document.getElementById("e-cek").classList.toggle("on", empty);
+  if (!empty) go("detail");
+});
+const nota = document.getElementById("nota");
+nota.addEventListener("change", () => {
+  const f = nota.files[0];
+  document.getElementById("drop").classList.toggle("has", !!f);
+  document.getElementById("drop-t").textContent = f ? `✓ ${f.name}` : "Ketuk untuk unggah foto nota";
+  document.getElementById("b-daftar").disabled = !f;
+});
+document.getElementById("f-daftar").addEventListener("submit", (e) => { e.preventDefault(); go("terkirim"); });
+document.getElementById("f-klaim").addEventListener("submit", (e) => { e.preventDefault(); go("lacak"); });
+</script>
+</body>
+</html>
