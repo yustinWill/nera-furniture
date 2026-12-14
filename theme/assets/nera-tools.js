@@ -160,7 +160,7 @@ function planner(root, opts = {}) {
           <dl class="pl-stats pl-area"></dl></div>
         <div class="pills">${SHAPES.map(([n], i) => `<button type="button" class="pill" data-shape="${i}">${n}</button>`).join("")}<button type="button" class="pill" data-shape="col">+ Kolom / area tertutup</button></div>
       </fieldset>
-      <div class="pl-stage"><svg class="pl-svg" role="group" aria-label="Denah ruangan, tampak atas"></svg>
+      <div class="pl-stage"><svg class="pl-svg" role="group" aria-label="Denah ruangan, tampak atas"></svg><ol class="pl-nums"></ol>
         <div class="pl-pop" hidden></div>
         <div class="pl-help"><span>Seret untuk memindahkan · ketuk untuk opsi</span><span class="pl-key"><i class="k-cut"></i>Bukan lantai</span><span class="pl-key"><i class="k-zone"></i>Saran ruang gerak</span></div><button type="button" class="pl-big link-btn">Perbesar denah</button></div>
       <div class="verdict pl-verdict" role="status" aria-live="polite"></div>
@@ -250,13 +250,15 @@ function planner(root, opts = {}) {
     s += `<text transform="translate(${-fs * 0.9} ${D / 2}) rotate(-90)" font-size="${fs}" text-anchor="middle">${D} cm</text>`;
     s += `<path class="pl-scale" d="M0 ${D + fs * 1.6}h100"/><text x="106" y="${D + fs * 1.95}" font-size="${fs * 0.8}">1 m</text>`;
     pl.items.forEach((it) => { const z = zone(it); if (z) s += `<rect class="pl-zone${warn.has(it.uid) ? " warn" : ""}" x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}"/>`; });
+    const kinds = [...new Set(pl.items.map((o) => o.h))]; // phones: names do not fit, so one number per product, named in .pl-nums
     pl.items.forEach((it) => {
       const p = byH(it.h), f = foot(it);
       s += `<g class="pl-item ${p.type}${bad.has(it.uid) ? " bad" : ""}${sel === it.uid ? " sel" : ""}${fresh?.uid === it.uid && performance.now() - fresh.t < 1400 ? `" style="--t:${fresh.t - performance.now()}ms` : ""}" data-uid="${it.uid}" tabindex="0" role="button" aria-haspopup="dialog"
         aria-label="${esc(tag(it))}, ${esc(p.name)}, posisi ${it.x}, ${it.y} cm${it.r ? `, diputar ${it.r * 90}°` : ""}" transform="translate(${f.x} ${f.y})"${it.c ? ` style="--c:${it.c}"` : ""}>
-        <rect class="body" width="${f.w}" height="${f.h}"/>${boxLabel(tag(it), f, fs * 0.7)}</g>`;
+        <rect class="body" width="${f.w}" height="${f.h}"/>${boxLabel(tag(it), f, fs * 0.7)}<text class="pl-no" font-size="${Math.min(f.w * 0.9, f.h * 0.6)}" x="${f.w / 2}" y="${f.h / 2 + Math.min(f.w * 0.9, f.h * 0.6) * 0.35}" text-anchor="middle">${kinds.indexOf(it.h) + 1}</text></g>`;
     });
     svg.innerHTML = s;
+    $(".pl-nums", root).innerHTML = kinds.map((h, i) => `<li><b>${i + 1}</b>${esc(byH(h).name)} × ${count(h)}</li>`).join("");
 
     const shown = ALL().filter((p) => floorItem(p) && (!cartMode || count(p.h) < cartQty(p.h)));
     $(".pl-listwrap", root).hidden = cartMode && !shown.length;

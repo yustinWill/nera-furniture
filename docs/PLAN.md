@@ -560,3 +560,7 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
 - v0.6z90: Mobile Lighthouse run (numbers in §5). Demo layout shift fixed: home cover text is in the HTML (app.js
   wrote it after first paint, CLS 0.385); collection + room heroes reserve their exact box while empty (CLS 0.88:
   the page below dropped by the hero's height). Reserved = filled height checked at 375 / 820 / 1280 px.
+- v0.6z91: Plan on phones (cart panel + planner page, ≤900 px): names were hidden there (they render at 2.7–4.8 px)
+  and the boxes were left unlabelled. Each box now shows its product's number (14–19 px, sized to fit the box) with
+  a list under the plan: "1 Meja Elektrik Dual-Motor × 4". Selected box and the full-screen view keep names; desktop
+  unchanged. Closes the v0.6r open item. Ceiling: a visitor's own box names show only when selected on phones.
