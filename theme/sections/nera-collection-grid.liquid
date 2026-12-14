@@ -4,7 +4,7 @@
 {%- endcomment -%}
 {%- paginate collection.products by section.settings.per_page -%}
 <div class="wrap" id="produk">
-  <form class="shop-bar" id="ff" action="{{ collection.url }}">
+  <form class="shop-bar" id="ff" toolname="filter_products" tooldescription="Filter and sort the products in this collection." toolautosubmit action="{{ collection.url }}">
     <div class="shop-tools">
       <span class="muted">{{ collection.products_count }} produk</span>
       {%- if collection.filters.size > 0 -%}
@@ -21,7 +21,7 @@
       {%- endif -%}
       {%- if section.settings.show_sort -%}
         <label class="sort tool"><span class="muted">Urutkan:</span>
-          <select name="sort_by" data-autosubmit>
+          <select name="sort_by" data-autosubmit toolparamdescription="Sort order (Shopify sort_by value)">
             {%- for o in collection.sort_options %}<option value="{{ o.value }}"{% if o.value == collection.sort_by %} selected{% endif %}>{{ o.name }}</option>{% endfor -%}
           </select></label>
       {%- endif -%}
@@ -34,16 +34,16 @@
             {%- case f.type -%}
               {%- when 'price_range' -%}
                 <div class="row">
-                  <label class="field"><span>Dari (Rp)</span><input type="number" name="{{ f.min_value.param_name }}" value="{% if f.min_value.value %}{{ f.min_value.value | divided_by: 100 }}{% endif %}" min="0" inputmode="numeric"></label>
-                  <label class="field"><span>Sampai (Rp)</span><input type="number" name="{{ f.max_value.param_name }}" value="{% if f.max_value.value %}{{ f.max_value.value | divided_by: 100 }}{% endif %}" min="0" inputmode="numeric"></label>
+                  <label class="field"><span>Dari (Rp)</span><input type="number" name="{{ f.min_value.param_name }}" toolparamdescription="Minimum price in rupiah" value="{% if f.min_value.value %}{{ f.min_value.value | divided_by: 100 }}{% endif %}" min="0" inputmode="numeric"></label>
+                  <label class="field"><span>Sampai (Rp)</span><input type="number" name="{{ f.max_value.param_name }}" toolparamdescription="Maximum price in rupiah" value="{% if f.max_value.value %}{{ f.max_value.value | divided_by: 100 }}{% endif %}" min="0" inputmode="numeric"></label>
                 </div>
               {%- when 'boolean' -%}
                 {%- for v in f.values -%}
-                  {%- if v.value == 'true' %}<label class="opt"><input type="checkbox" name="{{ v.param_name }}" value="{{ v.value }}"{% if v.active %} checked{% endif %}> {{ f.label | escape }} ({{ v.count }})</label>{% endif -%}
+                  {%- if v.value == 'true' %}<label class="opt"><input type="checkbox" name="{{ v.param_name }}" toolparamdescription="{{ f.label | escape }}: {{ v.label | escape }}" value="{{ v.value }}"{% if v.active %} checked{% endif %}> {{ f.label | escape }} ({{ v.count }})</label>{% endif -%}
                 {%- endfor -%}
               {%- else -%}
                 {%- for v in f.values -%}
-                  <label class="opt"><input type="checkbox" name="{{ v.param_name }}" value="{{ v.value }}"{% if v.active %} checked{% endif %}{% if v.count == 0 and v.active == false %} disabled{% endif %}> {{ v.label | escape }} ({{ v.count }})</label>
+                  <label class="opt"><input type="checkbox" name="{{ v.param_name }}" toolparamdescription="{{ f.label | escape }}: {{ v.label | escape }}" value="{{ v.value }}"{% if v.active %} checked{% endif %}{% if v.count == 0 and v.active == false %} disabled{% endif %}> {{ v.label | escape }} ({{ v.count }})</label>
                 {%- endfor -%}
             {%- endcase -%}
           </fieldset>

@@ -1138,11 +1138,12 @@ body:has(:is(input, textarea, select):focus) .to-top { display: none; }
 /* Rekomendasi Produk: home band, buy-box link. Colours inherit, so the band reads on the dark default band and the light okamura one */
 .reco-band h2 { font-size: clamp(30px, 3.6vw, 48px); margin: 10px 0 16px; }
 .reco-band p { max-width: 46ch; opacity: .8; }
+.reco-band p.label { opacity: 1; } /* grey label: faded it fails contrast (3.4:1) */
 .reco-go { display: flex; align-items: center; gap: 16px; margin-top: 28px; opacity: 1 !important; }
 .reco-go span { font-size: 13px; opacity: .7; }
 .reco-steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
 .reco-steps li { display: flex; gap: 20px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent); font: 20px var(--serif); }
-.reco-steps li span { font: 12px var(--sans); letter-spacing: .12em; opacity: .55; }
+.reco-steps li span { font: 12px var(--sans); letter-spacing: .12em; color: var(--muted); }
 .reco-link { display: block; margin-top: 14px; font-size: 13px; color: var(--muted); text-decoration: none; }
 .reco-link b { font-weight: 500; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .reco-link b::after { content: " →"; }
@@ -1196,3 +1197,5 @@ body:has(:is(input, textarea, select):focus) .to-top { display: none; }
   [data-page="planner"] .pl-stage.big .pl-nums { display: none; }
   .pl-nums b { display: inline-grid; place-items: center; min-width: 22px; height: 22px; margin-right: 10px; border: 1px solid var(--ink); font-size: 12px; font-weight: 600; }
 }
+/* footer phone/email links: 3 px each side makes the tap target 24 px tall without moving the text */
+footer.site p a { padding-block: 3px; }

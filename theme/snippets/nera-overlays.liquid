@@ -16,7 +16,7 @@
 </section>
 <div class="search-panel" id="drawer-search" hidden role="dialog" aria-label="{{ 'general.search.title' | t }}">
   <div class="wrap">
-    <form id="q-form" role="search" action="{{ routes.search_url }}"><input type="search" id="q" name="q" placeholder="Cari kursi, meja…" autocomplete="off" aria-label="{{ 'general.search.title' | t }}"><input type="hidden" name="type" value="product"><button type="button" class="icon" data-close aria-label="Tutup">✕</button></form>
+    <form id="q-form" role="search" toolname="search_products" tooldescription="Search the Nera office furniture catalogue (chairs, desks, storage, lamps) and open the results." toolautosubmit action="{{ routes.search_url }}"><input type="search" id="q" name="q" toolparamdescription="Search words in Indonesian or English, e.g. kursi ergonomis, meja rapat" placeholder="Cari kursi, meja…" autocomplete="off" aria-label="{{ 'general.search.title' | t }}"><input type="hidden" name="type" value="product"><button type="button" class="icon" data-close aria-label="Tutup">✕</button></form>
     <div id="q-results"></div>
   </div>
 </div>

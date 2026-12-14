@@ -58,7 +58,7 @@
       <details class="acc"><summary>Cek status klaim</summary><div>Masuk ke <a href="https://app.rexus.id/warranty">app.rexus.id/warranty</a>, lalu buka <b>My Warranties</b>.</div></details>
     </div>
     <div>
-      <form id="warranty" class="form">
+      <form id="warranty" class="form" toolname="check_warranty" tooldescription="Look up a Nera product warranty by the code printed on the product label." toolautosubmit>
         <label class="field"><span>Kode garansi</span><input type="text" name="code" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="REX25XXXXXXXXXXXX" maxlength="40"></label>
         <button class="btn">Cek garansi</button>
       </form>
@@ -93,7 +93,7 @@
 </section>
 <div class="search-panel" id="drawer-search" hidden role="dialog" aria-label="Cari produk">
   <div class="wrap">
-    <form id="q-form" role="search"><input type="search" id="q" placeholder="Cari kursi, meja…" autocomplete="off" aria-label="Cari produk"><button type="button" class="icon" data-close aria-label="Tutup">✕</button></form>
+    <form id="q-form" role="search" toolname="search_products" tooldescription="Search the Nera office furniture catalogue (chairs, desks, storage, lamps) and open the results." toolautosubmit><input type="search" id="q" name="q" toolparamdescription="Search words in Indonesian or English, e.g. kursi ergonomis, meja rapat" placeholder="Cari kursi, meja…" autocomplete="off" aria-label="Cari produk"><button type="button" class="icon" data-close aria-label="Tutup">✕</button></form>
     <div id="q-results"></div>
   </div>
 </div>

@@ -215,7 +215,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 
 /* shop */
 .shop-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; margin: 8px 0 40px; }
-.cat-tabs { display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; }
+.cat-tabs { display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; border: 0; margin: 0; padding: 0; min-width: 0; } /* a fieldset (WebMCP reads the group description from it) */
 .cat-tabs label { position: relative; cursor: pointer; white-space: nowrap; }
 .cat-tabs input { position: absolute; opacity: 0; pointer-events: none; }
 .cat-tabs span { display: block; padding: 6px 0; color: var(--muted); border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
@@ -928,6 +928,7 @@ html:has(#lb[open]) { overflow: hidden; }
 @media (max-width: 760px) { :is(#k-hero, #rm-photo):empty { aspect-ratio: 4 / 5; } }
 /* home: #series is filled by app.js; one screen of reserved space keeps the band below it off-screen until then (CLS 0.188 → 0). The filled list is always taller (1236 px phone, 2160 px desktop). */
 #series:empty { min-height: 100vh; }
+#grid:empty { min-height: 100vh; } /* shop: same, the footer jumped 0.46 when app.js filled the grid */
 .rm-photo + .wrap .crumbs { margin-bottom: clamp(40px, 5vw, 72px); }
 @media (max-width: 760px) { .rm-photo img { aspect-ratio: 4 / 5; } }
 /* planner page: the sticky plan column (room fields + plan + help + verdict) fits the screen under the header.
@@ -1143,11 +1144,12 @@ body:has(:is(input, textarea, select):focus) .to-top { display: none; }
 /* Rekomendasi Produk: home band, buy-box link. Colours inherit, so the band reads on the dark default band and the light okamura one */
 .reco-band h2 { font-size: clamp(30px, 3.6vw, 48px); margin: 10px 0 16px; }
 .reco-band p { max-width: 46ch; opacity: .8; }
+.reco-band p.label { opacity: 1; } /* grey label: faded it fails contrast (3.4:1) */
 .reco-go { display: flex; align-items: center; gap: 16px; margin-top: 28px; opacity: 1 !important; }
 .reco-go span { font-size: 13px; opacity: .7; }
 .reco-steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
 .reco-steps li { display: flex; gap: 20px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent); font: 20px var(--serif); }
-.reco-steps li span { font: 12px var(--sans); letter-spacing: .12em; opacity: .55; }
+.reco-steps li span { font: 12px var(--sans); letter-spacing: .12em; color: var(--muted); }
 .reco-link { display: block; margin-top: 14px; font-size: 13px; color: var(--muted); text-decoration: none; }
 .reco-link b { font-weight: 500; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .reco-link b::after { content: " →"; }
@@ -1188,3 +1190,5 @@ body:has(:is(input, textarea, select):focus) .to-top { display: none; }
 
 /* ponytail: planner is out of scope (2026-12-14); hides every link to it, page and code stay. Delete this rule to bring it back. */
 a[href^="planner.html"] { display: none; }
+/* footer phone/email links: 3 px each side makes the tap target 24 px tall without moving the text */
+footer.site p a { padding-block: 3px; }

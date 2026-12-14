@@ -59,17 +59,17 @@
   <div class="head-row" id="title-row"><div><h1 id="title" style="font-size:clamp(36px,5vw,64px);margin:0">Semua produk</h1></div></div>
 
   <div class="shop-bar">
-    <div class="cat-tabs" role="radiogroup" aria-label="Kategori">
+    <fieldset class="cat-tabs" aria-label="Kategori" toolparamdescription="Product type">
       <label><input type="radio" name="type" value="" form="ff" checked><span>Semua</span></label>
       <label><input type="radio" name="type" value="kursi" form="ff"><span>Kursi</span></label>
       <label><input type="radio" name="type" value="meja" form="ff"><span>Meja</span></label>
       <label><input type="radio" name="type" value="penyimpanan" form="ff"><span>Penyimpanan</span></label>
       <label><input type="radio" name="type" value="aksesori" form="ff"><span>Aksesori</span></label>
-    </div>
+    </fieldset>
     <div class="shop-tools">
       <span class="muted" id="count">— produk</span>
       <button type="button" class="tool" data-open="filters"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2"/></svg>Filter<span id="fcount"></span></button>
-      <label class="sort tool"><span class="muted">Urutkan:</span><select id="sort"><option value="">Unggulan</option><option value="asc">Harga terendah</option><option value="desc">Harga tertinggi</option></select></label>
+      <label class="sort tool"><span class="muted">Urutkan:</span><select id="sort" aria-label="Urutkan" toolparamdescription="Sort order: empty = featured, asc = cheapest first, desc = most expensive first"><option value="">Unggulan</option><option value="asc">Harga terendah</option><option value="desc">Harga tertinggi</option></select></label>
     </div>
   </div>
   <div class="pills" id="active"></div>
@@ -78,8 +78,8 @@
   <aside class="drawer right" id="drawer-filters" hidden aria-label="Filter">
     <div class="drawer-head"><h3>Filter</h3><button type="button" class="icon" data-close aria-label="Tutup">✕</button></div>
     <div class="drawer-body">
-      <form id="ff" onsubmit="return false">
-        <fieldset><legend>Ruang</legend>
+      <form id="ff" onsubmit="return false" toolname="filter_products" tooldescription="Filter the Nera product list by room type and price range." toolautosubmit>
+        <fieldset toolparamdescription="Room the product is for"><legend>Ruang</legend>
           <label class="opt"><input type="radio" name="space" value="" checked> Semua ruang</label>
           <label class="opt"><input type="radio" name="space" value="workstation"> Area kerja</label>
           <label class="opt"><input type="radio" name="space" value="meeting"> Ruang rapat</label>
@@ -89,7 +89,7 @@
         <fieldset><legend>Fitur</legend>
           <label class="opt"><input type="checkbox" name="adj" value="1"> Tinggi bisa diatur</label>
         </fieldset>
-        <fieldset><legend>Harga</legend>
+        <fieldset toolparamdescription="Price range"><legend>Harga</legend>
           <label class="opt"><input type="radio" name="price" value="" checked> Semua harga</label>
           <label class="opt"><input type="radio" name="price" value="lt2"> &lt; Rp 2 jt</label>
           <label class="opt"><input type="radio" name="price" value="mid"> Rp 2–10 jt</label>
@@ -128,7 +128,7 @@
 </section>
 <div class="search-panel" id="drawer-search" hidden role="dialog" aria-label="Cari produk">
   <div class="wrap">
-    <form id="q-form" role="search"><input type="search" id="q" placeholder="Cari kursi, meja…" autocomplete="off" aria-label="Cari produk"><button type="button" class="icon" data-close aria-label="Tutup">✕</button></form>
+    <form id="q-form" role="search" toolname="search_products" tooldescription="Search the Nera office furniture catalogue (chairs, desks, storage, lamps) and open the results." toolautosubmit><input type="search" id="q" name="q" toolparamdescription="Search words in Indonesian or English, e.g. kursi ergonomis, meja rapat" placeholder="Cari kursi, meja…" autocomplete="off" aria-label="Cari produk"><button type="button" class="icon" data-close aria-label="Tutup">✕</button></form>
     <div id="q-results"></div>
   </div>
 </div>

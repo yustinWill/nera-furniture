@@ -580,7 +580,7 @@ function finder(root) {
   form.addEventListener("input", draw);
   // a tap on an answer card moves on; arrow keys only change the answer (Lanjut / Enter moves on)
   form.addEventListener("pointerup", (e) => { const at = i; if (e.target.closest(".choice")) setTimeout(() => at === i && next(), 260); });
-  form.addEventListener("submit", (e) => { e.preventDefault(); next(); });
+  form.addEventListener("submit", (e) => { e.preventDefault(); if (e.agentInvoked) i = live().length - 1; next(); }); // WebMCP: an agent fills every answer at once
   $("#back").addEventListener("click", () => { i--; show(); });
   show();
   if (qs.get("go")) { i = live().length - 1; next(); }

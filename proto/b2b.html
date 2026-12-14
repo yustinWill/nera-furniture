@@ -80,7 +80,7 @@
         <div class="ci-text"><h2>Ceritakan ruang Anda.</h2><p>Tim Nera akan menghubungi Anda lewat WhatsApp.</p></div>
       </div>
       <div>
-        <form id="b2b" class="form" method="post" action="/contact#contact_form" novalidate>
+        <form id="b2b" class="form" toolname="request_business_quote" tooldescription="Prepare a consultation and quotation request for furnishing an office or project. The user reviews and sends it." method="post" action="/contact#contact_form" novalidate>
           <input type="hidden" name="form_type" value="contact"><input type="hidden" name="contact[tags]" value="b2b-konsultasi"><input type="hidden" name="contact[lampiran]">
           <div class="row">
             <label class="field"><span>Nama *</span><input type="text" name="contact[name]" required autocomplete="name"></label>
@@ -128,7 +128,7 @@
 </section>
 <div class="search-panel" id="drawer-search" hidden role="dialog" aria-label="Cari produk">
   <div class="wrap">
-    <form id="q-form" role="search"><input type="search" id="q" placeholder="Cari kursi, meja…" autocomplete="off" aria-label="Cari produk"><button type="button" class="icon" data-close aria-label="Tutup">✕</button></form>
+    <form id="q-form" role="search" toolname="search_products" tooldescription="Search the Nera office furniture catalogue (chairs, desks, storage, lamps) and open the results." toolautosubmit><input type="search" id="q" name="q" toolparamdescription="Search words in Indonesian or English, e.g. kursi ergonomis, meja rapat" placeholder="Cari kursi, meja…" autocomplete="off" aria-label="Cari produk"><button type="button" class="icon" data-close aria-label="Tutup">✕</button></form>
     <div id="q-results"></div>
   </div>
 </div>

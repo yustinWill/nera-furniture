@@ -63,7 +63,7 @@
         <h2 class="p-buyname" id="buy-name">{{ product.title | escape }}</h2>
         <p class="price" id="price">{% render 'nera-price', item: variant %}{% if variant.compare_at_price > variant.price %}<small>Hemat {{ variant.compare_at_price | minus: variant.price | money_without_trailing_zeros }}</small>{% endif %}</p>
 
-        {%- form 'product', product, id: 'buy-form', novalidate: 'novalidate' -%}
+        {%- form 'product', product, id: 'buy-form', novalidate: 'novalidate', toolname: 'add_to_cart', tooldescription: 'Add this product, in the chosen variant and quantity, to the cart.', toolautosubmit: '' -%}
           {%- unless product.has_only_default_variant -%}
             <div id="opts">
               {%- for option in product.options_with_values -%}

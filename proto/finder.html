@@ -51,12 +51,12 @@
 
 <main>
   <h1 class="sr-only">Rekomendasi Produk</h1>
-  <form id="finder" class="fx wrap" novalidate>
+  <form id="finder" class="fx wrap" novalidate toolname="recommend_products" tooldescription="Recommend a matching office chair and/or desk from what the user needs, their height in cm, daily sitting hours and screen setup." toolautosubmit>
     <div class="fx-q">
       <div class="fx-prog" aria-hidden="true"></div>
       <p class="fx-count" id="fx-count" aria-live="polite"></p>
 
-      <fieldset class="step" data-k="what">
+      <fieldset class="step" data-k="what" toolparamdescription="What the user needs">
         <legend class="q">Apa yang sedang Anda cari?</legend>
         <div class="choices fx-cards">
           <label class="choice"><input type="radio" name="what" value="set" checked><span><b>Set lengkap</b><small>Meja dan kursi yang serasi</small></span></label>
@@ -65,14 +65,14 @@
         </div>
       </fieldset>
 
-      <fieldset class="step" data-k="height">
+      <fieldset class="step" data-k="height" toolparamdescription="Body height in cm">
         <legend class="q">Berapa tinggi badan Anda?</legend>
         <output class="fx-h" id="fx-h" for="fx-range"></output>
-        <input class="fx-range" id="fx-range" type="range" name="height" min="140" max="205" step="1" value="170" aria-label="Tinggi badan dalam cm">
+        <input class="fx-range" id="fx-range" type="range" name="height" min="140" max="205" step="1" value="170" aria-label="Tinggi badan dalam cm" toolparamdescription="Body height in cm, 140 to 205">
         <p class="muted" id="fx-ergo"></p>
       </fieldset>
 
-      <fieldset class="step" data-k="hours" data-skip="chair">
+      <fieldset class="step" data-k="hours" data-skip="chair" toolparamdescription="Hours spent sitting per day">
         <legend class="q">Berapa lama Anda bekerja di meja setiap hari?</legend>
         <div class="choices fx-cards">
           <label class="choice"><input type="radio" name="hours" value="short"><span><b>Kurang dari 4 jam</b><small>Sesekali</small></span></label>
@@ -81,7 +81,7 @@
         </div>
       </fieldset>
 
-      <fieldset class="step" data-k="setup" data-skip="chair">
+      <fieldset class="step" data-k="setup" data-skip="chair" toolparamdescription="Screen setup">
         <legend class="q">Apa yang biasanya ada di meja Anda?</legend>
         <div class="choices fx-cards">
           <label class="choice"><input type="radio" name="setup" value="laptop"><span><b>Laptop</b><small>Meja ringkas sudah cukup</small></span></label>
@@ -90,7 +90,7 @@
         </div>
       </fieldset>
 
-      <fieldset class="step" data-k="style" data-skip="desk">
+      <fieldset class="step" data-k="style" data-skip="desk" toolparamdescription="Preferred chair style">
         <legend class="q">Kursi seperti apa yang Anda suka?</legend>
         <div class="choices fx-cards fx-photo" id="fx-style"></div>
       </fieldset>
@@ -129,7 +129,7 @@
 </section>
 <div class="search-panel" id="drawer-search" hidden role="dialog" aria-label="Cari produk">
   <div class="wrap">
-    <form id="q-form" role="search"><input type="search" id="q" placeholder="Cari kursi, meja…" autocomplete="off" aria-label="Cari produk"><button type="button" class="icon" data-close aria-label="Tutup">✕</button></form>
+    <form id="q-form" role="search" toolname="search_products" tooldescription="Search the Nera office furniture catalogue (chairs, desks, storage, lamps) and open the results." toolautosubmit><input type="search" id="q" name="q" toolparamdescription="Search words in Indonesian or English, e.g. kursi ergonomis, meja rapat" placeholder="Cari kursi, meja…" autocomplete="off" aria-label="Cari produk"><button type="button" class="icon" data-close aria-label="Tutup">✕</button></form>
     <div id="q-results"></div>
   </div>
 </div>

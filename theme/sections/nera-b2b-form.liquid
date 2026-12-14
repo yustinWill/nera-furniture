@@ -11,7 +11,7 @@
       <div class="ci-text"><h2>{{ section.settings.heading | escape }}</h2>{% if section.settings.text != blank %}<p>{{ section.settings.text | escape }}</p>{% endif %}</div>
     </div>
     <div>
-      {%- form 'contact', id: 'b2b', class: 'form', novalidate: 'novalidate' -%}
+      {%- form 'contact', id: 'b2b', class: 'form', novalidate: 'novalidate', toolname: 'request_business_quote', tooldescription: 'Prepare a consultation and quotation request for furnishing an office or project. The user reviews and sends it.' -%}
         {%- if form.posted_successfully? -%}
           <section class="done" tabindex="-1"><p class="label">Permintaan terkirim</p><h2>{{ section.settings.done_heading | escape }}</h2><p>{{ section.settings.done_text | escape }}</p></section>
         {%- else -%}

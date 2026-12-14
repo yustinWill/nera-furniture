@@ -12,7 +12,7 @@
       {%- endfor -%}
     </div>
     <div>
-      <form id="warranty" class="form" action="{{ section.settings.url }}" method="get" target="_blank" data-url="{{ section.settings.url }}">
+      <form id="warranty" class="form" toolname="check_warranty" tooldescription="Look up a Nera product warranty by the code printed on the product label." toolautosubmit action="{{ section.settings.url }}" method="get" target="_blank" data-url="{{ section.settings.url }}">
         <label class="field"><span>Kode garansi</span><input type="text" name="barcode" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="REX25XXXXXXXXXXXX" maxlength="40"></label>
         <button class="btn">Cek garansi</button>
       </form>

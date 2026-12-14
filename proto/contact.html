@@ -63,7 +63,7 @@
       </div>
       <div>
         <!-- Shopify: native {% form 'contact' %}; this JS only shows the thank-you state -->
-        <form id="kontak" class="form" method="post" action="/contact#contact_form">
+        <form id="kontak" class="form" toolname="contact_nera" tooldescription="Prepare a message to the Nera team. The user reviews and sends it." method="post" action="/contact#contact_form">
           <input type="hidden" name="form_type" value="contact"><input type="hidden" name="contact[tags]" value="kontak">
           <label class="field"><span>Nama *</span><input type="text" name="contact[name]" required autocomplete="name"></label>
           <label class="field"><span>Email *</span><input type="email" name="contact[email]" required autocomplete="email"></label>
@@ -116,7 +116,7 @@
 </section>
 <div class="search-panel" id="drawer-search" hidden role="dialog" aria-label="Cari produk">
   <div class="wrap">
-    <form id="q-form" role="search"><input type="search" id="q" placeholder="Cari kursi, meja…" autocomplete="off" aria-label="Cari produk"><button type="button" class="icon" data-close aria-label="Tutup">✕</button></form>
+    <form id="q-form" role="search" toolname="search_products" tooldescription="Search the Nera office furniture catalogue (chairs, desks, storage, lamps) and open the results." toolautosubmit><input type="search" id="q" name="q" toolparamdescription="Search words in Indonesian or English, e.g. kursi ergonomis, meja rapat" placeholder="Cari kursi, meja…" autocomplete="off" aria-label="Cari produk"><button type="button" class="icon" data-close aria-label="Tutup">✕</button></form>
     <div id="q-results"></div>
   </div>
 </div>

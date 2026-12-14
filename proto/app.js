@@ -539,7 +539,8 @@ const pages = {
       if (sort.value) u.set("sort", sort.value);
       history.replaceState(null, "", "shop.html" + (u.toString() ? "?" + u : ""));
     };
-    $("main").addEventListener("change", render); // tabs (form="ff"), drawer filters and sort; radios outside the form don't bubble to it
+    $("main").addEventListener("change", render);
+    f.addEventListener("submit", render); // WebMCP filter_products submits instead of changing fields one by one // tabs (form="ff"), drawer filters and sort; radios outside the form don't bubble to it
     $("main").addEventListener("click", (e) => {
       const rm = e.target.closest("[data-rm]")?.dataset.rm;
       if (rm === "q") q = "";
@@ -799,7 +800,7 @@ const pages = {
     form.addEventListener("input", draw);
     // a tap on an answer card moves on; arrow keys only change the answer (Lanjut / Enter moves on)
     form.addEventListener("pointerup", (e) => { const at = i; if (e.target.closest(".choice")) setTimeout(() => at === i && next(), 260); });
-    form.addEventListener("submit", (e) => { e.preventDefault(); next(); });
+    form.addEventListener("submit", (e) => { e.preventDefault(); if (e.agentInvoked) i = live().length - 1; next(); }); // WebMCP: an agent fills every answer at once
     $("#back").addEventListener("click", () => { i--; show(); });
     show();
     if (qs.get("go")) { i = live().length - 1; next(); }
