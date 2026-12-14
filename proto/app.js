@@ -465,7 +465,7 @@ const pages = {
     $("#rm-items").innerHTML = setItems(s).map(([h, q]) => { const p = byH(h); return `<li><a href="product.html?p=${h}">${pimg(p, 160, "64px")}<span>${p.name}<br><span class="muted small">${rp(p.price)} / unit</span></span></a><span class="muted">${q} ×</span><span>${rp(p.price * q)}</span></li>`; }).join("");
     $("#rm-total").textContent = rp(setTotal(s));
     $("#rm-buy").addEventListener("click", (e) => buySet(s, e.currentTarget));
-    $("#rm-more").innerHTML = [1, 2, 3].map((k) => SETS[(i + k) % SETS.length]).map((r) => `<a href="${roomUrl(r)}">${photo(r.photo, 900, 0.8, r.name, "(max-width: 760px) 100vw, 33vw")}<span>${r.name}</span></a>`).join("");
+    $("#rm-more").innerHTML = [1, 2, 3].map((k) => SETS[(i + k) % SETS.length]).map((r, k) => `<a href="${roomUrl(r)}">${photo(r.photo, 900, k === 2 ? 1 : 0.8, r.name, "(max-width: 760px) 100vw, 33vw")}<span>${r.name}</span></a>`).join("");
   },
 
   shop() {
@@ -867,7 +867,7 @@ const pages = {
     const n = Math.min(items.length, 4); // fewer products = wider cards on a computer, so a bigger photo
     $("#k-grid").style.setProperty("--n", n);
     $("#k-grid").innerHTML = items.map((p) => card(p, { w: n < 4 ? 1200 : 600, sizes: `(max-width: 760px) 50vw, ${Math.round(100 / n)}vw` })).join("");
-    $("#k-more").innerHTML = SERIES.filter((x) => x !== s).map((x) => { const p = byH(x.lead); return `<a href="collection.html?k=${x.slug}">${photo(pic(p, 2), 900, 0.8, x.name, "(max-width: 760px) 100vw, 33vw")}<span>${x.name}</span></a>`; }).join("");
+    $("#k-more").innerHTML = SERIES.filter((x) => x !== s).map((x, k) => { const p = byH(x.lead); return `<a href="collection.html?k=${x.slug}">${photo(pic(p, 2), 900, k === 2 ? 1 : 0.8, x.name, "(max-width: 760px) 100vw, 33vw")}<span>${x.name}</span></a>`; }).join("");
   },
 
   kontak() {

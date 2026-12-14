@@ -1096,7 +1096,7 @@ html:has(#lb[open]) { overflow: hidden; }
 @media (max-width: 760px) { .p-cue { display: none; } } /* phones: the corner scroll hint collides with wrapped hero text (room, collection); touch users scroll anyway */
 @media (max-width: 760px) { /* "Koleksi lainnya" / "Ruang lainnya": 2 columns, an odd last tile spans both */
   .rm-more { grid-template-columns: 1fr 1fr; gap: 8px; } .rm-more img { aspect-ratio: 3 / 4; } .rm-more span { left: 12px; bottom: 10px; font-size: 16px; }
-  .rm-more a:last-child:nth-child(odd) { grid-column: 1 / -1; } .rm-more a:last-child:nth-child(odd) img { aspect-ratio: 2 / 1; } }
+  .rm-more a:last-child:nth-child(odd) { grid-column: 1 / -1; } .rm-more a:last-child:nth-child(odd) img { aspect-ratio: 4 / 3; object-position: 50% 70%; } } /* the lone wide tile: taller and low, furniture sits low in the frame (2 / 1 showed a window strip) */
 @media (max-width: 760px) { .rm-gal:not([data-n="1"], [data-n="2"]) figure:last-child:nth-child(even) { grid-column: 1 / -1; } } /* phones: the first photo spans 2, so an even count leaves the last one alone; let it span too */
 /* product bar: cart icon beside "Beli" (the site header has scrolled away by then) */
 .pn-cart { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; background: none; color: inherit; cursor: pointer; }

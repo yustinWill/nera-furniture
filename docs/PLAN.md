@@ -564,3 +564,6 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
   and the boxes were left unlabelled. Each box now shows its product's number (14–19 px, sized to fit the box) with
   a list under the plan: "1 Meja Elektrik Dual-Motor × 4". Selected box and the full-screen view keep names; desktop
   unchanged. Closes the v0.6r open item. Ceiling: a visitor's own box names show only when selected on phones.
+- v0.6z92: "Koleksi lainnya" / "Ruang lainnya" on phones: the lone full-width tile was a 2:1 strip out of the middle
+  of a 4:5 crop (Arka showed a window and a lamp, Lobi a ceiling). Now 4:3, cropped low (object-position 50% 70%),
+  and the demo fetches that tile square: Arka shows the chair at the desk, Lobi the reception desk and sofa.
