@@ -136,7 +136,8 @@ Rules that keep it there:
 
 ### Prototype measurement (2026-12-10)
 - **Measured (home page, mobile viewport):** 5 requests on first view. Critical path **≈ 72 KB compressed** (HTML 2.4 KB + CSS 3.7 KB + hero 66 KB); JS 7.4 KB compressed and deferred. **CLS 0.** The LCP element is the hero image, as intended. All pages are free of horizontal scroll at 375 px.
-- **Not yet measured: Lighthouse.** Running Lighthouse here was blocked by this session's permission guard (it launches a local Chromium browser). The in-app browser's timings were not usable: its networking added about 600 ms per request, while `curl` against the same server answered in about 1 ms.
+- **Lighthouse, measured 2026-12-14** (PageSpeed Insights, mobile, Lighthouse 13.7, on the GitHub Pages demo): home 82 (LCP 1.2 s, CLS 0.385), collection 68 (LCP 3.4 s, CLS 0.88), product 92 (LCP 3.4 s, CLS 0.012); TBT 0 ms and SEO 100 on all three. Both problems are demo-only: the demo builds heroes in app.js, so the hero box starts empty (shift) and the hero photo is found only after app.js runs (late LCP). The theme renders hero text and `<img fetchpriority="high">` in Liquid. Demo CLS fixed in v0.6z90; re-measure after the push, then again on the Shopify dev theme (the number that counts).
+- **Earlier: Lighthouse not measured.** Running Lighthouse here was blocked by this session's permission guard (it launches a local Chromium browser). The in-app browser's timings were not usable: its networking added about 600 ms per request, while `curl` against the same server answered in about 1 ms.
 - **Model estimate (not a measurement):** on Lighthouse's slow-4G profile (150 ms RTT, 1.6 Mbps), 72 KB of critical path works out to an LCP of roughly 1.2–1.5 s. On Shopify, add the store's TTFB and Shopify's own scripts.
 - To get the real number, run Lighthouse locally (command in the hand-over). Then measure again on the **Shopify dev theme**, because that is the number that counts.
 - Placeholder images are deliberately heavier than tuned photos would be (noise JPEGs: 408 KB at 1600w, 66 KB at 800w).
@@ -556,3 +557,6 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
   21-22 → 46-48px tall, "lanjutkan saja" on Garansi 19 → 46px, every drawer ✕ 28×35 → 44×44. Lightbox caption sits
   above the arrows on phones (its "Lihat produk" link was 15px under the next button). Phone cards show "Tinggi bisa
   diatur" instead of the cut-off "Meja kerja · Tinggi bisa dia…" (demo card + theme nera-card).
+- v0.6z90: Mobile Lighthouse run (numbers in §5). Demo layout shift fixed: home cover text is in the HTML (app.js
+  wrote it after first paint, CLS 0.385); collection + room heroes reserve their exact box while empty (CLS 0.88:
+  the page below dropped by the hero's height). Reserved = filled height checked at 375 / 820 / 1280 px.

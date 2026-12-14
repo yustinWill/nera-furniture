@@ -917,6 +917,12 @@ html:has(#lb[open]) { overflow: hidden; }
 :is(.sb-hero, .rm-photo, .insp-hero) .series-tag { font-size: clamp(16px, 1.5vw, 19px); font-weight: 400; line-height: 1.55; max-width: 54ch; color: rgba(255,255,255,.86); }
 .sh-products:first-child, .crumbs + .sh-products { margin-top: 24px; }
 @media (max-width: 760px) { .sb #space-banner { aspect-ratio: 4 / 5; } }
+/* collection + room heroes are built by app.js: reserve the same box while empty, so the page below does not jump (CLS).
+   Demo only: the theme renders these heroes in Liquid. */
+:is(#k-hero, #rm-photo):empty { aspect-ratio: 16 / 9; max-height: 92vh; background: #3b3732; }
+#rm-photo:empty { aspect-ratio: 2 / 1; max-height: 80vh; } /* same ratios as .rm-photo img */
+@media (max-width: 900px) { #rm-photo:empty { aspect-ratio: 4 / 3; } }
+@media (max-width: 760px) { :is(#k-hero, #rm-photo):empty { aspect-ratio: 4 / 5; } }
 .rm-photo + .wrap .crumbs { margin-bottom: clamp(40px, 5vw, 72px); }
 @media (max-width: 760px) { .rm-photo img { aspect-ratio: 4 / 5; } }
 /* planner page: the sticky plan column (room fields + plan + help + verdict) fits the screen under the header.
