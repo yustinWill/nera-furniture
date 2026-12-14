@@ -1,0 +1,18 @@
+{%- comment -%}
+  Hero photo. Phones (≤760px) get a portrait crop at the phone box ratio instead of the 2400px landscape file.
+  image, alt, ratio (phone box width / height, e.g. 0.8 = 4/5), widths (desktop srcset, default '800,1600,2400').
+  ponytail: Shopify crop is center; the image's focal point and CSS object-position are ignored on phones.
+  Switch to crop: 'region' from image.presentation.focal_point if a hero subject gets cut off.
+{%- endcomment -%}
+{%- assign pw = '400,600,800,1000' | split: ',' -%}
+{%- assign dw = widths | default: '800,1600,2400' -%}
+<picture>
+  <source media="(max-width: 760px)" sizes="100vw" srcset="
+    {%- for w in pw -%}
+      {%- assign wn = w | times: 1 -%}
+      {%- assign h = wn | times: 1.0 | divided_by: ratio | round -%}
+      {{ image | image_url: width: wn, height: h, crop: 'center' }} {{ wn }}w{% unless forloop.last %}, {% endunless %}
+    {%- endfor -%}
+  ">
+  {{ image | image_url: width: 2400 | image_tag: widths: dw, sizes: '100vw', fetchpriority: 'high', loading: 'eager', alt: alt }}
+</picture>

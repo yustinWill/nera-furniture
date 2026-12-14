@@ -12,7 +12,7 @@
   assign gal = m.gallery.value
 -%}
 <section class="series-row k-hero">
-  {%- if hero %}{{ hero | image_url: width: 2400 | image_tag: widths: '800,1600,2400', sizes: '(max-width: 760px) 300vw, 100vw', fetchpriority: 'high', loading: 'eager', alt: collection.title }}{% endif -%}
+  {%- if hero %}{% render 'nera-hero-img', image: hero, alt: collection.title, ratio: 0.8 %}{% endif -%}
   <span class="series-cap"><h1 class="series-name">{{ collection.title | upcase | escape }}</h1>
     {%- if tag != blank %}<span class="series-tag">{{ tag | escape }}</span>{% endif -%}
     <span class="series-meta"><span>{{ collection.products_count }} produk</span></span></span>

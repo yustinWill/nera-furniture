@@ -27,7 +27,7 @@
   assign add = ''
 -%}
 <figure class="rm-photo series-row k-hero" data-lb="room">
-  {%- if r.photo != blank %}{{ r.photo.value | image_url: width: 2400 | image_tag: widths: '800,1600,2400', sizes: '(max-width: 760px) 300vw, 100vw', fetchpriority: 'high', loading: 'eager', alt: r.name.value }}{% endif -%}
+  {%- if r.photo != blank %}{% render 'nera-hero-img', image: r.photo.value, alt: r.name.value, ratio: 0.8 %}{% endif -%}
   <figcaption class="series-cap"><h1>{{ r.name.value | escape }}</h1>{% if r.story != blank %}<span class="series-tag">{{ r.story.value | escape }}</span>{% endif %}</figcaption>
   <a class="p-cue" href="#isi">Lihat isi ruangan</a>
 </figure>
