@@ -5,7 +5,7 @@
     {%- assign l = c.metafields.custom.lead_product.value | default: c.products.first -%}
     {%- assign im = c.image | default: l.images[2] | default: l.featured_image -%}
     <a class="series-row" href="{{ c.url }}">
-      {%- if im %}{{ im | image_url: width: 2400 | image_tag: widths: '800,1600,2400', sizes: '100vw', loading: 'lazy', alt: c.title }}{% endif -%}
+      {%- if im %}{{ im | image_url: width: 2400 | image_tag: widths: '800,1600,2400', sizes: '(max-width: 760px) 180vw, 100vw', loading: 'lazy', alt: c.title }}{% endif -%}
       <span class="series-cap"><span class="series-name">{{ c.title | upcase | escape }}</span>
         <span class="series-tag">{{ c.metafields.custom.tagline.value | default: l.metafields.custom.tagline.value | escape }}</span>
         <span class="series-meta"><span>{{ c.products_count }} produk</span></span></span>

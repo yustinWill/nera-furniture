@@ -530,3 +530,8 @@ Side finding: Fritz Hansen and Humanscale both run the promotion in a thin bar a
   says "Belum ada kursi mesh untuk tinggi ini" when the first pick IS mesh; it says "Pilihan lain: kursi kulit".
 - v0.6z83: Quote form phone pass: fine (17 px fields, autofill hints, errors, thank-you). The demo's Lampiran dropped the
   chosen colour and size ("2 × Meja Elektrik Dual-Motor"); it now reads "(Walnut / 160 × 80 cm)" like the theme already did.
+- v0.6z84: Home phone pass. Full-bleed photos were soft on phones: a wide photo cropped into a tall hero or a square card
+  was fetched for a screen-wide box (sizes 100vw), about 0.6–0.8 px per point. Phone size hints now ask for the crop:
+  heroes (max-width: 760px) 300vw, square rows and feature blocks 180vw, product story 180vw. Demo home hero 0.8 → 1.6 px/pt
+  (file 39 → ~100 KB); product hero file raised to 2000 px. Desktop picks unchanged. Theme: 8 image tags, the crop still
+  follows the image's Shopify focal point.

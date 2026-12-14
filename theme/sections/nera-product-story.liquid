@@ -11,7 +11,7 @@
     <div class="sc-model photos" id="sc-model">
       {%- for step in steps -%}
         {%- if step.image != blank -%}
-          {%- capture img %}{{ step.image.value | image_url: width: 1600 | image_tag: widths: '800,1200,1600', sizes: '(max-width: 700px) 100vw, 70vw', loading: 'lazy', alt: '' }}{% endcapture -%}
+          {%- capture img %}{{ step.image.value | image_url: width: 1600 | image_tag: widths: '800,1200,1600', sizes: '(max-width: 700px) 180vw, 70vw', loading: 'lazy', alt: '' }}{% endcapture -%}
           {%- if forloop.first %}{{ img | replace_first: '<img ', '<img class="on" ' }}{% else %}{{ img }}{% endif -%}
         {%- endif -%}
       {%- endfor -%}

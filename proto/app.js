@@ -432,14 +432,14 @@ const pages = {
     // Okamura style only: series rows (lifestyle photo | product on grey). Shopify: "series" section with blocks.
     // lifestyle photo | packshot + series name, both from the product's own media
     // series rows: one collection each, photo from its lead product; no prices here
-    $("#series").innerHTML = SERIES.slice(1).map((s) => { const p = byH(s.lead); return `<a class="series-row" href="collection.html?k=${s.slug}">${pimg(p, 2000, "100vw", pic(p, 2), 1.78, `Koleksi ${s.name}`)}
+    $("#series").innerHTML = SERIES.slice(1).map((s) => { const p = byH(s.lead); return `<a class="series-row" href="collection.html?k=${s.slug}">${pimg(p, 2000, BLEED_SQ, pic(p, 2), 1.78, `Koleksi ${s.name}`)}
       <span class="series-cap"><span class="series-name">${s.name.toUpperCase()}</span><span class="series-tag">${s.tag || p.tag}</span>
         <span class="series-meta"><span>${s.items.length} produk</span></span></span></a>`; }).join("");
   },
 
   projects() {
     const hero = SETS.find((s) => s.slug === "ruang-direksi");
-    $("#insp-hero").insertAdjacentHTML("afterbegin", photo(hero.photo, 2000, 1.78, hero.name, "100vw", true));
+    $("#insp-hero").insertAdjacentHTML("afterbegin", photo(hero.photo, 2000, 1.78, hero.name, BLEED, true));
     // gallery: one photo per room, filterable by room type; plans and prices are on each room's page
     const R = [0.8, 1.5, 1, 1.25, 0.8, 1.33];
     const tiles = SETS.map((s, i) => `<a class="m-tile" data-type="${s.type}" href="${roomUrl(s)}">${photo(s.photo, 900, R[i % R.length], s.name, "(max-width: 760px) 50vw, 33vw", i < 3)}<span class="m-cap">${s.name}</span></a>`);
@@ -451,14 +451,14 @@ const pages = {
       $$("[data-t]", e.currentTarget).forEach((x) => x.setAttribute("aria-pressed", x === b));
       $$(".m-tile").forEach((x) => (x.hidden = !!b.dataset.t && x.dataset.type !== b.dataset.t));
     });
-    $("#ruang-anda .ra-bg").innerHTML = photo("1577412647305-991150c7d163", 2000, 1.78, "", "100vw");
+    $("#ruang-anda .ra-bg").innerHTML = photo("1577412647305-991150c7d163", 2000, 1.78, "", BLEED);
   },
 
   room() {
     const i = Math.max(0, SETS.findIndex((s) => s.slug === qs.get("r"))), s = SETS[i];
     document.title = s.name + " — Nera";
     $("#rm-crumb").textContent = s.name;
-    $("#rm-photo").innerHTML = `${photo(s.photo, 2000, 2, s.name, "100vw", true)}
+    $("#rm-photo").innerHTML = `${photo(s.photo, 2000, 2, s.name, BLEED, true)}
       <figcaption class="series-cap"><h1>${s.name}</h1><span class="series-tag">${s.story}</span></figcaption><a class="p-cue" href="#isi">Lihat isi ruangan</a>`;
     $("#rm-gal").hidden = !s.gallery;
     $("#rm-gal").innerHTML = (s.gallery || []).map((id, k) => `<figure>${photo(id, k ? 900 : 1400, 1.333, s.name, k ? "(max-width: 760px) 50vw, 33vw" : "(max-width: 760px) 100vw, 66vw")}</figure>`).join("");
@@ -496,7 +496,7 @@ const pages = {
         // the rooms of this type first, topped up with the space's products in use; every photo opens its room or product
         const gal = [...SETS.filter((r) => r.type === s.space).map((r) => [roomUrl(r), r.photo, r.name]), ...PRODUCTS.filter((p) => p.spaces.includes(s.space)).map((p) => [`product.html?p=${p.h}`, pic(p, 2), p.name])];
         const [href, id, n] = gal[0];
-        $("#space-banner").innerHTML = `${photo(id, 2000, 1.78, n, "100vw", true)}
+        $("#space-banner").innerHTML = `${photo(id, 2000, 1.78, n, BLEED, true)}
           <span class="series-cap"><h1>${SPACES[s.space]}</h1><span class="series-tag">${SPACE_LINE[s.space]}</span>
           <span class="series-meta"><a class="link" href="${href}">${n} →</a></span></span><a class="p-cue" href="#sb-products">Lihat produk</a>`;
         $("#sb-products").textContent = `Produk untuk ${SPACES[s.space].toLowerCase()}`;
@@ -552,7 +552,7 @@ const pages = {
       if (body.scrollHeight <= body.clientHeight + 4) { d.classList.add("open"); more.hidden = true; } // short: no fade, no button
       more.onclick = () => { const open = d.classList.toggle("open"); more.textContent = open ? "Tutup" : "Baca selengkapnya"; more.setAttribute("aria-expanded", open); };
     }
-    Object.assign($("#p-hero-img"), { src: IMG(p.img, 1600, 1.777), srcset: srcset(p.img, 1600, 1.777), sizes: "100vw", width: 1600, height: 900, alt: p.name });
+    Object.assign($("#p-hero-img"), { src: IMG(p.img, 2000, 1.777), srcset: srcset(p.img, 2000, 1.777), sizes: BLEED, width: 2000, height: 1125, alt: p.name });
 
     $("#price").innerHTML = priceHTML(p) + (p.was > p.price ? `<small>Hemat ${rp(p.was - p.price)}</small>` : "");
     $("#pn-price").textContent = rp(p.price);
@@ -654,7 +654,7 @@ const pages = {
     ];
     const spare = p.imgs.slice(used); // never a photo the gallery already shows
     // a feature with no photo and nothing but the size (already in the Ukuran table) is left out
-    $("#fitur").innerHTML = feats.filter(Boolean).map(([, t, d, l, sizeOnly], k) => sizeOnly && !spare[k] ? "" : `<article class="feat${spare[k] ? "" : " no-img"}">${spare[k] ? pimg(p, 1600, "100vw", spare[k], 2.4, "") : ""}<div class="wrap feat-copy"><h2>${t}</h2><p>${d}</p>${l ? `<a class="link" href="${l[0]}">${l[1]}</a>` : ""}</div></article>`).join("");
+    $("#fitur").innerHTML = feats.filter(Boolean).map(([, t, d, l, sizeOnly], k) => sizeOnly && !spare[k] ? "" : `<article class="feat${spare[k] ? "" : " no-img"}">${spare[k] ? pimg(p, 1600, BLEED_SQ, spare[k], 2.4, "") : ""}<div class="wrap feat-copy"><h2>${t}</h2><p>${d}</p>${l ? `<a class="link" href="${l[0]}">${l[1]}</a>` : ""}</div></article>`).join("");
     $("#fitur").hidden = !$("#fitur .feat");
 
     // quantity stepper + volume hint
@@ -786,7 +786,7 @@ const pages = {
 
   b2b() {
     // showcase of room designs + one short consultation form. Shopify: {% form 'contact' %}, posts to the store email.
-    $("#bh-photo").innerHTML = photo(SETS.find((r) => r.slug === "ruang-direksi").photo, 2000, 1.78, "", "100vw", true);
+    $("#bh-photo").innerHTML = photo(SETS.find((r) => r.slug === "ruang-direksi").photo, 2000, 1.78, "", BLEED, true);
     $("#karya-grid").innerHTML = ["area-kerja-terbuka", "ruang-rapat-pimpinan", "lounge-kantor", "ruang-kerja-pribadi", "studio-kolaborasi", "lobi"]
       .map((k, i) => { const s = SETS.find((r) => r.slug === k); return `<a href="${roomUrl(s)}">${photo(s.photo, i ? 900 : 1600, i ? 1.25 : 1.2, s.name, i ? "(max-width: 760px) 100vw, 33vw" : "(max-width: 760px) 100vw, 66vw")}<span><b>${s.name}</b>${ROOMTYPE[s.type]}</span></a>`; }).join("");
 
@@ -850,7 +850,7 @@ const pages = {
     const s = SERIES.find((x) => x.slug === qs.get("k")) || SERIES[0], lead = byH(s.lead), items = s.items.map(byH);
     document.title = `Koleksi ${s.name} — Nera`;
     $("#k-crumb").textContent = s.name;
-    $("#k-hero").innerHTML = `${photo(pic(lead, 2), 2000, 1.78, `Koleksi ${s.name}`, "100vw", true)}
+    $("#k-hero").innerHTML = `${photo(pic(lead, 2), 2000, 1.78, `Koleksi ${s.name}`, BLEED, true)}
       <span class="series-cap"><h1 class="series-name">${s.name.toUpperCase()}</h1><span class="series-tag">${s.tag || lead.tag}</span><span class="series-meta"><span>${items.length} produk</span></span></span><a class="p-cue" href="#k-story">Lihat koleksi</a>`;
     $("#k-story").textContent = s.story;
     // gallery: the collection's own campaign photos (Shopify: a collection metafield, list of images) when it has them;
@@ -905,7 +905,7 @@ function showcase(p) {
   $('.p-links a[href="#tampilan-3d"]').textContent = p.model ? "3D" : "Cerita";
   $("#sc-steps").innerHTML = steps.map(([, h, t], i) => `<li${i ? "" : ' class="on"'}><h2>${h}</h2><p>${t}${i === last && p.model ? " Geser model untuk memutar." : ""}</p></li>`).join("");
   const stage = $("#sc-model");
-  if (!p.model) stage.innerHTML = steps.map(([i], k) => pimg(p, 1600, "(max-width: 700px) 100vw, 70vw", pic(p, i), 1.25, "").replace("<img ", `<img class="${k ? "" : "on"}" `)).join("");
+  if (!p.model) stage.innerHTML = steps.map(([i], k) => pimg(p, 1600, "(max-width: 700px) 180vw, 70vw", pic(p, i), 1.25, "").replace("<img ", `<img class="${k ? "" : "on"}" `)).join("");
   stage.classList.toggle("photos", !p.model);
   $("#sc-credit").textContent = p.model?.credit || "";
   $(".sc-meter").style.display = p.adj ? "" : "none";
@@ -1030,6 +1030,8 @@ const roomUrl = (s) => `room.html?r=${s.slug}`;
 const setPlan = (s) => ({ w: s.w, d: s.d, cuts: [], items: s.plan.map(([h, x, y, r = 0]) => ({ uid: rid(), h, x, y, r })) });
 const setItems = (s) => { const n = {}; s.plan.forEach(([h]) => (n[h] = (n[h] || 0) + 1)); (s.extra || []).forEach(([h, q]) => (n[h] = (n[h] || 0) + q)); return Object.entries(n); };
 const setTotal = (s) => setItems(s).reduce((a, [h, q]) => a + byH(h).price * q, 0);
+// full-bleed photos are cropped tall (heroes) or square on phones: the browser must fetch a wider file than the screen
+const BLEED = "(max-width: 760px) 300vw, 100vw", BLEED_SQ = "(max-width: 760px) 180vw, 100vw";
 const photo = (id, w, r, alt, sizes, eager) => `<img src="${IMG(id, w, r)}" srcset="${srcset(id, w, r)}" sizes="${sizes}" ${lq(id, w, r)} width="${w}" height="${Math.round(w / r)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" alt="${alt}">`;
 // add a whole set: cart first, then (if the visitor agrees) the set's own layout becomes the plan
 function buySet(s, btn) {

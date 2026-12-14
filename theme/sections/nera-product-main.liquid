@@ -16,7 +16,7 @@
 -%}
 <section class="p-hero">
   {%- if product.featured_media -%}
-    {{ product.featured_media | image_url: width: 2400 | image_tag: widths: '800,1200,1600,2400', sizes: '100vw', fetchpriority: 'high', loading: 'eager', alt: product.title }}
+    {{ product.featured_media | image_url: width: 2400 | image_tag: widths: '800,1200,1600,2400', sizes: '(max-width: 760px) 300vw, 100vw', fetchpriority: 'high', loading: 'eager', alt: product.title }}
   {%- endif -%}
   <div class="wrap p-hero-copy">
     <p class="label">{% render 'nera-kind-label', kind: kind %}</p>

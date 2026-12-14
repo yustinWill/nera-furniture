@@ -1,7 +1,7 @@
 {%- comment -%} Home hero (CONTENT-MODEL §4): image, heading, text, button. Empty heading/text/button = hidden. {%- endcomment -%}
 <section class="hero">
   {%- if section.settings.image -%}
-    {{ section.settings.image | image_url: width: 2400 | image_tag: widths: '800,1200,1600,2400', sizes: '100vw', fetchpriority: 'high', loading: 'eager', alt: section.settings.image.alt }}
+    {{ section.settings.image | image_url: width: 2400 | image_tag: widths: '800,1200,1600,2400', sizes: '(max-width: 760px) 300vw, 100vw', fetchpriority: 'high', loading: 'eager', alt: section.settings.image.alt }}
   {%- endif -%}
   <div class="wrap">
     {%- if section.settings.eyebrow != blank %}<p class="series-name" aria-hidden="true">{{ section.settings.eyebrow | upcase | escape }}</p>{% endif -%}
