@@ -16,11 +16,19 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/upload-pages-artifact@v3
         with:
           path: proto
       - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      # deploy-pages sometimes can't see the artifact uploaded a second earlier ("No artifacts named github-pages");
+      # a re-run a minute later has always worked, so wait and try once more. A second failure fails the job.
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - id: retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
