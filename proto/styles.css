@@ -926,6 +926,8 @@ html:has(#lb[open]) { overflow: hidden; }
 #rm-photo:empty { aspect-ratio: 2 / 1; max-height: 80vh; } /* same ratios as .rm-photo img */
 @media (max-width: 900px) { #rm-photo:empty { aspect-ratio: 4 / 3; } }
 @media (max-width: 760px) { :is(#k-hero, #rm-photo):empty { aspect-ratio: 4 / 5; } }
+/* home: #series is filled by app.js; one screen of reserved space keeps the band below it off-screen until then (CLS 0.188 → 0). The filled list is always taller (1236 px phone, 2160 px desktop). */
+#series:empty { min-height: 100vh; }
 .rm-photo + .wrap .crumbs { margin-bottom: clamp(40px, 5vw, 72px); }
 @media (max-width: 760px) { .rm-photo img { aspect-ratio: 4 / 5; } }
 /* planner page: the sticky plan column (room fields + plan + help + verdict) fits the screen under the header.
