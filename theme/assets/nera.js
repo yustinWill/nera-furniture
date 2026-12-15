@@ -324,19 +324,24 @@ function fit() {
 }
 
 // Product video (hero loop + film): plays MUTED while on screen; sound only when the visitor asks for it.
-// Reduced motion / data saver: the photo / poster stays until the visitor presses play. Mirrors proto/app.js.
-const calm = () => reduced() || navigator.connection?.saveData;
+// Nothing downloads before it is wanted: the hero loop waits for the page to finish loading, a film for the visitor to
+// stop at it, and posters are lazy images (no <video poster>). calm (reduced motion / data saver / 2G-3G): photo only.
+// Mirrors proto/app.js.
+const calm = () => reduced() || navigator.connection?.saveData || /2g|3g/.test(navigator.connection?.effectiveType);
+const afterLoad = (fn) => (document.readyState === "complete" ? fn() : addEventListener("load", fn, { once: true }));
 const ICO = { play: '<path d="M8 5v14l11-7z"/>', pause: '<path d="M9 5v14M15 5v14"/>',
   off: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m17 9.5 4 5m0-5-4 5"/>', on: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/>' };
 const svg = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
-// Runs a player ({ play, pause }) while el is half on screen. The button's pause holds until the visitor plays again;
-// scrolling away only pauses until it is back. Returns "make sure it plays".
+// Runs a player ({ play, pause }) while el is half on screen, starting only after it has stayed there 0.7 s (scrolling
+// past downloads nothing). The button's pause holds until the visitor plays again; scrolling away only pauses until it
+// is back. Returns "make sure it plays".
 function playable(el, pl, btn, name) {
   let held = calm(), on = false;
   const set = (run) => { on = run; run ? pl.play() : pl.pause(); btn.innerHTML = svg(run ? "pause" : "play"); btn.setAttribute("aria-label", `${run ? "Jeda" : "Putar"} ${name}`); };
   btn.hidden = false; set(false);
   btn.onclick = () => { held = on; set(!on); };
-  new IntersectionObserver(([e]) => held || set(e.isIntersecting), { threshold: .5 }).observe(el);
+  let t;
+  new IntersectionObserver(([e]) => { clearTimeout(t); if (!held) e.isIntersecting ? (t = setTimeout(set, 700, true)) : on && set(false); }, { threshold: .5 }).observe(el);
   return () => on || btn.click();
 }
 // YouTube without YouTube's look: the iframe is made on the first play, muted, no controls, no pointer events (CSS);
@@ -357,14 +362,11 @@ function youtube(id, box, name) {
   };
 }
 function video() {
-  const own = (v) => ((v.muted = true), (v.playsInline = true), { play: () => v.play().catch(() => {}), pause: () => v.pause(), mute: (m) => (v.muted = m) });
+  const own = (v) => ((v.muted = true), (v.playsInline = true), v.addEventListener("playing", () => v.classList.add("on"), { once: true }), // fades in over the photo / poster
+    { play: () => v.play().catch(() => {}), pause: () => v.pause(), mute: (m) => (v.muted = m) });
   const hv = $(".p-hero video");
   if (hv && calm()) hv.remove();
-  else if (hv) {
-    hv.setAttribute("aria-hidden", "true");
-    hv.addEventListener("playing", () => hv.classList.add("on"), { once: true }); // fades in over the photo
-    playable(hv, own(hv), $("#hero-play"), "video latar");
-  }
+  else if (hv) afterLoad(() => playable(hv, own(hv), $("#hero-play"), "video latar"));
   const fs = $("#film"); if (!fs) return;
   const pl = fs.dataset.yt ? youtube(fs.dataset.yt, fs, $("#name")?.textContent || "") : own($("video", fs));
   const run = playable(fs, pl, $("#film-play"), "film"), snd = $("#film-sound");

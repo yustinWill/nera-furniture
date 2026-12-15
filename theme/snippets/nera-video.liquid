@@ -1,0 +1,9 @@
+{%- comment -%}
+  Muted, looping <video> that downloads nothing until nera.js plays it: no poster, preload none.
+  Sources: HLS first (Safari, adaptive), then the largest MP4 up to 1080p for everything else.
+{%- endcomment -%}
+{%- assign mp4 = video.sources | where: 'mime_type', 'video/mp4' | sort: 'height' | reverse -%}
+<video muted loop playsinline preload="none" aria-hidden="true">
+  {%- for s in video.sources -%}{%- if s.format == 'm3u8' %}<source src="{{ s.url }}" type="{{ s.mime_type }}">{% endif -%}{%- endfor -%}
+  {%- for s in mp4 -%}{%- if s.height <= 1080 %}<source src="{{ s.url }}" type="video/mp4">{% break %}{% endif -%}{%- endfor -%}
+</video>

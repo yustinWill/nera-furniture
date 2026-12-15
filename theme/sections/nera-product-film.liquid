@@ -14,11 +14,9 @@
 {%- if film -%}
   {%- assign title = film.alt | default: product.metafields.custom.tagline.value -%}
   <section class="p-film" id="film" aria-label="Film produk" data-nav="Film"{% if film.media_type == 'external_video' %} data-yt="{{ film.external_id | escape }}"{% endif %}>
-    {%- if film.media_type == 'video' -%}
-      {{ film | video_tag: muted: true, loop: true, playsinline: true, preload: 'none', controls: false, image_size: '1600x' }}
-    {%- else -%}
-      {{ film.preview_image | image_url: width: 1600 | image_tag: loading: 'lazy', alt: '' }}
-    {%- endif -%}
+    {%- comment -%} the poster is a lazy image (a <video poster> downloads at page load); the video loads on first play {%- endcomment -%}
+    {{ film.preview_image | image_url: width: 1600 | image_tag: widths: '800,1200,1600', sizes: '100vw', loading: 'lazy', alt: '' }}
+    {%- if film.media_type == 'video' %}{% render 'nera-video', video: film %}{% endif -%}
     <div class="film-copy wrap">
       <div>
         <p class="label">Film

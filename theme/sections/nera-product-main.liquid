@@ -18,8 +18,9 @@
   {%- if product.featured_media -%}
     {% render 'nera-hero-img', image: product.featured_media, alt: product.title, ratio: 0.6, widths: '800,1200,1600,2400' %}
   {%- endif -%}
-  {%- comment -%} silent loop over the photo (custom.hero_video); nera.js video() plays it, or drops it for reduced motion {%- endcomment -%}
-  {%- if m.hero_video != blank -%}{{ m.hero_video.value | video_tag: muted: true, loop: true, playsinline: true, preload: 'none', controls: false }}{%- endif -%}
+  {%- comment -%} silent loop over the photo (custom.hero_video): nera.js video() starts it after page load, or drops it
+    for reduced motion. Written by hand, not video_tag: that adds a poster, a second download of the hero photo. {%- endcomment -%}
+  {%- if m.hero_video != blank %}{% render 'nera-video', video: m.hero_video.value %}{% endif -%}
   <div class="wrap p-hero-copy">
     <p class="label">{% render 'nera-kind-label', kind: kind %}</p>
     <h1 id="name">{{ product.title | escape }}</h1>

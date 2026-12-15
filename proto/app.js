@@ -641,15 +641,16 @@ const pages = {
     g.addEventListener("scroll", gCount, { passive: true }); gCount();
 
     // video (hero loop + film): plays MUTED while on screen; sound only when the visitor asks for it.
-    // Reduced motion / data saver (CALM): the photo stays until the visitor presses play.
-    const own = (v) => ({ play: () => v.play().catch(() => {}), pause: () => v.pause(), mute: (m) => (v.muted = m) });
-    if (p.video?.loop && !CALM) {
+    // Nothing downloads before it is wanted: the hero loop waits for the page to finish loading, a film for the visitor to
+    // stop at it (playable), and the film's poster is a lazy image. CALM (reduced motion / data saver / 2G-3G): photo only.
+    const own = (v) => (v.addEventListener("playing", () => v.classList.add("on"), { once: true }), // fades in over the photo / poster
+      { play: () => v.play().catch(() => {}), pause: () => v.pause(), mute: (m) => (v.muted = m) });
+    if (p.video?.loop && !CALM) afterLoad(() => {
       const v = Object.assign(document.createElement("video"), { src: p.video.loop, muted: true, loop: true, playsInline: true, preload: "none" });
       v.setAttribute("aria-hidden", "true");
-      v.addEventListener("playing", () => v.classList.add("on"), { once: true }); // fades in over the photo, whose crop is its first frame
-      $(".p-hero picture").after(v);
+      $(".p-hero picture").after(v); // the photo's crop is the loop's first frame
       playable(v, own(v), $("#hero-play"), "video latar");
-    }
+    });
     const film = p.video?.film, fs = $("#film");
     fs.hidden = !film;
     if (film) {
@@ -657,8 +658,9 @@ const pages = {
       $("#film-title").textContent = film.title || p.tag;
       const poster = film.poster ? IMG(film.poster, 1600, 1.777) : film.yt ? `https://i.ytimg.com/vi/${film.yt}/maxresdefault.jpg` : IMG(p.img, 1600, 1.777);
       let pl;
-      if (film.yt) { fs.insertAdjacentHTML("afterbegin", `<img src="${poster}" alt="" loading="lazy">`); pl = youtube(film.yt, fs, p.name); }
-      else { const v = Object.assign(document.createElement("video"), { src: film.src, poster, muted: true, loop: true, playsInline: true, preload: "none" }); fs.prepend(v); pl = own(v); }
+      fs.insertAdjacentHTML("afterbegin", `<img src="${poster}" alt="" loading="lazy">`); // not <video poster>: that downloads at page load
+      if (film.yt) pl = youtube(film.yt, fs, p.name);
+      else { const v = Object.assign(document.createElement("video"), { src: film.src, muted: true, loop: true, playsInline: true, preload: "none" }); fs.prepend(v); pl = own(v); }
       const run = playable(fs, pl, $("#film-play"), "film"), snd = $("#film-sound");
       let muted = true;
       const label = () => (snd.innerHTML = `${svg(muted ? "off" : "on")}<span>${muted ? "Nyalakan suara" : "Matikan suara"}</span>`);
@@ -946,18 +948,21 @@ const pages = {
    step copy and crossfades the product's own photos; a product with a 3D model shows the model instead,
    orbiting with the scroll. Height-adjustable products also count the height up. model-viewer = the library
    Shopify itself uses for 3D media; loaded only when the section is near, so it stays out of the first view. */
-const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData;
+const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData || /2g|3g/.test(navigator.connection?.effectiveType);
+const afterLoad = (fn) => (document.readyState === "complete" ? fn() : addEventListener("load", fn, { once: true }));
 const ICO = { play: '<path d="M8 5v14l11-7z"/>', pause: '<path d="M9 5v14M15 5v14"/>',
   off: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m17 9.5 4 5m0-5-4 5"/>', on: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/>' };
 const svg = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
-// Runs a player ({ play, pause }) while el is half on screen. The button's pause holds until the visitor plays again;
-// scrolling away only pauses until it is back. CALM (reduced motion / data saver) starts held. Returns "make sure it plays".
+// Runs a player ({ play, pause }) while el is half on screen, starting only after it has stayed there 0.7 s (scrolling
+// past downloads nothing). The button's pause holds until the visitor plays again; scrolling away only pauses until it
+// is back. CALM starts held. Returns "make sure it plays".
 function playable(el, pl, btn, name) {
   let held = CALM, on = false;
   const set = (run) => { on = run; run ? pl.play() : pl.pause(); btn.innerHTML = svg(run ? "pause" : "play"); btn.setAttribute("aria-label", `${run ? "Jeda" : "Putar"} ${name}`); };
   btn.hidden = false; set(false);
   btn.onclick = () => { held = on; set(!on); };
-  new IntersectionObserver(([e]) => held || set(e.isIntersecting), { threshold: .5 }).observe(el);
+  let t;
+  new IntersectionObserver(([e]) => { clearTimeout(t); if (!held) e.isIntersecting ? (t = setTimeout(set, 700, true)) : on && set(false); }, { threshold: .5 }).observe(el);
   return () => on || btn.click();
 }
 // YouTube without YouTube's look: the iframe is made on the first play (nothing loads before), muted, no controls,
