@@ -958,7 +958,7 @@ function showcase(p) {
     if (!customElements.get("model-viewer")) document.head.append(Object.assign(document.createElement("script"), { type: "module", src: "https://ajax.googleapis.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js" }));
     mv = document.createElement("model-viewer");
     say("Memuat model 3D…");
-    mv.addEventListener("progress", (e) => say(e.detail.totalProgress < 1 ? `Memuat model 3D… ${Math.round(e.detail.totalProgress * 100)}%` : ""));
+    mv.addEventListener("progress", (e) => say(e.detail.totalProgress >= 1 ? "" : e.detail.totalProgress >= .98 ? "Menyiapkan tampilan 3D…" : `Memuat model 3D… ${Math.round(e.detail.totalProgress * 100)}%`));
     mv.addEventListener("error", () => say("Model 3D gagal dimuat."));
     for (const [k, v] of Object.entries({ alt: `Model 3D ${p.name}`, "camera-controls": "", "disable-zoom": "", "touch-action": "pan-y", "interaction-prompt": "none",
       "shadow-intensity": "1", exposure: "1.1", "environment-image": "neutral", "camera-orbit": "-40deg 78deg auto", "field-of-view": "26deg" })) mv.setAttribute(k, v);
