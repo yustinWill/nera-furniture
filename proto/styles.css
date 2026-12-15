@@ -1198,3 +1198,14 @@ body:has(:is(input, textarea, select):focus) .to-top { display: none; }
 a[href^="planner.html"] { display: none; }
 /* footer phone/email links: 3 px each side makes the tap target 24 px tall without moving the text */
 footer.site p a { padding-block: 3px; }
+
+/* loading pill: a slow 3D model or photo says so; waits .3s so a fast load never flashes it */
+.load-pill { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 8px 14px; font-size: 12px; letter-spacing: .06em; color: #f1ece4; background: rgba(18,18,18,.62); border-radius: 999px; pointer-events: none; animation: load-in .2s .3s both; }
+.load-pill[hidden] { display: none; }
+.load-pill::before { content: ""; width: 12px; height: 12px; border: 1.5px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: load-spin .8s linear infinite; }
+@keyframes load-in { from { opacity: 0; } }
+@keyframes load-spin { to { rotate: 1turn; } }
+@media (prefers-reduced-motion: reduce) { .load-pill::before { animation: none; } }
+.sc-stage > .load-pill { position: absolute; z-index: 2; left: 65%; top: 50%; translate: -50% -50%; }
+.p-3d-stage > .load-pill { position: absolute; z-index: 2; bottom: 16px; }
+@media (max-width: 900px) { .sc-stage > .load-pill { left: 50%; top: 66%; } }

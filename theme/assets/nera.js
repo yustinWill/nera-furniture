@@ -279,6 +279,8 @@ function product() {
 function story() {
   const sec = $(".showcase"); if (!sec) return;
   const lis = $$("#sc-steps li"), photos = $$("#sc-model img"), segs = $$("#sc-bar i"), count = $(".sc-count"), meter = $("#sc-h");
+  const busy = $("#sc-load"), say = (t) => { if (busy && busy.textContent !== t) Object.assign(busy, { textContent: t, hidden: !t }); }; // a slow photo says so
+  photos.forEach((img) => img.addEventListener("load", () => update(), { once: true }));
   const last = lis.length - 1, lo = +sec.dataset.min, hi = +sec.dataset.max, pad = (n) => String(n).padStart(2, "0");
   const update = () => {
     const r = sec.getBoundingClientRect();
@@ -289,6 +291,7 @@ function story() {
     if (meter && hi > lo) meter.textContent = Math.round(lo + (hi - lo) * Math.min(1, Math.max(0, (k - 0.18) / 0.4)));
     segs.forEach((s, i) => s.style.setProperty("--f", Math.min(1, Math.max(0, k * lis.length - i))));
     if (count) count.textContent = `${pad(at + 1)} / ${pad(lis.length)}`;
+    say(r.top < innerHeight && photos[at] && !photos[at].complete ? "Memuat foto…" : "");
   };
   addEventListener("scroll", update, { passive: true }); update();
 }
@@ -332,6 +335,9 @@ function downloads() {
       const stage = m.closest("[data-model]");
       if (!customElements.get("model-viewer")) document.head.append(Object.assign(document.createElement("script"), { type: "module", src: "https://ajax.googleapis.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js" }));
       stage.replaceChildren($("template", stage).content.cloneNode(true));
+      const pill = Object.assign(document.createElement("p"), { className: "load-pill", role: "status", textContent: "Memuat model 3D…" });
+      stage.append(pill);
+      $("model-viewer", stage)?.addEventListener("progress", (ev) => { pill.textContent = `Memuat model 3D… ${Math.round(ev.detail.totalProgress * 100)}%`; pill.hidden = ev.detail.totalProgress >= 1; });
     }
   });
 }

@@ -935,6 +935,8 @@ function showcase(p) {
   $("#sc-bar").innerHTML = `<b class="sc-count"></b>${"<i></i>".repeat(steps.length)}`;
   const lis = $$("#sc-steps li"), photos = $$("img", stage), meter = $("#sc-h"), segs = $$("#sc-bar i"), count = $(".sc-count");
   const pad = (n) => String(n).padStart(2, "0");
+  const busy = $("#sc-load"), say = (t) => { if (busy.textContent !== t) Object.assign(busy, { textContent: t, hidden: !t }); }; // a slow model or photo says so
+  photos.forEach((img) => img.addEventListener("load", () => update(), { once: true }));
   let mv = null;
   const update = () => {
     const r = sec.getBoundingClientRect();
@@ -949,11 +951,15 @@ function showcase(p) {
     if (p.adj) meter.textContent = Math.round(p.min + (p.max - p.min) * Math.min(1, Math.max(0, (k - 0.18) / 0.4)));
     segs.forEach((s, i) => s.style.setProperty("--f", Math.min(1, Math.max(0, k * steps.length - i))));
     count.textContent = `${pad(at + 1)} / ${pad(steps.length)}`;
+    if (!p.model) say(near && photos[at] && !photos[at].complete ? "Memuat foto…" : "");
     if (mv?.loaded) mv.cameraOrbit = `${-40 + 110 * k}deg ${78 - 10 * k}deg auto`;
   };
   const load = async () => {
     if (!customElements.get("model-viewer")) document.head.append(Object.assign(document.createElement("script"), { type: "module", src: "https://ajax.googleapis.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js" }));
     mv = document.createElement("model-viewer");
+    say("Memuat model 3D…");
+    mv.addEventListener("progress", (e) => say(e.detail.totalProgress < 1 ? `Memuat model 3D… ${Math.round(e.detail.totalProgress * 100)}%` : ""));
+    mv.addEventListener("error", () => say("Model 3D gagal dimuat."));
     for (const [k, v] of Object.entries({ alt: `Model 3D ${p.name}`, "camera-controls": "", "disable-zoom": "", "touch-action": "pan-y", "interaction-prompt": "none",
       "shadow-intensity": "1", exposure: "1.1", "environment-image": "neutral", "camera-orbit": "-40deg 78deg auto", "field-of-view": "26deg" })) mv.setAttribute(k, v);
     mv.addEventListener("load", update);

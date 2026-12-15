@@ -25,6 +25,7 @@
     </div>
     {%- if m.height_adjustable.value %}<div class="sc-meter" aria-hidden="true"><b id="sc-h">{{ m.height_min_cm.value }}</b><span>cm</span></div>{% endif -%}
     <div class="sc-bar" id="sc-bar" aria-hidden="true"><b class="sc-count"></b>{% for step in steps %}<i></i>{% endfor %}</div>
+    <p class="load-pill" id="sc-load" role="status" hidden></p>
   </div>
 </section>
 {%- endif -%}
