@@ -330,7 +330,8 @@ function fit() {
 const calm = () => reduced() || navigator.connection?.saveData || /2g|3g/.test(navigator.connection?.effectiveType);
 const afterLoad = (fn) => (document.readyState === "complete" ? fn() : addEventListener("load", fn, { once: true }));
 const ICO = { play: '<path d="M8 5v14l11-7z"/>', pause: '<path d="M9 5v14M15 5v14"/>',
-  off: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m17 9.5 4 5m0-5-4 5"/>', on: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/>' };
+  off: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m17 9.5 4 5m0-5-4 5"/>', on: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/>',
+  expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', shrink: '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>' };
 const svg = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
 // Runs a player ({ play, pause }) while el is half on screen, starting only after it has stayed there 0.7 s (scrolling
 // past downloads nothing). The button's pause holds until the visitor plays again; scrolling away only pauses until it
@@ -374,6 +375,19 @@ function video() {
   const label = () => (snd.innerHTML = `${svg(muted ? "off" : "on")}<span>${muted ? "Nyalakan suara" : "Matikan suara"}</span>`);
   snd.onclick = () => { muted = !muted; pl.mute(muted); label(); if (!muted) run(); }; // sound on also starts a paused film
   label();
+  // full screen = the whole band, so our buttons stay; iPhone has no element full screen, so its own player there.
+  // Phones turn to landscape where the browser allows it (Android Chrome); iPhone's player turns with the phone.
+  const full = $("#film-full"), fv = $("video", fs);
+  full.hidden = !(document.fullscreenEnabled || fv?.webkitEnterFullscreen);
+  const fsIcon = () => { const on = document.fullscreenElement === fs; full.innerHTML = svg(on ? "shrink" : "expand"); full.setAttribute("aria-label", on ? "Keluar dari layar penuh" : "Layar penuh"); };
+  full.onclick = () => {
+    if (document.fullscreenElement) return document.exitFullscreen();
+    run();
+    if (!document.fullscreenEnabled) return fv.webkitEnterFullscreen();
+    fs.requestFullscreen().then(() => screen.orientation?.lock?.("landscape")).catch(() => {}); // desktop: lock rejects, ignored
+  };
+  document.addEventListener("fullscreenchange", () => { fsIcon(); if (!document.fullscreenElement) screen.orientation?.unlock?.(); });
+  fsIcon();
 }
 
 function downloads() {
