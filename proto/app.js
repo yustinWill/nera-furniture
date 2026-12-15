@@ -962,7 +962,7 @@ function showcase(p) {
     mv.addEventListener("error", () => say("Model 3D gagal dimuat."));
     for (const [k, v] of Object.entries({ alt: `Model 3D ${p.name}`, "camera-controls": "", "disable-zoom": "", "touch-action": "pan-y", "interaction-prompt": "none",
       "shadow-intensity": "1", exposure: "1.1", "environment-image": "neutral", "camera-orbit": "-40deg 78deg auto", "field-of-view": "26deg" })) mv.setAttribute(k, v);
-    mv.addEventListener("load", update);
+    mv.addEventListener("load", () => (say(""), update())); // progress can stop short of 100%: "load" is the real end
     stage.append(mv);
     const g = await (await fetch(p.model.gltf)).json();
     g.images?.forEach((im) => (im.uri = p.model.tex + im.uri.split("/").pop()));
