@@ -42,6 +42,7 @@ Tanpa data ini, fitur terkait tidak tampil. Fitur tidak rusak, hanya tersembunyi
 - [ ] Daftar seri/koleksi dengan foto kampanye.
 - [ ] Foto ruangan nyata untuk set ruangan (Inspirasi).
 - [ ] File 3D (GLB + USDZ). Opsional, fase 2.
+- [ ] Video (opsional per produk). Film promosi: unggah ke Media produk atau tempel tautan YouTube; video pertama tampil sebagai bagian "Film", judulnya diambil dari teks alt video. Video latar hero: klip pendek tanpa suara (6–15 detik) di metafield `hero_video`. Semua video diputar tanpa suara; pengunjung menyalakan suara sendiri.
 
 ---
 

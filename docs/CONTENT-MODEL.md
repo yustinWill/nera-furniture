@@ -21,6 +21,8 @@ Rules:
 | `was` | variant compare-at price | native | shows the struck-out price and "Hemat Rp X" |
 | `imgs[]`, `angles[]` | product media | native | first image = packshot; then photos in use |
 | `model` | product media, 3D model (GLB + USDZ) | native | "Lihat dalam 3D" appears only when a model exists |
+| `video.film` | product media, video (uploaded) or a YouTube link | native | the first one = the "Film" band; title = its alt text, else the tagline; Vimeo links are skipped |
+| `video.loop` | `custom.hero_video` | file_reference (video) | silent 6–15 s loop over the hero photo; empty = photo only |
 | `colors[]` | option **Warna**, one value per colour | native | swatch colour set on the option value ⚠ |
 | `opts[]` (Ukuran) | option **Ukuran** | native | footprint per value: variant metafields below |
 | `na[]` | the variant is missing or unavailable | native | |

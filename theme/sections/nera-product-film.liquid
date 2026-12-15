@@ -1,0 +1,39 @@
+{%- comment -%}
+  Product film (CONTENT-MODEL §1 `video.film`): the product's first video in its media, uploaded or a YouTube link.
+  Plays muted while on screen; sound only from the button (nera.js video()). No video = not rendered.
+  Title = the video's alt text, else the tagline. Vimeo links are skipped: the player commands are YouTube's.
+{%- endcomment -%}
+{%- liquid
+  for media in product.media
+    if media.media_type == 'video' or media.media_type == 'external_video' and media.host == 'youtube'
+      assign film = media
+      break
+    endif
+  endfor
+-%}
+{%- if film -%}
+  {%- assign title = film.alt | default: product.metafields.custom.tagline.value -%}
+  <section class="p-film" id="film" aria-label="Film produk" data-nav="Film"{% if film.media_type == 'external_video' %} data-yt="{{ film.external_id | escape }}"{% endif %}>
+    {%- if film.media_type == 'video' -%}
+      {{ film | video_tag: muted: true, loop: true, playsinline: true, preload: 'none', controls: false, image_size: '1600x' }}
+    {%- else -%}
+      {{ film.preview_image | image_url: width: 1600 | image_tag: loading: 'lazy', alt: '' }}
+    {%- endif -%}
+    <div class="film-copy wrap">
+      <div>
+        <p class="label">Film
+          {%- if film.duration -%}
+            {%- assign s = film.duration | divided_by: 1000 -%}
+            {%- assign sec = s | modulo: 60 | prepend: '0' | slice: -2, 2 %} · {{ s | divided_by: 60 }}:{{ sec }}
+          {%- endif -%}
+        </p>
+        {%- if title != blank %}<h2>{{ title | escape }}</h2>{% endif -%}
+      </div>
+      <div class="film-ctl"><button type="button" class="media-btn" id="film-sound"></button><button type="button" class="media-btn round" id="film-play"></button></div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{ "name": "Produk: film", "class": "nera-product-film", "settings": [] }
+{% endschema %}

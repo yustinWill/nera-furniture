@@ -60,13 +60,14 @@
       <p class="p-tagline" id="tagline"></p>
     </div>
     <a class="p-cue" href="#ikhtisar">Lihat detail</a>
+    <button type="button" class="media-btn round" id="hero-play" hidden></button>
   </section>
 
   <nav class="p-nav" aria-label="Navigasi produk">
     <div class="wrap">
       <b id="pn-name"></b>
       <div class="p-links">
-        <a href="#ikhtisar">Ikhtisar</a><a href="#tampilan-3d">3D</a><a href="#galeri">Galeri</a><a href="#fitur">Fitur</a><a href="#spesifikasi">Spesifikasi</a>
+        <a href="#ikhtisar">Ikhtisar</a><a href="#tampilan-3d">3D</a><a href="#galeri">Galeri</a><a href="#film">Film</a><a href="#fitur">Fitur</a><a href="#spesifikasi">Spesifikasi</a>
       </div>
       <span class="pn-buy"><span id="pn-price"></span><button class="pn-cart cart" type="button" data-open="cart" aria-label="Keranjang"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b>0</b></button><button class="btn" type="button" id="pn-btn"></button></span>
     </div>
@@ -110,6 +111,11 @@
   </section>
 
   <section class="p-gallery" id="galeri" aria-label="Galeri" data-lb="produk"></section>
+
+  <section class="p-film" id="film" aria-label="Film produk" hidden>
+    <div class="film-copy wrap"><div><p class="label" id="film-label"></p><h2 id="film-title"></h2></div>
+      <div class="film-ctl"><button type="button" class="media-btn" id="film-sound"></button><button type="button" class="media-btn round" id="film-play"></button></div></div>
+  </section>
 
   <section id="fitur" class="p-features"></section>
 

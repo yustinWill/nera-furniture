@@ -50,6 +50,8 @@ const PRODUCTS = [
     colors: [["Cokelat", "#6b4a33"], ["Hitam", "#1c1917"]],
     imgs: ["1612372606404-0ab33e7187ee", "1563253746-350a0a877afa", "1793964920356-0cf17b08d766", "1764410481612-7544525b2991"],
     tag: "Duduk sebagai pemimpin.",
+    // DEMO videos, made from this product's own photos (ffmpeg); a film already on YouTube: film: { yt: "<video id>" }
+    video: { loop: "media/kursi-eksekutif-loop.mp4", film: { src: "media/kursi-eksekutif-film.mp4", len: "0:17", title: "Kulit, bantalan dan putaran yang tenang." } },
     statement: "Kulit yang lembut, bantalan tebal dan putaran yang tenang. Kursi untuk keputusan panjang dan percakapan penting.",
     story: [[2, "Kulit yang menua dengan indah.", "Setiap tahun pemakaian menambah karakter, bukan kerusakan."], [3, "Hadir di ruang yang tepat.", "Proporsi yang pas untuk meja eksekutif dan ruang direksi."]] },
   { h: "kursi-rapat", kind: "meeting", name: "Kursi Rapat Krom", price: 2350000, min: 45, max: 52, w: 60, d: 62, userMin: 150, userMax: 195,
@@ -638,6 +640,32 @@ const pages = {
     };
     g.addEventListener("scroll", gCount, { passive: true }); gCount();
 
+    // video (hero loop + film): plays MUTED while on screen; sound only when the visitor asks for it.
+    // Reduced motion / data saver (CALM): the photo stays until the visitor presses play.
+    const own = (v) => ({ play: () => v.play().catch(() => {}), pause: () => v.pause(), mute: (m) => (v.muted = m) });
+    if (p.video?.loop && !CALM) {
+      const v = Object.assign(document.createElement("video"), { src: p.video.loop, muted: true, loop: true, playsInline: true, preload: "none" });
+      v.setAttribute("aria-hidden", "true");
+      v.addEventListener("playing", () => v.classList.add("on"), { once: true }); // fades in over the photo, whose crop is its first frame
+      $(".p-hero picture").after(v);
+      playable(v, own(v), $("#hero-play"), "video latar");
+    }
+    const film = p.video?.film, fs = $("#film");
+    fs.hidden = !film;
+    if (film) {
+      $("#film-label").textContent = `Film${film.len ? " · " + film.len : ""}`;
+      $("#film-title").textContent = film.title || p.tag;
+      const poster = film.poster ? IMG(film.poster, 1600, 1.777) : film.yt ? `https://i.ytimg.com/vi/${film.yt}/maxresdefault.jpg` : IMG(p.img, 1600, 1.777);
+      let pl;
+      if (film.yt) { fs.insertAdjacentHTML("afterbegin", `<img src="${poster}" alt="" loading="lazy">`); pl = youtube(film.yt, fs, p.name); }
+      else { const v = Object.assign(document.createElement("video"), { src: film.src, poster, muted: true, loop: true, playsInline: true, preload: "none" }); fs.prepend(v); pl = own(v); }
+      const run = playable(fs, pl, $("#film-play"), "film"), snd = $("#film-sound");
+      let muted = true;
+      const label = () => (snd.innerHTML = `${svg(muted ? "off" : "on")}<span>${muted ? "Nyalakan suara" : "Matikan suara"}</span>`);
+      snd.onclick = () => { muted = !muted; pl.mute(muted); label(); if (!muted) run(); }; // sound on also starts a paused film
+      label();
+    }
+
     // specs: only what the product data actually knows
     const listId = (a) => a.join(", ").replace(/, ([^,]*)$/, " dan $1");
     $("#spec-table").innerHTML = [
@@ -726,7 +754,7 @@ const pages = {
     // page layout = an ordered list of sections, set per product (Shopify: the product template's sections,
     // which the theme editor lets staff add, remove and reorder; alternate templates per product line).
     // A section whose data is missing hides itself, so an empty metafield never shows an empty block.
-    const SECTIONS = ["ikhtisar", "tampilan-3d", "galeri", "fitur", "lookbook", "spesifikasi", "lainnya"];
+    const SECTIONS = ["ikhtisar", "tampilan-3d", "galeri", "film", "fitur", "lookbook", "spesifikasi", "lainnya"];
     if (!$("#look-grid figure")) $("#lookbook").hidden = true;
     (p.sections || SECTIONS).forEach((id) => $("main").append($("#" + id), ...(id === "galeri" ? [$(".g-count")] : []))); // the gallery's phone counter travels with it
     SECTIONS.filter((id) => !(p.sections || SECTIONS).includes(id)).forEach((id) => ($("#" + id).hidden = true));
@@ -918,6 +946,40 @@ const pages = {
    step copy and crossfades the product's own photos; a product with a 3D model shows the model instead,
    orbiting with the scroll. Height-adjustable products also count the height up. model-viewer = the library
    Shopify itself uses for 3D media; loaded only when the section is near, so it stays out of the first view. */
+const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData;
+const ICO = { play: '<path d="M8 5v14l11-7z"/>', pause: '<path d="M9 5v14M15 5v14"/>',
+  off: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m17 9.5 4 5m0-5-4 5"/>', on: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/>' };
+const svg = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
+// Runs a player ({ play, pause }) while el is half on screen. The button's pause holds until the visitor plays again;
+// scrolling away only pauses until it is back. CALM (reduced motion / data saver) starts held. Returns "make sure it plays".
+function playable(el, pl, btn, name) {
+  let held = CALM, on = false;
+  const set = (run) => { on = run; run ? pl.play() : pl.pause(); btn.innerHTML = svg(run ? "pause" : "play"); btn.setAttribute("aria-label", `${run ? "Jeda" : "Putar"} ${name}`); };
+  btn.hidden = false; set(false);
+  btn.onclick = () => { held = on; set(!on); };
+  new IntersectionObserver(([e]) => held || set(e.isIntersecting), { threshold: .5 }).observe(el);
+  return () => on || btn.click();
+}
+// YouTube without YouTube's look: the iframe is made on the first play (nothing loads before), muted, no controls,
+// never takes pointer events (CSS); our buttons drive it through the player's postMessage commands.
+// ponytail: commands sent in the first second after creation can be lost (the player is not listening yet); add the
+// IFrame API's onReady handshake if that ever shows.
+function youtube(id, box, name) {
+  let f, muted = true;
+  const cmd = (func) => f?.contentWindow.postMessage(JSON.stringify({ event: "command", func, args: [] }), "*");
+  return {
+    play() {
+      if (f) return cmd("playVideo");
+      f = Object.assign(document.createElement("iframe"), { title: `Film ${name}`, allow: "autoplay; encrypted-media; picture-in-picture",
+        src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=${+muted}&controls=0&playsinline=1&loop=1&playlist=${id}&rel=0&enablejsapi=1` });
+      f.tabIndex = -1;
+      box.prepend(f);
+    },
+    pause: () => cmd("pauseVideo"),
+    mute: (m) => { muted = m; cmd(m ? "mute" : "unMute"); },
+  };
+}
+
 function showcase(p) {
   const sec = $("#tampilan-3d"), steps = p.story || [];
   if (!steps.length) return; // no story: the section stays hidden

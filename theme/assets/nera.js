@@ -323,6 +323,57 @@ function fit() {
   });
 }
 
+// Product video (hero loop + film): plays MUTED while on screen; sound only when the visitor asks for it.
+// Reduced motion / data saver: the photo / poster stays until the visitor presses play. Mirrors proto/app.js.
+const calm = () => reduced() || navigator.connection?.saveData;
+const ICO = { play: '<path d="M8 5v14l11-7z"/>', pause: '<path d="M9 5v14M15 5v14"/>',
+  off: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m17 9.5 4 5m0-5-4 5"/>', on: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/>' };
+const svg = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
+// Runs a player ({ play, pause }) while el is half on screen. The button's pause holds until the visitor plays again;
+// scrolling away only pauses until it is back. Returns "make sure it plays".
+function playable(el, pl, btn, name) {
+  let held = calm(), on = false;
+  const set = (run) => { on = run; run ? pl.play() : pl.pause(); btn.innerHTML = svg(run ? "pause" : "play"); btn.setAttribute("aria-label", `${run ? "Jeda" : "Putar"} ${name}`); };
+  btn.hidden = false; set(false);
+  btn.onclick = () => { held = on; set(!on); };
+  new IntersectionObserver(([e]) => held || set(e.isIntersecting), { threshold: .5 }).observe(el);
+  return () => on || btn.click();
+}
+// YouTube without YouTube's look: the iframe is made on the first play, muted, no controls, no pointer events (CSS);
+// our buttons drive it through the player's postMessage commands.
+// ponytail: commands in the first second after creation can be lost; add the IFrame API's onReady handshake if that shows.
+function youtube(id, box, name) {
+  let f, muted = true;
+  const cmd = (func) => f?.contentWindow.postMessage(JSON.stringify({ event: "command", func, args: [] }), "*");
+  return {
+    play() {
+      if (f) return cmd("playVideo");
+      f = Object.assign(document.createElement("iframe"), { title: `Film ${name}`, allow: "autoplay; encrypted-media; picture-in-picture", tabIndex: -1,
+        src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=${+muted}&controls=0&playsinline=1&loop=1&playlist=${id}&rel=0&enablejsapi=1` });
+      box.prepend(f);
+    },
+    pause: () => cmd("pauseVideo"),
+    mute: (m) => { muted = m; cmd(m ? "mute" : "unMute"); },
+  };
+}
+function video() {
+  const own = (v) => ((v.muted = true), (v.playsInline = true), { play: () => v.play().catch(() => {}), pause: () => v.pause(), mute: (m) => (v.muted = m) });
+  const hv = $(".p-hero video");
+  if (hv && calm()) hv.remove();
+  else if (hv) {
+    hv.setAttribute("aria-hidden", "true");
+    hv.addEventListener("playing", () => hv.classList.add("on"), { once: true }); // fades in over the photo
+    playable(hv, own(hv), $("#hero-play"), "video latar");
+  }
+  const fs = $("#film"); if (!fs) return;
+  const pl = fs.dataset.yt ? youtube(fs.dataset.yt, fs, $("#name")?.textContent || "") : own($("video", fs));
+  const run = playable(fs, pl, $("#film-play"), "film"), snd = $("#film-sound");
+  let muted = true;
+  const label = () => (snd.innerHTML = `${svg(muted ? "off" : "on")}<span>${muted ? "Nyalakan suara" : "Matikan suara"}</span>`);
+  snd.onclick = () => { muted = !muted; pl.mute(muted); label(); if (!muted) run(); }; // sound on also starts a paused film
+  label();
+}
+
 function downloads() {
   document.addEventListener("click", (e) => {
     if (e.target.closest("[data-spec-pdf]")) {
@@ -448,7 +499,7 @@ function related() {
 }
 
 $$("[data-autosubmit]").forEach((s) => s.addEventListener("change", () => s.form.submit()));
-related(); product(); story(); gallery(); fit(); downloads(); roomSet(); warranty(); toTop();
+related(); product(); story(); gallery(); video(); fit(); downloads(); roomSet(); warranty(); toTop();
 cartFetch().then(b2b).catch(() => b2b());
 if ($("[data-finder]") || $("#planner")) tools();
 })();
