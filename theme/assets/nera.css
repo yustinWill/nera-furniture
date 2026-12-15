@@ -79,8 +79,11 @@ p { margin: 0 0 1em; }
 .tools { display: flex; justify-content: flex-end; align-items: center; gap: 18px; font-size: 13px; }
 .tool { background: none; border: 0; font: inherit; color: inherit; cursor: pointer; padding: 8px 0; white-space: nowrap; }
 .tool b { font-weight: 600; }
-.icon { background: none; border: 0; padding: 8px; color: inherit; cursor: pointer; display: grid; place-items: center; font-size: 16px; }
+.icon { background: none; border: 0; padding: 8px; color: inherit; cursor: pointer; display: grid; place-items: center; font-size: 16px; transition: background-color .2s; }
 .icon svg { width: 20px; height: 20px; }
+/* hover tint follows the text colour, so it reads on the white header and over the photo alike */
+.icon:hover, .site-header .tool:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.site-header .tool:hover { border-color: currentColor; }
 .btn.cta { min-height: 40px; padding: 0 20px; border-radius: 999px; background: var(--cta); border-color: var(--cta); color: var(--ink); text-transform: none; letter-spacing: .02em; font-size: 13px; }
 .btn.cta:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .burger { display: none; }
@@ -223,7 +226,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .cat-tabs input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
 .shop-tools { display: flex; align-items: center; gap: 12px; font-size: 14px; }
 .shop-tools #count { margin-right: 12px; }
-.tool { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border: 1px solid var(--line); background: transparent; font: inherit; color: inherit; cursor: pointer; transition: border-color .2s; }
+.tool { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border: 1px solid var(--line); background: transparent; font: inherit; color: inherit; cursor: pointer; transition: border-color .2s, background-color .2s; }
 .tool:hover, .tool:focus-within { border-color: var(--ink); }
 .tool svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
 .sort select { border: 0; background-color: transparent; background-position: right 0 center; min-height: 0; padding: 8px 26px 8px 0; width: auto; font: inherit; cursor: pointer; }
@@ -853,7 +856,7 @@ html:has(#lb[open]) { overflow: hidden; }
 :is([data-page="home"], [data-page="koleksi"], [data-page="room"], [data-page="product"], [data-page="b2b"], [data-page="projects"], .sb [data-page="shop"], body:has(> main > .shopify-section:first-child > :is(.hero, .k-hero, .p-hero) > :is(img, picture))) .site-header.at-top:not(:has(:focus-visible), :has(.mega:not([hidden]))) { background: transparent; color: #fff; }
 :is([data-page="home"], [data-page="koleksi"], [data-page="room"], [data-page="product"], [data-page="b2b"], [data-page="projects"], .sb [data-page="shop"], body:has(> main > .shopify-section:first-child > :is(.hero, .k-hero, .p-hero) > :is(img, picture))) .site-header.at-top:not(:has(:focus-visible), :has(.mega:not([hidden])))::after { display: none; }
 :is([data-page="home"], [data-page="koleksi"], [data-page="room"], [data-page="product"], [data-page="b2b"], [data-page="projects"], .sb [data-page="shop"], body:has(> main > .shopify-section:first-child > :is(.hero, .k-hero, .p-hero) > :is(img, picture))) .site-header.at-top:not(:has(:focus-visible), :has(.mega:not([hidden])))::before { content: ""; position: absolute; inset: 0 0 -56px; z-index: -1; background: linear-gradient(rgba(0,0,0,.34), transparent); pointer-events: none; }
-:is([data-page="home"], [data-page="koleksi"], [data-page="room"], [data-page="product"], [data-page="b2b"], [data-page="projects"], .sb [data-page="shop"], body:has(> main > .shopify-section:first-child > :is(.hero, .k-hero, .p-hero) > :is(img, picture))) .site-header.at-top:not(:has(:focus-visible), :has(.mega:not([hidden]))) .tool { border-color: rgba(255,255,255,.55); }
+:is([data-page="home"], [data-page="koleksi"], [data-page="room"], [data-page="product"], [data-page="b2b"], [data-page="projects"], .sb [data-page="shop"], body:has(> main > .shopify-section:first-child > :is(.hero, .k-hero, .p-hero) > :is(img, picture))) .site-header.at-top:not(:has(:focus-visible), :has(.mega:not([hidden]))) .tool:not(:hover) { border-color: rgba(255,255,255,.55); }
 /* mobile menu groups */
 #dm-body .dm-h { margin: 14px 0 0; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 #dm-body .dm-h:first-child { margin-top: 0; }
