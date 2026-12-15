@@ -338,7 +338,7 @@ function downloads() {
       const pill = Object.assign(document.createElement("p"), { className: "load-pill", role: "status", textContent: "Memuat model 3D…" });
       stage.append(pill);
       $("model-viewer", stage)?.addEventListener("load", () => (pill.hidden = true)); // progress can stop short of 100%
-      $("model-viewer", stage)?.addEventListener("progress", (ev) => { pill.textContent = ev.detail.totalProgress >= .98 ? "Menyiapkan tampilan 3D…" : `Memuat model 3D… ${Math.round(ev.detail.totalProgress * 100)}%`; pill.hidden = ev.detail.totalProgress >= 1; });
+      $("model-viewer", stage)?.addEventListener("progress", (ev) => { pill.textContent = ev.detail.totalProgress >= .97 ? "Menyiapkan tampilan 3D…" : `Memuat model 3D… ${Math.round(ev.detail.totalProgress * 100)}%`; pill.hidden = ev.detail.totalProgress >= 1; });
     }
   });
 }
