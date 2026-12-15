@@ -285,7 +285,7 @@ function story() {
     if (r.top < innerHeight * 2 && photos[0]?.loading === "lazy") photos.forEach((img) => (img.loading = "eager"));
     const k = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))), at = Math.min(last, Math.floor(k * lis.length));
     lis.forEach((li, i) => li.classList.toggle("on", i === at));
-    photos.forEach((img, i) => img.classList.toggle("on", i === at));
+    photos.forEach((img, i) => (img.classList.toggle("on", i === at), img.style.setProperty("--f", Math.min(1, Math.max(0, k * lis.length - i)))));
     if (meter && hi > lo) meter.textContent = Math.round(lo + (hi - lo) * Math.min(1, Math.max(0, (k - 0.18) / 0.4)));
     segs.forEach((s, i) => s.style.setProperty("--f", Math.min(1, Math.max(0, k * lis.length - i))));
     if (count) count.textContent = `${pad(at + 1)} / ${pad(lis.length)}`;

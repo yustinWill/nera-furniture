@@ -945,7 +945,7 @@ function showcase(p) {
     const k = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
     const at = Math.min(last, Math.floor(k * steps.length));
     lis.forEach((li, i) => li.classList.toggle("on", i === at));
-    photos.forEach((img, i) => img.classList.toggle("on", i === at));
+    photos.forEach((img, i) => (img.classList.toggle("on", i === at), img.style.setProperty("--f", Math.min(1, Math.max(0, k * steps.length - i)))));
     if (p.adj) meter.textContent = Math.round(p.min + (p.max - p.min) * Math.min(1, Math.max(0, (k - 0.18) / 0.4)));
     segs.forEach((s, i) => s.style.setProperty("--f", Math.min(1, Math.max(0, k * steps.length - i))));
     count.textContent = `${pad(at + 1)} / ${pad(steps.length)}`;
