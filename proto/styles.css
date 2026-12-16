@@ -1240,3 +1240,6 @@ footer.site p a { padding-block: 3px; }
 .p-film:fullscreen::after { display: block; }
 .p-film:fullscreen .film-copy { position: absolute; flex-direction: row; justify-content: end; padding-block: 0 clamp(16px, 4vh, 40px); }
 .p-film:fullscreen .film-copy > div:first-child { display: none; } /* the film speaks for itself; buttons only */
+
+/* HIDDEN for now: the room planner (menu card, mobile menu, Inspirasi ruang link). planner.html still opens by URL. */
+a[href^="planner.html"], li:has(> a[href^="planner.html"]) { display: none !important; }

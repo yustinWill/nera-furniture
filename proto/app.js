@@ -314,7 +314,10 @@ function openDrawer(name, opener) {
   lastOpener = opener || null;
   (d.querySelector("input:not([type=hidden])") || d.querySelector("button, a"))?.focus();
 }
+// HIDDEN for now (restore: PLAN_ON = true + the planner.html line in styles.css): no plan card in the cart, sets bring no plan
+const PLAN_ON = false;
 const peekHTML = () => {
+  if (!PLAN_ON) return "";
   const pl = planGet();
   return pl.items.length
     ? `<button type="button" class="plan-peek" data-plan-open>${planMini(pl)}<span><b>Denah ruangan</b><br><span class="muted small">${pl.w} × ${pl.d} cm · ${pl.items.length} item</span></span><span class="link">Atur denah</span></button>`
@@ -1149,7 +1152,7 @@ const photo = (id, w, r, alt, sizes, eager) => `<img src="${IMG(id, w, r)}" srcs
 const heroPhoto = (id, r, alt, pr) => `<picture><source media="(max-width: 760px)" srcset="${srcset(id, 1000, pr)}" sizes="100vw">${photo(id, 2000, r, alt, "100vw", true)}</picture>`;
 // add a whole set: cart first, then (if the visitor agrees) the set's own layout becomes the plan
 function buySet(s, btn) {
-  const replace = !planGet().items.length || confirm("Ganti denah di keranjang dengan denah set ini?");
+  const replace = PLAN_ON && (!planGet().items.length || confirm("Ganti denah di keranjang dengan denah set ini?"));
   setItems(s).forEach(([h, q]) => addTo("cart", h, q));
   if (replace) {
     const pl = setPlan(s); pl.seen = Object.fromEntries(store("cart").map((x) => [x.h, x.qty]));
