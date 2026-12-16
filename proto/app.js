@@ -51,7 +51,7 @@ const PRODUCTS = [
     imgs: ["1612372606404-0ab33e7187ee", "1563253746-350a0a877afa", "1793964920356-0cf17b08d766", "1764410481612-7544525b2991"],
     tag: "Duduk sebagai pemimpin.",
     // DEMO videos, made from this product's own photos (ffmpeg); a film already on YouTube: film: { yt: "<video id>" }
-    video: { loop: "media/kursi-eksekutif-loop.mp4", film: { src: "media/kursi-eksekutif-film.mp4", len: "0:17", title: "Kulit, bantalan dan putaran yang tenang." } },
+    // HIDDEN for now (restore by uncommenting): video: { loop: "media/kursi-eksekutif-loop.mp4", film: { src: "media/kursi-eksekutif-film.mp4", len: "0:17", title: "Kulit, bantalan dan putaran yang tenang." } },
     statement: "Kulit yang lembut, bantalan tebal dan putaran yang tenang. Kursi untuk keputusan panjang dan percakapan penting.",
     story: [[2, "Kulit yang menua dengan indah.", "Setiap tahun pemakaian menambah karakter, bukan kerusakan."], [3, "Hadir di ruang yang tepat.", "Proporsi yang pas untuk meja eksekutif dan ruang direksi."]] },
   { h: "kursi-rapat", kind: "meeting", name: "Kursi Rapat Krom", price: 2350000, min: 45, max: 52, w: 60, d: 62, userMin: 150, userMax: 195,
