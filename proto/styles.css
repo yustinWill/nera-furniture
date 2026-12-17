@@ -610,7 +610,7 @@ img[data-fade] { background-color: var(--surface); }
 .look-grid figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 32px 16px 12px; color: #fff; font-size: 13px; background: linear-gradient(0deg, rgba(0,0,0,.45), transparent); }
 @media (max-width: 760px) { .look-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 42vw; } .look-grid figure:first-child { grid-row: span 1; } .look-grid figure:last-child:nth-child(3n + 1), .look-grid figure:last-child:nth-child(3n + 2):not(:nth-child(2)) { grid-column: auto; } .look-grid figure:last-child:nth-child(even) { grid-column: 1 / -1; } }
 /* shop toolbar fits a phone */
-@media (max-width: 520px) { .shop-tools { width: 100%; justify-content: space-between; } .shop-tools #count { margin-right: 0; } .sort .muted { display: none; } }
+@media (max-width: 520px) { .shop-tools { width: 100%; justify-content: space-between; } .shop-tools #count { margin-right: 0; } .sort .muted { display: none; } .sort, .sort select { min-width: 0; } .sort select { width: 100%; } .shop-tools { gap: 8px; } .shop-tools .tool { padding: 0 12px; } .shop-tools .tool svg { display: none; } } /* "Filter (2)" is wider: the sort box shrinks instead of running off the screen */
 /* ---------- Inspirasi ruang: filterable photo gallery ---------- */
 .insp-head { padding-bottom: 32px; }
 .masonry { columns: 3 300px; column-gap: 16px; padding-bottom: clamp(72px, 10vw, 140px); }
