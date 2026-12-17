@@ -953,7 +953,7 @@ const pages = {
       const url = "https://app.rexus.id/warranty/register?barcode=" + encodeURIComponent(code);
       out.hidden = false;
       out.innerHTML = modern
-        ? `<p>Format kode valid. Anda akan diarahkan ke sistem garansi Rexus:</p><p><code>${esc(url)}</code></p><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Lihat garansi</a>`
+        ? `<p>Format kode valid. Status garansi Anda ada di sistem garansi Rexus.</p><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Lihat garansi</a>`
         : `<p>Format kode tidak dikenali. Kode garansi diawali <b>REX</b> (17 karakter). Kode lama dengan format lain tetap bisa diproses — <a href="${esc(url)}" target="_blank" rel="noopener">lanjutkan saja</a> atau hubungi layanan pelanggan.</p>`;
     });
   },
