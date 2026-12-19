@@ -173,7 +173,7 @@ picture { display: contents; } /* hero <picture> (phone crop) lays out as if the
 @media (max-width: 760px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 28px 10px; } }
 /* a lone card on an unfilled last row runs full width with a wide photo, like the shop's editorial grid (a single card stays small) */
 @media (min-width: 1101px) { .grid:not(.editorial) > .card:last-child:nth-child(4n+1):not(:first-child) { grid-column: 1 / -1; } .grid:not(.editorial) > .card:last-child:nth-child(4n+1):not(:first-child) .card-img { aspect-ratio: 16 / 7; } }
-@media (min-width: 761px) and (max-width: 1100px) { .grid:not(.editorial) > .card:last-child:nth-child(3n+1):not(:first-child) { grid-column: 1 / -1; } .grid:not(.editorial) > .card:last-child:nth-child(3n+1):not(:first-child) .card-img { aspect-ratio: 16 / 7; } }
+@media (min-width: 761px) and (max-width: 1100px) { .grid:not(.editorial, .k-grid, .k-row .grid) > .card:last-child:nth-child(3n+1):not(:first-child) { grid-column: 1 / -1; } .grid:not(.editorial, .k-grid, .k-row .grid) > .card:last-child:nth-child(3n+1):not(:first-child) .card-img { aspect-ratio: 16 / 7; } }
 @media (max-width: 760px) { .grid:not(.editorial) > .card:last-child:nth-child(odd):not(:first-child) { grid-column: 1 / -1; } .grid:not(.editorial) > .card:last-child:nth-child(odd):not(:first-child) .card-img { aspect-ratio: 16 / 7; } }
 .card { display: grid; align-content: start; }
 .card-img { position: relative; display: grid; place-items: center; aspect-ratio: 1; background: var(--surface); overflow: hidden; }
