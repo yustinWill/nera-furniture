@@ -952,6 +952,7 @@ const pages = {
       const modern = /^REX\d{2}[A-HJKMNP-Z2-9]{12}$/.test(code);
       const url = "https://app.rexus.id/warranty/register?barcode=" + encodeURIComponent(code);
       out.hidden = false;
+      out.classList.toggle("warn", !modern); // "not recognised" in amber, not the green of a valid code
       out.innerHTML = modern
         ? `<p>Format kode valid. Status garansi Anda ada di sistem garansi Rexus.</p><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Lihat garansi</a>`
         : `<p>Format kode tidak dikenali. Kode garansi diawali <b>REX</b> (17 karakter). Kode lama dengan format lain tetap bisa diproses — <a href="${esc(url)}" target="_blank" rel="noopener">lanjutkan saja</a> atau hubungi layanan pelanggan.</p>`;
