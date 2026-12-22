@@ -254,6 +254,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .grid.editorial .card .meta { padding-top: 16px; gap: 4px; }
 .grid.editorial .card .name { font: 400 clamp(20px, 1.8vw, 26px)/1.2 var(--serif); }
 @media (max-width: 900px) { .shop-bar { margin-bottom: 28px; } .cat-tabs { width: 100%; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); } }
+@media (max-width: 760px) { #insp-filter { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); } #insp-filter .pill { flex: none; } } /* Inspirasi filters: one sideways row on phones, like the shop tabs */
 @media (max-width: 760px) {
   .grid.editorial { grid-template-columns: 1fr 1fr; gap: 40px 12px; }
   .grid.editorial > *, .grid.editorial > .card:nth-child(5n+2) { grid-column: span 1; }
