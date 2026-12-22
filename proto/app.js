@@ -892,7 +892,7 @@ const pages = {
       const done = $("#b2b-done");
       done.innerHTML = `<p class="label">Permintaan terkirim</p><h2>Terima kasih, ${v("name")}.</h2>
         <p>Nomor referensi <b>${ref}</b></p>
-        <table class="spec"><tbody><tr><td>Kontak</td><td>${v("company")}<br>${v("email")} · ${v("phone")}</td></tr>
+        <table class="spec"><tbody><tr><td>Kontak</td><td>${d.get("contact[company]") ? `${v("company")}<br>` : ""}${v("email")} · ${v("phone")}</td></tr>
         <tr><td>Kebutuhan</td><td>${v("notes")}</td></tr><tr><td>Lampiran</td><td>${v("lampiran")}</td></tr></tbody></table>
         <h3 style="margin-top:32px">Selanjutnya</h3>
         <ol class="timeline"><li><b>Sekarang</b>Ringkasan dikirim ke ${v("email")}.</li><li><b>Berikutnya</b>Tim Nera menghubungi Anda via WhatsApp atau telepon.</li>
