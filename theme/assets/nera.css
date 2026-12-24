@@ -462,6 +462,7 @@ img[data-fade] { background-color: var(--surface); }
 .p-overview { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; gap: clamp(24px, 4vw, 64px); border-top: 1px solid var(--line); padding-top: 32px; }
 .p-overview h2.label { font-family: var(--sans); margin: 0 0 16px; }
 .p-buy { display: grid; gap: 16px; align-content: start; }
+#buy-form { display: grid; gap: 16px; } /* theme: Shopify's product <form> wraps qty + button, so it needs .p-buy's spacing too */
 .p-buy p { margin: 0; }
 .buy-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 @media (max-width: 900px) { .p-overview { grid-template-columns: 1fr; } }
