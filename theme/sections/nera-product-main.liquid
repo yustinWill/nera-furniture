@@ -72,11 +72,17 @@
             <div id="opts">
               {%- for option in product.options_with_values -%}
                 <div class="vopt"><p class="sw-label">{{ option.name | escape }}: <b data-sel="{{ forloop.index0 }}">{{ option.selected_value | escape }}</b></p>
-                  {%- assign swatch = false -%}{%- if option.values.first.swatch.color %}{% assign swatch = true %}{% endif -%}
+                  {%- comment -%} swatch colour: Shopify's own, else the hex of the linked Color entry with the same label (on this store Shopify leaves value.swatch empty even when the option is linked) {%- endcomment -%}
+                  {%- assign cp = product.metafields.shopify['color-pattern'].value -%}
+                  {%- capture c0 %}{{ option.values.first.swatch.color }}{% endcapture -%}
+                  {%- if c0 == blank %}{% for e in cp %}{% if e.label.value == option.values.first.name %}{% capture c0 %}{{ e.color.value }}{% endcapture %}{% break %}{% endif %}{% endfor %}{% endif -%}
+                  {%- assign swatch = false -%}{%- if c0 != blank %}{% assign swatch = true %}{% endif -%}
                   <div class="{% if swatch %}swatches{% else %}opt-pills{% endif %}" role="radiogroup" aria-label="{{ option.name | escape }}">
                     {%- for value in option.values -%}
+                      {%- capture c %}{{ value.swatch.color }}{% endcapture -%}
+                      {%- if swatch and c == blank %}{% for e in cp %}{% if e.label.value == value.name %}{% capture c %}{{ e.color.value }}{% endcapture %}{% break %}{% endif %}{% endfor %}{% endif -%}
                       <button type="button" role="radio" aria-checked="{% if value == option.selected_value %}true{% else %}false{% endif %}" data-o="{{ forloop.parentloop.index0 }}" data-v="{{ value | escape }}"
-                        {%- if swatch %} aria-label="{{ value | escape }}" style="--c:{{ value.swatch.color }}"{% endif %}>{% unless swatch %}{{ value | escape }}{% endunless %}</button>
+                        {%- if swatch %} aria-label="{{ value | escape }}" style="--c:{{ c | default: 'transparent' }}"{% endif %}>{% unless swatch %}{{ value | escape }}{% endunless %}</button>
                     {%- endfor -%}
                   </div></div>
               {%- endfor -%}
