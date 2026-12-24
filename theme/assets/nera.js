@@ -483,9 +483,11 @@ function warranty() {
     // Current Rexus format: REX + 2-digit year + 12 chars (no 0/O/1/I/L). Legacy formats exist too.
     e.preventDefault(); // a GET form would drop a query string already in the URL setting
     if (/^REX\d{2}[A-HJKMNP-Z2-9]{12}$/.test(code) || confirmed) {
+      out.classList.remove("warn");
       out.innerHTML = `<p>Anda diarahkan ke sistem garansi Rexus. Tidak terbuka? <a href="${esc(url)}" target="_blank" rel="noopener">Buka di sini</a>.</p>`;
       open(url, "_blank", "noopener"); return;
     }
+    out.classList.add("warn"); // "not recognised" in amber, not the green of a valid code
     out.innerHTML = `<p>Format kode tidak dikenali. Kode garansi diawali <b>REX</b> (17 karakter). Kode lama dengan format lain tetap bisa diproses — <a href="${esc(url)}" target="_blank" rel="noopener">lanjutkan saja</a> atau hubungi layanan pelanggan.</p>`;
     confirmed = true;
   });
