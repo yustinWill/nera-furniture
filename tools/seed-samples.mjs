@@ -1,0 +1,145 @@
+// Seeds a Shopify store with the theme's metafield definitions and the prototype's sample catalogue
+// (proto/app.js: PRODUCTS, SERIES, SPACES). Every product is tagged "sample" so it can be found and removed.
+// Run: node tools/seed-samples.mjs <store>.myshopify.com   (needs `shopify store auth` with product/file/metaobject scopes)
+// Re-runnable: definitions that exist are skipped, products and collections are upserted by handle.
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+
+const STORE = process.argv[2] || "f0xswi-4a.myshopify.com";
+const ROOT = new URL("..", import.meta.url).pathname;
+const PAGES = "https://yustinwill.github.io/nera-furniture/"; // the public demo serves the sample PDFs
+const TMP = fs.mkdtempSync(os.tmpdir() + "/nera-seed-");
+
+function gql(query, variables = {}) {
+  fs.writeFileSync(TMP + "/q.graphql", query);
+  fs.writeFileSync(TMP + "/v.json", JSON.stringify(variables));
+  const out = TMP + "/o.json";
+  fs.rmSync(out, { force: true });
+  try { execFileSync("shopify", ["store", "execute", "-s", STORE, "--query-file", TMP + "/q.graphql", "--variable-file", TMP + "/v.json",
+    "--allow-mutations", "--output-file", out, "--no-color", "--json"], { stdio: "pipe" }); }
+  catch (e) { throw new Error(String(e.stdout).split("\n").filter((l) => !l.includes('"progress"')).join("\n").slice(-1500)); }
+  const r = JSON.parse(fs.readFileSync(out, "utf8"));
+  if (r.errors) throw new Error(JSON.stringify(r.errors));
+  return r.data ?? r;
+}
+const ok = (res, allow = []) => { // throws on userErrors, except codes in `allow`
+  const errs = Object.values(res).flatMap((v) => v?.userErrors || []).filter((e) => !allow.includes(e.code));
+  if (errs.length) throw new Error(JSON.stringify(errs));
+  return Object.values(res)[0];
+};
+
+// --- prototype data: the array literals in proto/app.js, evaluated as they are ---
+const src = fs.readFileSync(ROOT + "proto/app.js", "utf8");
+const grab = (name, o = "[", c = "]") => {
+  const j = src.indexOf(o, src.indexOf(`const ${name} = ${o}`));
+  for (let k = j, d = 0; ; k++) { if (src[k] === o) d++; else if (src[k] === c && !--d) return eval(`(${src.slice(j, k + 1)})`); }
+};
+const PRODUCTS = grab("PRODUCTS"), SERIES = grab("SERIES"), SETS = grab("SETS"), SPACES = grab("SPACES", "{", "}"), SPACE_LINE = grab("SPACE_LINE", "{", "}");
+const IMG = (id) => `https://images.unsplash.com/photo-${id}?w=2400&q=80&fm=jpg`;
+const SPACE_HANDLE = { workstation: "area-kerja", meeting: "ruang-rapat", executive: "eksekutif", reception: "lobi" }; // CONTENT-MODEL §2
+const TYPE = { task: "Kursi", exec: "Kursi", meeting: "Kursi", lounge: "Kursi", desk: "Meja", table: "Meja", coffee: "Meja", storage: "Penyimpanan", lamp: "Aksesori" };
+
+// --- 1. definitions (theme/metafields.json) ---
+const defs = JSON.parse(fs.readFileSync(ROOT + "theme/metafields.json", "utf8"), (k, v) => (k.startsWith("_") ? undefined : v)); // "_note" keys are for people
+const moId = {};
+for (const d of defs.metaobjectDefinitionCreate) {
+  const r = gql(`mutation($d: MetaobjectDefinitionCreateInput!) { metaobjectDefinitionCreate(definition: $d) { metaobjectDefinition { id } userErrors { code message } } }`, { d });
+  moId[d.type] = ok(r, ["TAKEN"]).metaobjectDefinition?.id
+    || gql(`query($t: String!) { metaobjectDefinitionByType(type: $t) { id } }`, { t: d.type }).metaobjectDefinitionByType.id;
+}
+for (const d of defs.metafieldDefinitionCreate) {
+  for (const v of d.validations || []) if (v.name === "metaobject_definition_id") v.value = moId.story_step;
+  ok(gql(`mutation($d: MetafieldDefinitionInput!) { metafieldDefinitionCreate(definition: $d) { createdDefinition { id } userErrors { code message } } }`, { d }), ["TAKEN"]);
+}
+console.log("definitions ok");
+
+const online = gql(`{ publications(first: 10) { nodes { id name } } }`).publications.nodes.find((p) => p.name === "Online Store").id;
+const publish = (id) => ok(gql(`mutation($id: ID!, $p: ID!) { publishablePublish(id: $id, input: [{ publicationId: $p }]) { userErrors { field message } } }`, { id, p: online }));
+const mf = (key, type, value) => value == null || value === "" || (Array.isArray(value) && !value.length) ? null
+  : { namespace: "custom", key, type, value: typeof value === "string" ? value : JSON.stringify(value) };
+
+// --- 2. products ---
+const ids = {};
+for (const p of PRODUCTS) {
+  const opts = [{ name: "Warna", vals: p.colors.map(([n]) => ({ n })) }, ...(p.opts || [])];
+  const combos = opts.reduce((acc, o) => acc.flatMap((c) => o.vals.map((v) => [...c, v])), [[]])
+    .filter((c) => !(p.na || []).includes(c.map((v) => v.n).join(" / ")));
+  const sources = [...new Set([...p.imgs, ...Object.values(p.vimg || {})])];
+  const specs = [...(p.specs || []), ...(p.dims || []).map(([k, v]) => [k, `${v} cm`])].map(([k, v]) => `${k}: ${v}`).join("\n");
+  const input = {
+    title: p.name, handle: p.h, vendor: "Nera", productType: TYPE[p.kind], status: "ACTIVE",
+    descriptionHtml: (p.desc || []).map((t) => `<p>${t}</p>`).join(""),
+    tags: ["sample", ...(p.spaces || []).map((s) => "ruang:" + SPACE_HANDLE[s])],
+    productOptions: opts.map((o, i) => ({ name: o.name, position: i + 1, values: o.vals.map((v) => ({ name: v.n })) })),
+    files: sources.map((id) => ({ originalSource: IMG(id), alt: p.name, contentType: "IMAGE" })),
+    variants: combos.map((c) => {
+      const size = c.find((v) => v.w);
+      const vimg = p.vimg?.[c[0].n];
+      return {
+        optionValues: c.map((v, i) => ({ optionName: opts[i].name, name: v.n })),
+        price: String(p.price), compareAtPrice: p.was ? String(p.was) : null,
+        inventoryItem: { tracked: false },
+        metafields: size ? [mf("width_cm", "number_integer", String(size.w)), mf("depth_cm", "number_integer", String(size.d))] : [],
+        ...(vimg && { file: { originalSource: IMG(vimg), contentType: "IMAGE" } }),
+      };
+    }),
+    metafields: [
+      mf("kind", "single_line_text_field", p.kind), mf("width_cm", "number_integer", p.w && String(p.w)), mf("depth_cm", "number_integer", p.d && String(p.d)),
+      mf("height_min_cm", "number_integer", p.min && String(p.min)), mf("height_max_cm", "number_integer", p.max && String(p.max)),
+      mf("height_adjustable", "boolean", p.adj ? "true" : null),
+      mf("user_height_min_cm", "number_integer", p.userMin && String(p.userMin)), mf("user_height_max_cm", "number_integer", p.userMax && String(p.userMax)),
+      mf("finder_slot", "single_line_text_field", p.finder?.slot), mf("finder_style", "single_line_text_field", p.finder?.style),
+      mf("finder_rank", "number_integer", p.finder?.rank && String(p.finder.rank)), mf("roles", "list.single_line_text_field", p.roles),
+      mf("tagline", "single_line_text_field", p.tag), mf("statement", "multi_line_text_field", p.statement),
+      mf("size_note", "multi_line_text_field", p.size), mf("specs", "multi_line_text_field", specs),
+    ].filter(Boolean),
+  };
+  const r = ok(gql(`mutation($h: String!, $in: ProductSetInput!) { productSet(synchronous: true, identifier: { handle: $h }, input: $in) {
+    product { id media(first: 30) { nodes { id } } } userErrors { code field message } } }`, { h: p.h, in: input }));
+  const { id, media } = r.product;
+  ids[p.h] = id;
+
+  // scroll story: one story_step per step, its image = the product photo the prototype uses
+  const story = (p.story || []).map(([i, heading, text], k) => ok(gql(`mutation($m: MetaobjectUpsertInput!, $h: MetaobjectHandleInput!) {
+    metaobjectUpsert(handle: $h, metaobject: $m) { metaobject { id } userErrors { code message } } }`, {
+    h: { type: "story_step", handle: `${p.h}-${k + 1}` },
+    m: { fields: [{ key: "image", value: media.nodes[Math.min(i, p.imgs.length - 1)].id }, { key: "heading", value: heading }, { key: "text", value: text }] },
+  })).metaobject.id);
+  // documents: only the sample PDFs that exist in proto/docs
+  const docs = (p.docs || []).filter((d) => d.url?.startsWith("docs/") && fs.existsSync(ROOT + "proto/" + d.url)).map((d) =>
+    ok(gql(`mutation($f: [FileCreateInput!]!) { fileCreate(files: $f) { files { id } userErrors { code message } } }`,
+      { f: [{ originalSource: PAGES + d.url, alt: d.n, contentType: "FILE" }] })).files[0].id);
+  const extra = [mf("story", "list.metaobject_reference", story), mf("documents", "list.file_reference", docs)].filter(Boolean);
+  if (extra.length) ok(gql(`mutation($m: [MetafieldsSetInput!]!) { metafieldsSet(metafields: $m) { userErrors { code message } } }`,
+    { m: extra.map((m) => ({ ...m, ownerId: id })) }));
+  publish(id);
+  console.log("product", p.h, `${combos.length} variants, ${sources.length} photos, ${story.length} story, ${docs.length} docs`);
+}
+
+// --- 3. collections: series (manual), spaces and categories (automated) ---
+const upsertCollection = (handle, input) => {
+  const found = gql(`query($h: String!) { collectionByHandle(handle: $h) { id } }`, { h: handle }).collectionByHandle;
+  const r = found
+    ? ok(gql(`mutation($in: CollectionInput!) { collectionUpdate(input: $in) { collection { id } userErrors { field message } } }`, { in: { ...input, id: found.id, ruleSet: undefined } }))
+    : ok(gql(`mutation($in: CollectionInput!) { collectionCreate(input: $in) { collection { id } userErrors { field message } } }`, { in: { ...input, handle } }));
+  publish(r.collection.id);
+  console.log("collection", handle);
+  return r.collection.id;
+};
+for (const s of SERIES) {
+  const id = upsertCollection(s.slug, { title: s.name, descriptionHtml: `<p>${s.story}</p>`, templateSuffix: "series",
+    metafields: [mf("tagline", "single_line_text_field", s.tag), mf("lead_product", "product_reference", ids[s.lead])].filter(Boolean) });
+  ok(gql(`mutation($id: ID!, $p: [ID!]!) { collectionAddProducts(id: $id, productIds: $p) { userErrors { field message } } }`,
+    { id, p: s.items.map((h) => ids[h]) }), ["ALREADY_EXISTS"]);
+}
+for (const [k, h] of Object.entries(SPACE_HANDLE)) {
+  const photo = SETS.find((s) => s.type === k)?.photo;
+  upsertCollection(h, { title: SPACES[k], descriptionHtml: `<p>${SPACE_LINE[k]}</p>`, ...(photo && { image: { src: IMG(photo), altText: SPACES[k] } }),
+    ruleSet: { appliedDisjunctively: false, rules: [{ column: "TAG", relation: "EQUALS", condition: "ruang:" + h }] } });
+}
+for (const t of [...new Set(Object.values(TYPE))])
+  upsertCollection(t.toLowerCase(), { title: t, ruleSet: { appliedDisjunctively: false, rules: [{ column: "TYPE", relation: "EQUALS", condition: t }] } });
+
+fs.rmSync(TMP, { recursive: true, force: true });
+console.log("done");

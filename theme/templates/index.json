@@ -1,7 +1,7 @@
 {
   "sections": {
-    "hero": { "type": "nera-hero", "settings": { "button": "Lihat koleksi", "link": "#koleksi" } },
-    "series": { "type": "nera-series-grid", "settings": {} },
+    "hero": { "type": "nera-hero", "settings": { "image": "shopify://shop_images/photo-1688578735122-f37256f1b8b0_2f7d17e4-3a6c-4993-8bc4-a515f5eac965.jpg", "eyebrow": "Lumo", "heading": "Tubuh nyaman, pikiran jernih.", "text": "4 produk", "button": "Lihat koleksi", "link": "/collections/lumo" } },
+    "series": { "type": "nera-series-grid", "settings": { "collections": ["orbe", "sola", "arka"] } },
     "reco": {
       "type": "nera-reco-band",
       "blocks": {
@@ -14,7 +14,7 @@
       "block_order": ["s1", "s2", "s3", "s4", "s5"],
       "settings": { "text": "Jawab 5 pertanyaan singkat. Kami sarankan set meja dan kursi sesuai tinggi badan, jam kerja dan isi meja Anda, lengkap dengan tinggi duduk dan tinggi meja yang ideal." }
     },
-    "spaces": { "type": "nera-spaces", "settings": {} },
+    "spaces": { "type": "nera-spaces", "settings": { "collections": ["area-kerja", "ruang-rapat", "eksekutif", "lobi"] } },
     "rooms": { "type": "nera-room-sets", "settings": {} },
     "b2b": { "type": "nera-b2b-band", "settings": { "text": "Dari satu ruang rapat sampai satu lantai penuh: kami bantu memilih, menata dan mengirim furnitur untuk tim Anda.", "link": "/pages/b2b#form" } },
     "warranty": { "type": "nera-warranty-band", "settings": {} }
