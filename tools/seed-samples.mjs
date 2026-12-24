@@ -68,18 +68,18 @@ for (const p of PRODUCTS) {
   const sources = [...new Set([...p.imgs, ...Object.values(p.vimg || {})])];
   const specs = [...(p.specs || []), ...(p.dims || []).map(([k, v]) => [k, `${v} cm`])].map(([k, v]) => `${k}: ${v}`).join("\n");
   const input = {
-    title: p.name, handle: p.h, vendor: "Nera", productType: TYPE[p.kind], status: "ACTIVE",
+    title: p.name, handle: p.h, vendor: "Nera (SAMPLE)", productType: TYPE[p.kind], status: "ACTIVE",
     descriptionHtml: (p.desc || []).map((t) => `<p>${t}</p>`).join(""),
     tags: ["sample", ...(p.spaces || []).map((s) => "ruang:" + SPACE_HANDLE[s])],
     productOptions: opts.map((o, i) => ({ name: o.name, position: i + 1, values: o.vals.map((v) => ({ name: v.n })) })),
     files: sources.map((id) => ({ originalSource: IMG(id), alt: p.name, contentType: "IMAGE" })),
-    variants: combos.map((c) => {
+    variants: combos.map((c, k) => {
       const size = c.find((v) => v.w);
       const vimg = p.vimg?.[c[0].n];
       return {
         optionValues: c.map((v, i) => ({ optionName: opts[i].name, name: v.n })),
         price: String(p.price), compareAtPrice: p.was ? String(p.was) : null,
-        inventoryItem: { tracked: false },
+        inventoryItem: { tracked: false, sku: `SAMPLE-${p.h}-${k + 1}` }, // vendor + SKU + tag mark the samples in the admin
         metafields: size ? [mf("width_cm", "number_integer", String(size.w)), mf("depth_cm", "number_integer", String(size.d))] : [],
         ...(vimg && { file: { originalSource: IMG(vimg), contentType: "IMAGE" } }),
       };
