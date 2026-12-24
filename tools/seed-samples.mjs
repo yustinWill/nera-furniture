@@ -38,6 +38,11 @@ const grab = (name, o = "[", c = "]") => {
 const PRODUCTS = grab("PRODUCTS"), SERIES = grab("SERIES"), SETS = grab("SETS"), SPACES = grab("SPACES", "{", "}"), SPACE_LINE = grab("SPACE_LINE", "{", "}");
 const IMG = (id) => `https://images.unsplash.com/photo-${id}?w=2400&q=80&fm=jpg`;
 const SPACE_HANDLE = { workstation: "area-kerja", meeting: "ruang-rapat", executive: "eksekutif", reception: "lobi" }; // CONTENT-MODEL §2
+// Shopify product category per kind. Only categories where the Color field (shopify.color-pattern) is allowed: Desks, Sideboards
+// and every Furniture > Tables category are NOT (checked 2026-12-25), hence Workspace Tables / Storage Cabinets as nearest fits
+const CATEGORY = { task: "fr-12-2", exec: "fr-12-2", meeting: "fr-12-2", lounge: "fr-7-1-1", desk: "fr-12-4", table: "fr-12-4-2", coffee: "fr-12-4", storage: "fr-4-12", lamp: "hg-13-5-2", "rak-buku": "fr-19-1" };
+// colour name -> Shopify base colour (only used by Shopify's filter); the dot's hex comes from the prototype
+const BASE = { "Abu-abu": 8, Abu: 8, Hitam: 1, Putih: 3, Cokelat: 7, "Cokelat muda": 7, Walnut: 7, Oak: 6, Hijau: 9, "Hijau zaitun": 9, Biru: 2, Oranye: 10 };
 const TYPE = { task: "Kursi", exec: "Kursi", meeting: "Kursi", lounge: "Kursi", desk: "Meja", table: "Meja", coffee: "Meja", storage: "Penyimpanan", lamp: "Aksesori" };
 
 // --- 1. definitions (theme/metafields.json) ---
@@ -60,19 +65,27 @@ const mf = (key, type, value) => value == null || value === "" || (Array.isArray
   : { namespace: "custom", key, type, value: typeof value === "string" ? value : JSON.stringify(value) };
 
 // --- 2. products ---
+ok(gql(`mutation { standardMetaobjectDefinitionEnable(type: "shopify--color-pattern") { userErrors { code message } } }`), ["TAKEN"]);
+const colorEntry = ([label, hex]) => ok(gql(`mutation($h: MetaobjectHandleInput!, $m: MetaobjectUpsertInput!) { metaobjectUpsert(handle: $h, metaobject: $m) { metaobject { id } userErrors { code message } } }`, {
+  h: { type: "shopify--color-pattern", handle: `${label.toLowerCase().replace(/\W+/g, "-")}-${hex.slice(1)}` },
+  m: { fields: [{ key: "label", value: label }, { key: "color", value: hex }, { key: "color_taxonomy_reference", value: JSON.stringify([`gid://shopify/TaxonomyValue/${BASE[label] ?? 2865}`]) },
+    { key: "pattern_taxonomy_reference", value: "gid://shopify/TaxonomyValue/2874" }] }, // 2865 = Multicolor, 2874 = Solid
+})).metaobject.id;
 const ids = {};
-for (const p of PRODUCTS) {
+for (const p of PRODUCTS.filter((p) => !process.env.ONLY || p.h === process.env.ONLY)) {
+  const existing = gql(`query($h: String!) { productByHandle(handle: $h) { id metafield(namespace: "custom", key: "documents") { id } } }`, { h: p.h }).productByHandle;
+  const colorIds = Object.fromEntries(p.colors.map((c) => [c[0], colorEntry(c)]));
   const opts = [{ name: "Warna", vals: p.colors.map(([n]) => ({ n })) }, ...(p.opts || [])];
   const combos = opts.reduce((acc, o) => acc.flatMap((c) => o.vals.map((v) => [...c, v])), [[]])
     .filter((c) => !(p.na || []).includes(c.map((v) => v.n).join(" / ")));
   const sources = [...new Set([...p.imgs, ...Object.values(p.vimg || {})])];
   const specs = [...(p.specs || []), ...(p.dims || []).map(([k, v]) => [k, `${v} cm`])].map(([k, v]) => `${k}: ${v}`).join("\n");
   const input = {
-    title: p.name, handle: p.h, vendor: "Nera (SAMPLE)", productType: TYPE[p.kind], status: "ACTIVE",
+    title: p.name, handle: p.h, category: `gid://shopify/TaxonomyCategory/${CATEGORY[p.h] || CATEGORY[p.kind]}`, vendor: "Nera (SAMPLE)", productType: TYPE[p.kind], status: "ACTIVE",
     descriptionHtml: (p.desc || []).map((t) => `<p>${t}</p>`).join(""),
     tags: ["sample", ...(p.spaces || []).map((s) => "ruang:" + SPACE_HANDLE[s])],
     productOptions: opts.map((o, i) => ({ name: o.name, position: i + 1, values: o.vals.map((v) => ({ name: v.n })) })),
-    files: sources.map((id) => ({ originalSource: IMG(id), alt: p.name, contentType: "IMAGE" })),
+    ...(!existing && { files: sources.map((id) => ({ originalSource: IMG(id), alt: p.name, contentType: "IMAGE" })) }), // re-run: photos stay as they are
     variants: combos.map((c, k) => {
       const size = c.find((v) => v.w);
       const vimg = p.vimg?.[c[0].n];
@@ -81,7 +94,7 @@ for (const p of PRODUCTS) {
         price: String(p.price), compareAtPrice: p.was ? String(p.was) : null,
         inventoryItem: { tracked: false, sku: `SAMPLE-${p.h}-${k + 1}` }, // vendor + SKU + tag mark the samples in the admin
         metafields: size ? [mf("width_cm", "number_integer", String(size.w)), mf("depth_cm", "number_integer", String(size.d))] : [],
-        ...(vimg && { file: { originalSource: IMG(vimg), contentType: "IMAGE" } }),
+        ...(vimg && !existing && { file: { originalSource: IMG(vimg), contentType: "IMAGE" } }),
       };
     }),
     metafields: [
@@ -95,10 +108,23 @@ for (const p of PRODUCTS) {
       mf("size_note", "multi_line_text_field", p.size), mf("specs", "multi_line_text_field", specs),
     ].filter(Boolean),
   };
+  // re-run: once Warna is linked, productSet refuses options/variants AND a metafields list (it would touch shopify.color-pattern),
+  // so the metafields go through metafieldsSet instead, which leaves the other fields alone
+  const fields = input.metafields;
+  if (existing) { delete input.productOptions; delete input.variants; delete input.metafields; }
   const r = ok(gql(`mutation($h: String!, $in: ProductSetInput!) { productSet(synchronous: true, identifier: { handle: $h }, input: $in) {
-    product { id media(first: 30) { nodes { id } } } userErrors { code field message } } }`, { h: p.h, in: input }));
-  const { id, media } = r.product;
+    product { id media(first: 30) { nodes { id } } options { id name linkedMetafield { key } optionValues { id name } } } userErrors { code field message } } }`, { h: p.h, in: input }));
+  const { id, media, options } = r.product;
+  if (existing) ok(gql(`mutation($m: [MetafieldsSetInput!]!) { metafieldsSet(metafields: $m) { userErrors { code message } } }`, { m: fields.map((m) => ({ ...m, ownerId: id })) }));
   ids[p.h] = id;
+
+  // Warna -> the category's Color field, each value -> its Color entry (CONTENT-MODEL §1); only once, a linked option can't be re-sent
+  const warna = options.find((o) => o.name === "Warna");
+  if (!warna.linkedMetafield) ok(gql(`mutation($p: ID!, $o: OptionUpdateInput!, $v: [OptionValueUpdateInput!]) {
+    productOptionUpdate(productId: $p, option: $o, optionValuesToUpdate: $v, variantStrategy: LEAVE_AS_IS) { userErrors { field message code } } }`, {
+    p: id, o: { id: warna.id, linkedMetafield: { namespace: "shopify", key: "color-pattern" } },
+    v: warna.optionValues.map((v) => ({ id: v.id, linkedMetafieldValue: colorIds[v.name] })),
+  }));
 
   // scroll story: one story_step per step, its image = the product photo the prototype uses
   const story = (p.story || []).map(([i, heading, text], k) => ok(gql(`mutation($m: MetaobjectUpsertInput!, $h: MetaobjectHandleInput!) {
@@ -107,15 +133,17 @@ for (const p of PRODUCTS) {
     m: { fields: [{ key: "image", value: media.nodes[Math.min(i, p.imgs.length - 1)].id }, { key: "heading", value: heading }, { key: "text", value: text }] },
   })).metaobject.id);
   // documents: only the sample PDFs that exist in proto/docs
-  const docs = (p.docs || []).filter((d) => d.url?.startsWith("docs/") && fs.existsSync(ROOT + "proto/" + d.url)).map((d) =>
+  const docs = existing?.metafield ? [] : (p.docs || []).filter((d) => d.url?.startsWith("docs/") && fs.existsSync(ROOT + "proto/" + d.url)).map((d) =>
     ok(gql(`mutation($f: [FileCreateInput!]!) { fileCreate(files: $f) { files { id } userErrors { code message } } }`,
       { f: [{ originalSource: PAGES + d.url, alt: d.n, contentType: "FILE" }] })).files[0].id);
   const extra = [mf("story", "list.metaobject_reference", story), mf("documents", "list.file_reference", docs)].filter(Boolean);
   if (extra.length) ok(gql(`mutation($m: [MetafieldsSetInput!]!) { metafieldsSet(metafields: $m) { userErrors { code message } } }`,
     { m: extra.map((m) => ({ ...m, ownerId: id })) }));
   publish(id);
-  console.log("product", p.h, `${combos.length} variants, ${sources.length} photos, ${story.length} story, ${docs.length} docs`);
+  console.log("product", p.h, existing ? "(updated)" : "(new)", `${combos.length} variants, ${sources.length} photos, ${story.length} story, ${docs.length} docs`);
 }
+
+if (process.env.ONLY) process.exit(0); // ONLY=<handle>: re-seed one product, leave collections alone
 
 // --- 3. collections: series (manual), spaces and categories (automated) ---
 const upsertCollection = (handle, input) => {
