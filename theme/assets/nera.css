@@ -465,7 +465,7 @@ img[data-fade] { background-color: var(--surface); }
 #buy-form { display: grid; gap: 16px; } /* theme: Shopify's product <form> wraps qty + button, so it needs .p-buy's spacing too */
 .p-buy p { margin: 0; }
 .buy-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-@media (max-width: 900px) { .p-overview { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .p-overview { grid-template-columns: minmax(0, 1fr); } } /* plain 1fr grows to the thumb row (10 photos = 712px) */
 
 .showcase { position: relative; height: 240vh; background: var(--dark); color: #f1ece4; }
 .sc-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
