@@ -5,7 +5,6 @@
     "gallery": { "type": "nera-product-gallery", "settings": {} },
     "film": { "type": "nera-product-film", "settings": {} },
     "features": { "type": "nera-product-features", "settings": {} },
-    "size": { "type": "nera-product-size", "settings": {} },
     "model": { "type": "nera-product-3d", "settings": {} },
     "lookbook": { "type": "nera-product-lookbook", "settings": {} },
     "specs": {
@@ -20,5 +19,5 @@
     "downloads": { "type": "nera-product-downloads", "settings": {} },
     "related": { "type": "nera-product-related", "settings": { "heading": "Produk lain" } }
   },
-  "order": ["main", "story", "gallery", "film", "features", "size", "model", "lookbook", "specs", "downloads", "related"]
+  "order": ["main", "story", "gallery", "film", "features", "model", "lookbook", "specs", "downloads", "related"]
 }
