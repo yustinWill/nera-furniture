@@ -517,6 +517,10 @@ function related() {
 }
 
 $$("[data-autosubmit]").forEach((s) => s.addEventListener("change", () => s.form.submit()));
+// category tabs are links now (one page per category): on a phone the current one (Aksesori) can sit past the edge
+const curTab = $(".cat-tabs [aria-current]");
+if (curTab) curTab.parentElement.scrollLeft += Math.max(0, curTab.getBoundingClientRect().right - curTab.parentElement.getBoundingClientRect().right + 16);
+
 related(); product(); story(); gallery(); video(); fit(); downloads(); roomSet(); warranty(); toTop();
 cartFetch().then(b2b).catch(() => b2b());
 if ($("[data-finder]") || $("#planner")) tools();

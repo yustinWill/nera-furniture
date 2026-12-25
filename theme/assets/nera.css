@@ -230,7 +230,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .cat-tabs input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
 .shop-tools { display: flex; align-items: center; gap: 12px; font-size: 14px; }
 .shop-tools #count { margin-right: 12px; }
-.tool { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border: 1px solid var(--line); background: transparent; font: inherit; color: inherit; cursor: pointer; transition: border-color .2s, background-color .2s; }
+.tool { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border: 1px solid var(--line); background: transparent; font: inherit; color: inherit; cursor: pointer; transition: border-color .2s, background-color .2s; }
 .tool:hover, .tool:focus-within { border-color: var(--ink); }
 .tool svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
 .sort select { border: 0; background-color: transparent; background-position: right 0 center; min-height: 0; padding: 8px 26px 8px 0; width: auto; font: inherit; cursor: pointer; }
