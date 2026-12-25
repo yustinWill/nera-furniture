@@ -7,12 +7,14 @@
       <span class="series-meta"><span>{{ collection.products_count }} produk</span></span></span>
     <a class="p-cue" href="#produk">Lihat produk</a>
   </section>
-{%- else -%}
-  <div class="wrap"><div class="head-row" style="margin-top:32px"><div>
+{%- endif -%}
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{{ routes.root_url }}">Beranda</a></li><li aria-current="page">{{ collection.title | escape }}</li></ol></nav>
+  {%- unless collection.image %}<div class="head-row"><div>
     <h1 style="font-size:clamp(36px,5vw,64px);margin:0">{{ collection.title | escape }}</h1>
     {%- if collection.description != blank %}<p class="muted">{{ collection.description | strip_html | escape }}</p>{% endif -%}
-  </div></div></div>
-{%- endif -%}
+  </div></div>{% endunless %}
+</div>
 
 {% schema %}
 { "name": "Koleksi: hero", "class": "nera-collection-hero", "settings": [] }

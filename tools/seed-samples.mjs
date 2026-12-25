@@ -147,6 +147,7 @@ if (process.env.ONLY) process.exit(0); // ONLY=<handle>: re-seed one product, le
 
 // --- 3. collections: series (manual), spaces and categories (automated) ---
 const upsertCollection = (handle, input) => {
+  input = { sortOrder: "MANUAL", ...input }; // "Unggulan" = the order staff drag in the admin (the API default is MOST_RELEVANT)
   const found = gql(`query($h: String!) { collectionByHandle(handle: $h) { id } }`, { h: handle }).collectionByHandle;
   const r = found
     ? ok(gql(`mutation($in: CollectionInput!) { collectionUpdate(input: $in) { collection { id } userErrors { field message } } }`, { in: { ...input, id: found.id, ruleSet: undefined } }))
@@ -166,8 +167,11 @@ for (const [k, h] of Object.entries(SPACE_HANDLE)) {
   upsertCollection(h, { title: SPACES[k], descriptionHtml: `<p>${SPACE_LINE[k]}</p>`, ...(photo && { image: { src: IMG(photo), altText: SPACES[k] } }),
     ruleSet: { appliedDisjunctively: false, rules: [{ column: "TAG", relation: "EQUALS", condition: "ruang:" + h }] } });
 }
-for (const t of [...new Set(Object.values(TYPE))])
+const TYPES = [...new Set(Object.values(TYPE))];
+for (const t of TYPES)
   upsertCollection(t.toLowerCase(), { title: t, ruleSet: { appliedDisjunctively: false, rules: [{ column: "TYPE", relation: "EQUALS", condition: t }] } });
+// Shopify's built-in /collections/all is titled "Products"; a real collection with handle "all" replaces it (any of the four types = every product)
+upsertCollection("all", { title: "Semua produk", ruleSet: { appliedDisjunctively: true, rules: TYPES.map((t) => ({ column: "TYPE", relation: "EQUALS", condition: t })) } });
 
 fs.rmSync(TMP, { recursive: true, force: true });
 console.log("done");

@@ -222,11 +222,11 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 /* shop */
 .shop-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; margin: 8px 0 40px; }
 .cat-tabs { display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; }
-.cat-tabs label { position: relative; cursor: pointer; white-space: nowrap; }
+.cat-tabs label, .cat-tabs a { text-decoration: none; position: relative; cursor: pointer; white-space: nowrap; }
 .cat-tabs input { position: absolute; opacity: 0; pointer-events: none; }
 .cat-tabs span { display: block; padding: 6px 0; color: var(--muted); border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
-.cat-tabs label:hover span, .cat-tabs input:checked + span { color: var(--ink); }
-.cat-tabs input:checked + span { border-color: var(--ink); }
+.cat-tabs label:hover span, .cat-tabs a:hover span, .cat-tabs input:checked + span, .cat-tabs [aria-current] span { color: var(--ink); }
+.cat-tabs input:checked + span, .cat-tabs [aria-current] span { border-color: var(--ink); }
 .cat-tabs input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
 .shop-tools { display: flex; align-items: center; gap: 12px; font-size: 14px; }
 .shop-tools #count { margin-right: 12px; }

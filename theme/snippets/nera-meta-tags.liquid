@@ -11,12 +11,12 @@
 {%- endif %}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":{{ shop.name | json }},"url":{{ shop.url | json }}}</script>
 {%- comment -%}
-  BreadcrumbList mirrors the visible .crumbs trail (Beranda → page), which only nera-series-page (collection.series)
-  and nera-room-set (metaobject/room_set) render. Add a branch here when another template gets visible crumbs.
+  BreadcrumbList mirrors the visible .crumbs trail (Beranda → page), which collection pages (nera-collection-hero,
+  nera-series-page) and nera-room-set (metaobject/room_set) render. Add a branch here when another template gets visible crumbs.
 {%- endcomment -%}
 {%- liquid
   assign crumb = blank
-  if template.name == 'collection' and template.suffix == 'series'
+  if template.name == 'collection'
     assign crumb = collection.title
   elsif metaobject.system.type == 'room_set'
     assign crumb = metaobject.name.value

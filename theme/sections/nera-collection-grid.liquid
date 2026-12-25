@@ -5,6 +5,10 @@
 {%- paginate collection.products by section.settings.per_page -%}
 <div class="wrap" id="produk">
   <form class="shop-bar" id="ff" toolname="filter_products" tooldescription="Filter and sort the products in this collection." toolautosubmit action="{{ collection.url }}">
+    {%- assign tabs = 'all,kursi,meja,penyimpanan,aksesori' | split: ',' -%}
+    {%- if tabs contains collection.handle -%}
+      <nav class="cat-tabs" aria-label="Kategori">{% for h in tabs %}<a href="{{ routes.collections_url }}/{{ h }}"{% if h == collection.handle %} aria-current="page"{% endif %}><span>{% if h == 'all' %}Semua{% else %}{{ collections[h].title | escape }}{% endif %}</span></a>{% endfor %}</nav>
+    {%- endif -%}
     <div class="shop-tools">
       <span class="muted">{{ collection.products_count }} produk</span>
       {%- if collection.filters.size > 0 -%}
@@ -22,7 +26,8 @@
       {%- if section.settings.show_sort -%}
         <label class="sort tool"><span class="muted">Urutkan:</span>
           <select name="sort_by" data-autosubmit toolparamdescription="Sort order (Shopify sort_by value)">
-            {%- for o in collection.sort_options %}<option value="{{ o.value }}"{% if o.value == collection.sort_by %} selected{% endif %}>{{ o.name }}</option>{% endfor -%}
+            <option value="{{ collection.default_sort_by }}">Unggulan</option>
+            {%- for o in collection.sort_options %}{% case o.value %}{% when 'price-ascending', 'price-descending' %}<option value="{{ o.value }}"{% if o.value == collection.sort_by %} selected{% endif %}>Harga {% if o.value == 'price-ascending' %}terendah{% else %}tertinggi{% endif %}</option>{% endcase %}{% endfor -%}
           </select></label>
       {%- endif -%}
     </div>
