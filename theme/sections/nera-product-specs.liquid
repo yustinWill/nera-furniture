@@ -12,7 +12,7 @@
 <section class="section p-specs" id="spesifikasi" data-nav="Spesifikasi">
   <div class="wrap">
     <div class="print-head">{% if product.featured_media %}{{ product.featured_media | image_url: width: 400 | image_tag: alt: '' }}{% endif %}<div><p class="label">{{ shop.name }} · Lembar spesifikasi</p><h1>{{ product.title | escape }}</h1><p>{{ product.price | money_without_trailing_zeros }}</p></div></div>
-    <div><h2>Spesifikasi</h2></div>
+    <div><h2>Spesifikasi</h2>{% render 'nera-downloads', product: product %}</div>
     <div>
       <dl class="spec-table">
         {%- capture kl %}{% render 'nera-kind-label', kind: kind %}{% endcapture -%}

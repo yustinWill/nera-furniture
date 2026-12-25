@@ -16,8 +16,7 @@
       "block_order": ["ship", "warranty"],
       "settings": {}
     },
-    "downloads": { "type": "nera-product-downloads", "settings": {} },
     "related": { "type": "nera-product-related", "settings": { "heading": "Produk lain" } }
   },
-  "order": ["main", "story", "gallery", "film", "features", "model", "lookbook", "specs", "downloads", "related"]
+  "order": ["main", "story", "gallery", "film", "features", "model", "lookbook", "specs", "related"]
 }
