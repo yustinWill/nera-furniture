@@ -1,6 +1,6 @@
 // Seeds a Shopify store with the theme's metafield definitions and the prototype's sample catalogue
 // (proto/app.js: PRODUCTS, SERIES, SPACES). Every product is tagged "sample" so it can be found and removed.
-// Run: node tools/seed-samples.mjs <store>.myshopify.com   (needs `shopify store auth` with product/file/metaobject scopes)
+// Run: node tools/seed-samples.mjs <store>.myshopify.com   (needs `shopify store auth` with product, publication, file, metaobject, content and online_store_navigation scopes)
 // Re-runnable: definitions that exist are skipped, products and collections are upserted by handle.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -172,6 +172,47 @@ for (const t of TYPES)
   upsertCollection(t.toLowerCase(), { title: t, ruleSet: { appliedDisjunctively: false, rules: [{ column: "TYPE", relation: "EQUALS", condition: t }] } });
 // Shopify's built-in /collections/all is titled "Products"; a real collection with handle "all" replaces it (any of the four types = every product)
 upsertCollection("all", { title: "Semua produk", ruleSet: { appliedDisjunctively: true, rules: TYPES.map((t) => ({ column: "TYPE", relation: "EQUALS", condition: t })) } });
+
+// --- 4. room sets (metaobject room_set; its web page is /pages/ruang/<slug>): photos uploaded on the first run only ---
+for (const s of SETS) {
+  const h = { type: "room_set", handle: s.slug };
+  const had = gql(`query($h: MetaobjectHandleInput!) { metaobjectByHandle(handle: $h) { id } }`, { h }).metaobjectByHandle;
+  const file = (id) => ok(gql(`mutation($f: [FileCreateInput!]!) { fileCreate(files: $f) { files { id } userErrors { code message } } }`,
+    { f: [{ originalSource: IMG(id), alt: s.name, contentType: "IMAGE" }] })).files[0].id;
+  const fields = [["name", s.name], ["room_type", s.type], ["story", s.story], ["width_cm", String(s.w)], ["depth_cm", String(s.d)],
+    ["plan", JSON.stringify(s.plan)], ["extras", s.extra && JSON.stringify(s.extra)],
+    ...(had ? [] : [["photo", file(s.photo)], ["gallery", s.gallery && JSON.stringify(s.gallery.map(file))]])]
+    .filter(([, v]) => v).map(([key, value]) => ({ key, value }));
+  ok(gql(`mutation($h: MetaobjectHandleInput!, $m: MetaobjectUpsertInput!) { metaobjectUpsert(handle: $h, metaobject: $m) { metaobject { id } userErrors { code message } } }`,
+    { h, m: { fields, capabilities: { publishable: { status: "ACTIVE" } } } }));
+  console.log("room set", s.slug);
+}
+
+// --- 5. pages (docs/INTEGRATION.md §5; needs read_content/write_content) ---
+const pageId = {};
+for (const [handle, title, templateSuffix] of [["rekomendasi", "Rekomendasi Produk", "rekomendasi"], ["perencana", "Perencana ruang", "perencana"],
+  ["b2b", "Untuk Bisnis", "b2b"], ["garansi", "Cek garansi", "garansi"], ["inspirasi", "Inspirasi ruang", "inspirasi"], ["contact", "Hubungi kami", ""]]) {
+  const found = gql(`query($q: String!) { pages(first: 1, query: $q) { nodes { id } } }`, { q: `handle:${handle}` }).pages.nodes[0];
+  pageId[handle] = found?.id || ok(gql(`mutation($p: PageCreateInput!) { pageCreate(page: $p) { page { id } userErrors { code message } } }`,
+    { p: { handle, title, templateSuffix, isPublished: true } })).page.id;
+  console.log("page", handle, found ? "(kept)" : "(new)");
+}
+
+// --- 6. main menu as the demo's header (needs read/write_online_store_navigation). A child with children = a mega column ---
+const colId = (h) => gql(`query($h: String!) { collectionByHandle(handle: $h) { id } }`, { h }).collectionByHandle.id;
+const col = (h, title, items = []) => ({ title, type: "COLLECTION", resourceId: colId(h), items });
+const pg = (h, title, items = []) => ({ title, type: "PAGE", resourceId: pageId[h], items });
+const menu = gql(`{ menus(first: 20) { nodes { id handle } } }`).menus.nodes.find((m) => m.handle === "main-menu");
+ok(gql(`mutation($id: ID!, $items: [MenuItemUpdateInput!]!) { menuUpdate(id: $id, title: "Main menu", handle: "main-menu", items: $items) { menu { id } userErrors { code message } } }`, {
+  id: menu.id, items: [
+    col("all", "Produk", [
+      col("all", "Kategori", [...TYPES.map((t) => col(t.toLowerCase(), t)), col("all", "Semua produk")]),
+      col("all", "Koleksi", SERIES.map((s) => col(s.slug, s.name))),
+    ]),
+    pg("inspirasi", "Ruang", [...Object.entries(SPACE_HANDLE).map(([k, h]) => col(h, SPACES[k])), pg("inspirasi", "Inspirasi ruang")]),
+    pg("b2b", "Untuk Bisnis", [pg("inspirasi", "Inspirasi ruang"), { title: "Konsultasi & penawaran", type: "HTTP", url: "/pages/b2b#form", items: [] }]),
+  ] }));
+console.log("main menu");
 
 fs.rmSync(TMP, { recursive: true, force: true });
 console.log("done");

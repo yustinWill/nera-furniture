@@ -49,7 +49,7 @@
       {%- capture json -%}
         {%- for h in handles -%}
           {%- assign p = all_products[h] -%}
-          {%- if p.id -%}
+          {%- if h != blank and p.id -%}{%- comment -%} ',a,,b,' splits with empty entries between handles {%- endcomment -%}
             {%- assign q = 0 -%}
             {%- for row in plan %}{% if row[0] == h %}{% assign q = q | plus: 1 %}{% endif %}{% endfor -%}
             {%- for row in extras %}{% if row[0] == h %}{% assign q = q | plus: row[1] %}{% endif %}{% endfor -%}

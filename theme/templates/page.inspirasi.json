@@ -1,0 +1,4 @@
+{
+  "sections": { "main": { "type": "nera-inspirasi", "settings": { "rooms": ["area-kerja-terbuka", "ruang-kerja-pribadi", "kerja-dari-rumah", "ruang-rapat-kecil", "ruang-rapat-enam-orang", "studio-kolaborasi", "ruang-direksi", "ruang-rapat-pimpinan", "lobi", "lounge-kantor"], "hero": "ruang-direksi" } } },
+  "order": ["main"]
+}

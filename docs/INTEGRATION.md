@@ -97,6 +97,7 @@ prototype are demo data: only Rexus's product sheet goes in.
 | Perencana ruang | `perencana` | `page.perencana` |
 | Untuk Bisnis | `b2b` | `page.b2b` |
 | Cek garansi | `garansi` | `page.garansi` |
+| Inspirasi ruang | `inspirasi` | `page.inspirasi` (all room sets; order = the section's room list) |
 | Hubungi kami | `contact` | `page` (default) |
 
 4. Settings › Policies: privacy, terms, refund, shipping (Rexus's legal text).

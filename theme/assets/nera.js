@@ -517,6 +517,12 @@ function related() {
 }
 
 $$("[data-autosubmit]").forEach((s) => s.addEventListener("change", () => s.form.submit()));
+// Inspirasi ruang: room-type pills show only that type's tiles (as proto projects())
+$("#insp-filter")?.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-t]"); if (!b) return;
+  $$("[data-t]", e.currentTarget).forEach((x) => x.setAttribute("aria-pressed", x === b));
+  $$(".m-tile").forEach((x) => (x.hidden = Boolean(b.dataset.t) && x.dataset.type !== b.dataset.t));
+});
 // category tabs are links now (one page per category): on a phone the current one (Aksesori) can sit past the edge
 const curTab = $(".cat-tabs [aria-current]");
 if (curTab) curTab.parentElement.scrollLeft += Math.max(0, curTab.getBoundingClientRect().right - curTab.parentElement.getBoundingClientRect().right + 16);
