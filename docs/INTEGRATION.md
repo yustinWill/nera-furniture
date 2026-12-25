@@ -139,8 +139,8 @@ every push to that branch.
 
 ## 8. Theme editor (Online Store › Themes › Customize)
 
-1. **Theme settings**: style (hangat / okamura), colours, fonts, favicon, **Halaman konsultasi bisnis** = the
-   `b2b` page. Note: the okamura preset overrides some colours in CSS, so colour settings show fully in "hangat".
+1. **Theme settings**: colours, fonts, favicon, **Halaman konsultasi bisnis** = the `b2b` page. Note: the fixed
+   `data-gaya="nera"` look overrides some colours in CSS, so not every colour setting shows.
 2. **Header**: menu `main-menu`; the two mega-card blocks (Rekomendasi Produk → `Produk`, Perencana ruang →
    `Ruang`) via their "Tampil di menu" setting; logo.
 3. **Footer**: contact text, social links, one block per footer menu.

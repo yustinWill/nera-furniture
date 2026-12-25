@@ -91,7 +91,7 @@ Section settings and blocks: things staff change, but which are not per-product 
 | page `perencana` | `nera-planner` | blocks `template` (label, width_cm, depth_cm, items: one `handle × jumlah` per line) |
 | page `b2b` | `nera-b2b-form` | heading, text, image, submit and thank-you texts; blocks `field` (label, type text/email/tel/select/checkbox/textarea, options, required) — decided 2026-12-11. An email field always posts as `contact[email]` (Shopify needs it); a hidden `contact[Lampiran]` carries the cart / room plan; the message is tagged `b2b-konsultasi` |
 | page `garansi` | `nera-warranty` | heading, text, warranty system URL; blocks `faq` (question, answer) |
-| theme settings | `config/settings_schema.json` | colours, fonts, style preset (hangat / okamura), `b2b_page` (target of every "Minta penawaran" link) |
+| theme settings | `config/settings_schema.json` | colours, fonts, `b2b_page` (target of every "Minta penawaran" link) |
 
 ## 5. Stays in code (not editable from the admin)
 

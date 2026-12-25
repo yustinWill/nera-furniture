@@ -8,7 +8,7 @@ const SPACES = {
   executive: "Ruang eksekutif", reception: "Lobi & lounge",
 };
 
-/* Scene photos per style: warm wood/beige for "hangat" (Kinnarps), white/grey for "okamura". Unsplash photo ids. */
+/* Scene photos per style: warm wood/beige for "hangat" (Kinnarps), white/grey for "nera". Unsplash photo ids. */
 const SCENES = {
   hangat: {
     workstation: "1700809887580-d4deec386633", meeting: "1764810815228-b7f9432eec5c",
@@ -16,7 +16,7 @@ const SCENES = {
     storage: "1693892985308-44965a6060d1", corporate: "1765371512971-9d4da531d004", execroom: "1777264935754-aa53096c2d68",
     studio: "1772751541531-e084e8f56630", home: "1596022326953-84f20bfebb77",
   },
-  okamura: {
+  nera: {
     workstation: "1577412647305-991150c7d163", meeting: "1582653291997-079a1c04e5a1",
     focus: "1756480089667-3db4864409ab", executive: "1518455027359-f3f8164ba6bd", reception: "1652803723541-ffc5a8783329",
     storage: "1763306934305-39de4bbf19d9", corporate: "1431540015161-0bf868a2d407", execroom: "1745970347652-8f22f5d7d3ba",
@@ -255,7 +255,7 @@ function setImg(img, id) {
   img.src = IMG(id, w, r);
 }
 // scene images; called on load and after dynamic renders
-const paintScenes = (root = document) => $$("img[data-scene]", root).forEach((img) => setImg(img, SCENES.okamura[img.dataset.scene] || SCENES.hangat[img.dataset.scene]));
+const paintScenes = (root = document) => $$("img[data-scene]", root).forEach((img) => setImg(img, SCENES.nera[img.dataset.scene] || SCENES.hangat[img.dataset.scene]));
 const scene = (key, w, r, alt, sizes = "") => `<img data-scene="${key}" data-w="${w}" data-r="${r}" ${sizes && `data-sizes="${sizes}"`} alt="${alt}">`;
 const LOADED = new Set(); // img src values that finished loading once: re-rendered copies show at once, no fade
 const lq = (id, w, r) => (LOADED.has(IMG(id, w, r)) ? "" : "data-fade");
@@ -451,7 +451,7 @@ const pages = {
     $("#hero-tag").textContent = L.tag || lp.tag;
     $("#hero-count").textContent = L.items.length + " produk";
     Object.assign($(".hero-link"), { href: `collection.html?k=${L.slug}`, ariaLabel: `Koleksi ${L.name}` });
-    // Okamura style only: series rows (lifestyle photo | product on grey). Shopify: "series" section with blocks.
+    // Series rows (lifestyle photo | product on grey). Shopify: "series" section with blocks.
     // lifestyle photo | packshot + series name, both from the product's own media
     // series rows: one collection each, photo from its lead product; no prices here
     $("#series").innerHTML = SERIES.slice(1).map((s) => { const p = byH(s.lead); return `<a class="series-row" href="collection.html?k=${s.slug}">${pimg(p, 2000, BLEED_SQ, pic(p, 2), 1.78, `Koleksi ${s.name}`)}

@@ -1,5 +1,5 @@
 /* Rexus office furniture — prototype. Tokens map 1:1 to Shopify theme settings (settings_schema.json).
-   Default = "hangat" (Kinnarps-like). [data-gaya="okamura"] = second style preset, overrides at the end. */
+   Default = "hangat" (Kinnarps-like). [data-gaya="nera"] = second style preset, overrides at the end. */
 :root {
   --bg: #f5f2ec; --surface: #ebe6dd; --ink: #1c1917; --muted: #6f665d; --line: #d9d2c7;
   --accent: #5a4636; --dark: #171412; --ok: #2f6b45; --warn: #9a3b26; --cta: #d4bf86; --field: #fbf9f6;
@@ -46,7 +46,7 @@ p { margin: 0 0 1em; }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   /* one surface for the bar and its Produk/Ruang menu. The bar's layer is ::after, not the header: backdrop-filter or
      view-transition-name on the header makes it a backdrop root, and the menu inside could then only blur the header's own pixels
-     (hence view-transition-name sits on the logo and tools). :root outweighs the okamura look's solid-white menu. */
+     (hence view-transition-name sits on the logo and tools). :root outweighs the nera look's solid-white menu. */
   .site-header { background: transparent; }
   .site-header::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: color-mix(in srgb, var(--bg) 92%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
   .site-header .bar { position: relative; z-index: 1; }
@@ -312,8 +312,8 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .pl-pop-act button + button { border-left: 1px solid var(--line); }
 .pl-pop-act [data-act="x"] { color: var(--warn); }
 @media (max-width: 900px) { .pl { grid-template-columns: 1fr; } .pl-main { position: relative; top: 0; } }
-[data-gaya="okamura"] .pl-stats dt { text-transform: none; letter-spacing: .01em; font-size: 13px; }
-[data-gaya="okamura"] .pl-stats dd { font-weight: 300; }
+[data-gaya="nera"] .pl-stats dt { text-transform: none; letter-spacing: .01em; font-size: 13px; }
+[data-gaya="nera"] .pl-stats dd { font-weight: 300; }
 
 /* mini plan (lookbook, cart peek) */
 .pl-mini { width: 100%; height: auto; display: block; background: var(--field); }
@@ -430,7 +430,7 @@ img[data-fade] { background-color: var(--surface); }
   body { background: #fff; }
 }
 
-/* ---------- product page (reference: Okamura product page) ---------- */
+/* ---------- product page  ---------- */
 .swatches { display: flex; gap: 10px; flex-wrap: wrap; }
 .swatches button { width: 36px; height: 36px; border: 1px solid rgba(0,0,0,.12); background: var(--c); cursor: pointer; padding: 0; outline-offset: 4px; }
 .swatches button[aria-checked=true] { outline: 1.5px solid var(--ink); }
@@ -475,7 +475,7 @@ img[data-fade] { background-color: var(--surface); }
 .sc-model.photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.12; translate: 0 calc((.5 - var(--f, 0)) * 6%); transition: opacity .45s ease, scale .6s ease; }
 .sc-model.photos img.on { opacity: 1; scale: 1.08; } /* the photo drifts 6% while its step scrolls (follows the scroll, no lag); 8% overscan keeps the edges hidden */
 .sc-model.photos::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--dark) 0%, transparent 38%), linear-gradient(0deg, rgba(0,0,0,.35), transparent 30%); }
-[data-gaya="okamura"] .sc-model.photos::after { background: linear-gradient(90deg, #121212 0%, transparent 38%), linear-gradient(0deg, rgba(0,0,0,.35), transparent 30%); }
+[data-gaya="nera"] .sc-model.photos::after { background: linear-gradient(90deg, #121212 0%, transparent 38%), linear-gradient(0deg, rgba(0,0,0,.35), transparent 30%); }
 .sc-credit { position: absolute; right: var(--gutter); bottom: 22px; margin: 0; font-size: 11px; color: rgba(241,236,228,.55); }
 @media (prefers-reduced-motion: reduce) { .sc-model.photos img, .sc-model.photos img.on { transition: none; scale: none; translate: none; } }
 .sc-copy { position: relative; height: 100%; display: grid; align-content: center; pointer-events: none; }
@@ -500,8 +500,8 @@ img[data-fade] { background-color: var(--surface); }
   .sc-meter b { font-size: 56px; }
   .sc-credit { left: var(--gutter); bottom: 54px; text-align: center; }
   .sc-model.photos { top: 36%; bottom: 0; }
-  .sc-model.photos::after, [data-gaya="okamura"] .sc-model.photos::after { background: linear-gradient(180deg, var(--dark) 0%, transparent 22%), linear-gradient(0deg, rgba(0,0,0,.45), transparent 30%); }
-  [data-gaya="okamura"] .sc-model.photos::after { background: linear-gradient(180deg, #121212 0%, transparent 22%), linear-gradient(0deg, rgba(0,0,0,.45), transparent 30%); }
+  .sc-model.photos::after, [data-gaya="nera"] .sc-model.photos::after { background: linear-gradient(180deg, var(--dark) 0%, transparent 22%), linear-gradient(0deg, rgba(0,0,0,.45), transparent 30%); }
+  [data-gaya="nera"] .sc-model.photos::after { background: linear-gradient(180deg, #121212 0%, transparent 22%), linear-gradient(0deg, rgba(0,0,0,.45), transparent 30%); }
 }
 
 .p-gallery { display: grid; grid-template-columns: 1.65fr 1fr; grid-template-rows: auto auto; gap: 2px; }
@@ -535,55 +535,55 @@ img[data-fade] { background-color: var(--surface); }
 @media (max-width: 600px) { .spec-table div { grid-template-columns: 1fr; gap: 2px; } }
 @media (max-width: 900px) { .p-specs .wrap { grid-template-columns: 1fr; } }
 
-/* reference look per style: Kinnarps = serif name bottom-left; Okamura = small centred name + tagline */
-[data-gaya="okamura"] .p-hero { align-items: center; height: min(calc(100svh - 68px), 900px); }
-[data-gaya="okamura"] .p-hero-copy { text-align: center; padding: 0 var(--gutter); }
-[data-gaya="okamura"] .p-hero h1 { font-size: clamp(40px, 5vw, 76px); margin: 8px auto 10px; max-width: none; }
-[data-gaya="okamura"] .p-hero::after { background: rgba(0,0,0,.28); }
-[data-gaya="okamura"] .showcase { background: #121212; }
-[data-gaya="okamura"] .sc-steps h2, [data-gaya="okamura"] .sc-meter b { font-weight: 200; }
-[data-gaya="okamura"] .feat-copy, [data-gaya="okamura"] .p-features { background: #efefef; }
-[data-gaya="okamura"] .p-statement { font-weight: 300; }
+/* reference look per style: Kinnarps = serif name bottom-left; nera = small centred name + tagline */
+[data-gaya="nera"] .p-hero { align-items: center; height: min(calc(100svh - 68px), 900px); }
+[data-gaya="nera"] .p-hero-copy { text-align: center; padding: 0 var(--gutter); }
+[data-gaya="nera"] .p-hero h1 { font-size: clamp(40px, 5vw, 76px); margin: 8px auto 10px; max-width: none; }
+[data-gaya="nera"] .p-hero::after { background: rgba(0,0,0,.28); }
+[data-gaya="nera"] .showcase { background: #121212; }
+[data-gaya="nera"] .sc-steps h2, [data-gaya="nera"] .sc-meter b { font-weight: 200; }
+[data-gaya="nera"] .feat-copy, [data-gaya="nera"] .p-features { background: #efefef; }
+[data-gaya="nera"] .p-statement { font-weight: 300; }
 
-/* ---------- gaya Okamura: cool neutral, one light sans, sentence case, product-led ----------
+/* ---------- gaya nera: cool neutral, one light sans, sentence case, product-led ----------
    Header: logo left, menu right without chevrons, compact dropdown cards, transparent over the home hero, ☰ always.
    Shopify: second style preset (colors + font_picker), not a separate theme.
    ponytail: system "Avenir Next" stands in for Duplicate Sans (commercial); final = licensed or free look-alike self-hosted. */
-[data-gaya="okamura"] {
+[data-gaya="nera"] {
   --bg: #ffffff; --surface: #efefef; --ink: #272727; --muted: #666666; --line: #e4e4e4; --accent: #272727; --dark: #111111; --field: #ffffff;
   --serif: "Avenir Next", Avenir, "Helvetica Neue", -apple-system, "Segoe UI", Arial, sans-serif; --sans: var(--serif);
 }
-[data-gaya="okamura"] h1, [data-gaya="okamura"] h2, [data-gaya="okamura"] h3, [data-gaya="okamura"] legend.q { font-weight: 300; letter-spacing: -.015em; line-height: 1.1; }
-[data-gaya="okamura"] :is(.label, .btn, .link, footer.site h2, .field > span, legend, details.acc summary, .tabs button, .mega-h) { text-transform: none; letter-spacing: .01em; }
-[data-gaya="okamura"] :is(.label, .field > span, legend, details.acc summary, .tabs button) { font-size: 13px; }
-[data-gaya="okamura"] .btn, [data-gaya="okamura"] .link { font-size: 14px; }
-[data-gaya="okamura"] .btn { border-radius: 999px; }
-[data-gaya="okamura"] .facts b, [data-gaya="okamura"] .bundle b { font-weight: 300; }
-[data-gaya="okamura"] .utility, [data-gaya="okamura"] .btn.cta, [data-gaya="okamura"] .mm > button::after { display: none; }
-[data-gaya="okamura"] .site-header { border-bottom-color: transparent; }
-[data-gaya="okamura"] .site-header .bar { grid-template-columns: auto 1fr auto; }
-[data-gaya="okamura"] .wordmark { font-weight: 600; font-size: 22px; letter-spacing: .04em; }
-[data-gaya="okamura"] .mainnav { justify-content: flex-end; gap: 36px; font-size: 15px; font-weight: 500; }
-[data-gaya="okamura"] .mm { position: relative; }
-[data-gaya="okamura"] .mega { left: -28px; right: auto; top: calc(100% - 6px); width: 460px; background: #fff; border: 0; border-radius: 4px; padding: 22px 28px; box-shadow: 0 16px 48px rgba(0,0,0,.12); }
-[data-gaya="okamura"] .mega .wrap { padding: 0; }
-[data-gaya="okamura"] .mega-title { font-size: 15px; font-weight: 500; margin-bottom: 14px; }
-[data-gaya="okamura"] .mega-cols { grid-template-columns: 1fr 1fr; gap: 18px 28px; }
-[data-gaya="okamura"] .mega-h { font-size: 13px; font-weight: 600; }
-[data-gaya="okamura"] .mega-spaces { grid-template-columns: 1fr 1fr; gap: 10px 28px; }
-[data-gaya="okamura"] .mega-spaces img { display: none; }
-[data-gaya="okamura"] .mega-foot { margin-top: 18px; padding-top: 14px; }
-[data-gaya="okamura"] .burger { display: grid; }
-[data-gaya="okamura"] .tile.photo::after { background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.4)); }
-[data-gaya="okamura"] .band { background: var(--surface); color: var(--ink); }
-[data-gaya="okamura"] .band .label { color: var(--muted); }
-[data-gaya="okamura"] .band .btn { background: var(--ink); color: #fff; border-color: var(--ink); }
-[data-gaya="okamura"] .notice { background: #f6f6f6; }
-[data-gaya="okamura"] .rec, [data-gaya="okamura"] .bundle { border-radius: 4px; }
-[data-gaya="okamura"] footer.site { color: #9a9a9a; }
-[data-gaya="okamura"] :is(footer.site h2, footer.site .wordmark) { color: #eee; }
+[data-gaya="nera"] h1, [data-gaya="nera"] h2, [data-gaya="nera"] h3, [data-gaya="nera"] legend.q { font-weight: 300; letter-spacing: -.015em; line-height: 1.1; }
+[data-gaya="nera"] :is(.label, .btn, .link, footer.site h2, .field > span, legend, details.acc summary, .tabs button, .mega-h) { text-transform: none; letter-spacing: .01em; }
+[data-gaya="nera"] :is(.label, .field > span, legend, details.acc summary, .tabs button) { font-size: 13px; }
+[data-gaya="nera"] .btn, [data-gaya="nera"] .link { font-size: 14px; }
+[data-gaya="nera"] .btn { border-radius: 999px; }
+[data-gaya="nera"] .facts b, [data-gaya="nera"] .bundle b { font-weight: 300; }
+[data-gaya="nera"] .utility, [data-gaya="nera"] .btn.cta, [data-gaya="nera"] .mm > button::after { display: none; }
+[data-gaya="nera"] .site-header { border-bottom-color: transparent; }
+[data-gaya="nera"] .site-header .bar { grid-template-columns: auto 1fr auto; }
+[data-gaya="nera"] .wordmark { font-weight: 600; font-size: 22px; letter-spacing: .04em; }
+[data-gaya="nera"] .mainnav { justify-content: flex-end; gap: 36px; font-size: 15px; font-weight: 500; }
+[data-gaya="nera"] .mm { position: relative; }
+[data-gaya="nera"] .mega { left: -28px; right: auto; top: calc(100% - 6px); width: 460px; background: #fff; border: 0; border-radius: 4px; padding: 22px 28px; box-shadow: 0 16px 48px rgba(0,0,0,.12); }
+[data-gaya="nera"] .mega .wrap { padding: 0; }
+[data-gaya="nera"] .mega-title { font-size: 15px; font-weight: 500; margin-bottom: 14px; }
+[data-gaya="nera"] .mega-cols { grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+[data-gaya="nera"] .mega-h { font-size: 13px; font-weight: 600; }
+[data-gaya="nera"] .mega-spaces { grid-template-columns: 1fr 1fr; gap: 10px 28px; }
+[data-gaya="nera"] .mega-spaces img { display: none; }
+[data-gaya="nera"] .mega-foot { margin-top: 18px; padding-top: 14px; }
+[data-gaya="nera"] .burger { display: grid; }
+[data-gaya="nera"] .tile.photo::after { background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.4)); }
+[data-gaya="nera"] .band { background: var(--surface); color: var(--ink); }
+[data-gaya="nera"] .band .label { color: var(--muted); }
+[data-gaya="nera"] .band .btn { background: var(--ink); color: #fff; border-color: var(--ink); }
+[data-gaya="nera"] .notice { background: #f6f6f6; }
+[data-gaya="nera"] .rec, [data-gaya="nera"] .bundle { border-radius: 4px; }
+[data-gaya="nera"] footer.site { color: #9a9a9a; }
+[data-gaya="nera"] :is(footer.site h2, footer.site .wordmark) { color: #eee; }
 
-/* series: huge thin name + lifestyle photo | product on grey (Okamura home pattern) */
+/* series: huge thin name + lifestyle photo | product on grey */
 .series-name { display: block; font-weight: 200; font-size: clamp(56px, 9vw, 140px); line-height: .9; letter-spacing: -.02em; margin: 0 0 16px; }
 .hero .series-name { font-size: clamp(72px, 14vw, 210px); }
 .hero .series-tag { font-size: clamp(22px, 2.4vw, 32px); max-width: 32ch; text-wrap: balance; }
@@ -720,7 +720,7 @@ img[data-fade] { background-color: var(--surface); }
 .mega-feat img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background-color: var(--surface); }
 .mega-feat b { font-weight: 500; }
 .mega-feat:hover b { text-decoration: underline; }
-[data-gaya="okamura"] #mm-produk { width: min(720px, calc(100vw - 32px)); left: -300px; }
+[data-gaya="nera"] #mm-produk { width: min(720px, calc(100vw - 32px)); left: -300px; }
 /* space page: name + one line, a room gallery, then the products */
 .sh-products { margin: clamp(56px, 7vw, 96px) 0 8px; font-size: clamp(26px, 2.6vw, 36px); }
 /* Untuk Bisnis: hero, showcase, steps, consultation */
@@ -1065,8 +1065,8 @@ html:has(#lb[open]) { overflow: hidden; }
 .utility .promo::after { content: " →"; }
 .utility:has(.promo) .wrap > span { display: none; }
 .utility:has(.promo) { display: block; } /* a running promotion always shows, in every look */
-[data-gaya="okamura"] .utility nav { display: none; } /* okamura has no utility bar: promotion only */
-[data-gaya="okamura"] .utility .wrap { justify-content: center; }
+[data-gaya="nera"] .utility nav { display: none; } /* nera has no utility bar: promotion only */
+[data-gaya="nera"] .utility .wrap { justify-content: center; }
 @media (max-width: 980px) { .utility:has(.promo) nav { display: none; } .utility:has(.promo) .wrap { justify-content: center; } }
 .price s, .meta s, .rec s { color: var(--muted); font-size: .8em; margin-left: .35em; }
 .price small { display: block; margin-top: 6px; font-size: 13px; color: var(--muted); }
@@ -1145,7 +1145,7 @@ body:has(:is(input, textarea, select):focus) .to-top { display: none; }
   .grid.editorial > .card:nth-child(5n+3):nth-last-child(2) .card-img, .grid.editorial > .card:nth-child(5n+4):last-child .card-img { aspect-ratio: 1; }
 }
 
-/* Rekomendasi Produk: home band, buy-box link. Colours inherit, so the band reads on the dark default band and the light okamura one */
+/* Rekomendasi Produk: home band, buy-box link. Colours inherit, so the band reads on the dark default band and the light nera one */
 .reco-band h2 { font-size: clamp(30px, 3.6vw, 48px); margin: 10px 0 16px; }
 .reco-band p { max-width: 46ch; opacity: .8; }
 .reco-band p.label { opacity: 1; } /* grey label: faded it fails contrast (3.4:1) */
