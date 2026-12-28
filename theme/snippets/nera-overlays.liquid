@@ -10,10 +10,6 @@
     <p class="muted small">{{ 'general.cart.shipping_note' | t }}</p>
   </form>
 </aside>
-<section class="plan-panel" id="plan-panel" hidden aria-label="Denah ruangan untuk keranjang">
-  <div class="drawer-head"><div><h3>Denah ruangan</h3><p class="muted small" style="margin:4px 0 0">Isi denah mengikuti keranjang Anda.</p></div><button type="button" class="link-btn" data-plan-close>Tutup denah</button></div>
-  <div class="plan-panel-body"><div id="cart-planner"></div></div>
-</section>
 <div class="search-panel" id="drawer-search" hidden role="dialog" aria-label="{{ 'general.search.title' | t }}">
   <div class="wrap">
     <form id="q-form" role="search" toolname="search_products" tooldescription="Search the Nera office furniture catalogue (chairs, desks, storage, lamps) and open the results." toolautosubmit action="{{ routes.search_url }}"><input type="search" id="q" name="q" toolparamdescription="Search words in Indonesian or English, e.g. kursi ergonomis, meja rapat" placeholder="Cari kursi, meja…" autocomplete="off" aria-label="{{ 'general.search.title' | t }}"><input type="hidden" name="type" value="product"><button type="button" class="icon" data-close aria-label="Tutup">✕</button></form>

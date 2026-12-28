@@ -31,7 +31,7 @@
         { "key": "story", "name": "Cerita", "type": "multi_line_text_field" },
         { "key": "width_cm", "name": "Panjang ruang (cm)", "type": "number_integer", "validations": [{ "name": "min", "value": "100" }] },
         { "key": "depth_cm", "name": "Lebar ruang (cm)", "type": "number_integer", "validations": [{ "name": "min", "value": "100" }] },
-        { "key": "plan", "name": "Denah (JSON)", "type": "json", "description": "[[\"handle\", x, y, rotasi], …] dalam cm, rotasi 0–3. Disalin dari perencana ruang, tidak diketik." },
+        { "key": "plan", "name": "Denah (JSON)", "type": "json", "description": "[[\"handle\", x, y, rotasi], …] dalam cm, rotasi 0–3. Dipakai untuk menghitung isi set." },
         { "key": "extras", "name": "Item tambahan (JSON)", "type": "json", "description": "[[\"handle\", jumlah], …] untuk item yang tidak digambar di denah." }
       ]
     }

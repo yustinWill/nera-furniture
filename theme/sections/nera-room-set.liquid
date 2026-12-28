@@ -2,8 +2,7 @@
   Room page (metaobject web page, template metaobject/room_set). CONTENT-MODEL §3 room_set: name, room_type, photo,
   gallery, story, width_cm, depth_cm, plan [["handle", x, y, rotation], …], extras [["handle", qty], …].
   Items = plan rows counted per handle + extras. Products come from all_products (⚠ max 20 different handles a page).
-  "Beli satu set" = one /cart/add.js call with every item (first available variant each); the set's plan becomes
-  the cart's room plan (nera.js).
+  "Beli satu set" = one /cart/add.js call with every item (first available variant each), nera.js.
 {%- endcomment -%}
 {%- liquid
   assign r = metaobject
@@ -67,8 +66,7 @@
       <p class="rm-total"><span>Total set</span><b>{{ total | money_without_trailing_zeros }}</b></p>
       <div class="rm-act"><button type="button" class="btn" data-buy-set>{{ section.settings.buy_label | escape }}</button>
         <a class="link" href="{{ settings.b2b_page.url | default: '/pages/b2b' }}#form">{{ section.settings.quote_label | escape }}</a></div>
-      <p class="muted small">Denah set ini ikut masuk ke keranjang, dan bisa Anda ubah sesuai ruangan Anda.</p>
-      <script type="application/json" id="room-set">{"items":[{{ add }}],"w":{{ r.width_cm.value | default: 400 }},"d":{{ r.depth_cm.value | default: 300 }},"plan":{{ plan | json }}}</script>
+      <script type="application/json" id="room-set">{"items":[{{ add }}]}</script>
     </div>
   </section>
 </div>

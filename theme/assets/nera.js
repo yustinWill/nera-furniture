@@ -1,7 +1,7 @@
 /* Nera theme — every page. Ported from proto/app.js: the hard-coded PRODUCTS/SERIES/SETS tables are gone; pages are
    rendered by Liquid, and the little product data the JS needs is printed as <script type="application/json"
    data-nera-product> (snippets/nera-product-json.liquid). Cart = Shopify Ajax Cart API; checkout stays Shopify's.
-   Finder + planner live in nera-tools.js, loaded only on those pages or when the cart's room plan is opened. */
+   Rekomendasi Produk lives in nera-tools.js, loaded only on that page. */
 (() => {
 const N = window.NERA;
 const $ = (s, el = document) => el.querySelector(s);
@@ -38,14 +38,6 @@ N.cart = { items: [], total_price: 0, item_count: 0 };
 const json = (url, body) => fetch(url, { method: body ? "POST" : "GET", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: body && JSON.stringify(body) })
   .then(async (r) => { const d = await r.json().catch(() => ({})); if (!r.ok) throw d; return d; });
 async function cartFetch() { N.cart = await json(N.routes.cart + ".js"); N.cartLoaded = true; counts(); return N.cart; }
-// absolute quantities by line key or variant id, in one request (the full planner keeps the cart equal to the plan)
-async function cartUpdate(updates) {
-  try { N.cart = await json(N.routes.cart + "/update.js", { updates }); } catch (e) { toast(esc(e.description || "Gagal mengubah keranjang.")); await cartFetch().catch(() => {}); }
-  counts();
-}
-// lines by handle, the shape the planner used (proto store("cart"))
-const cartLines = () => N.cart.items.map((i) => ({ h: i.handle, qty: i.quantity, key: i.key, c: i.variant_title, id: i.variant_id }));
-const cartQtyByHandle = () => cartLines().reduce((a, l) => ((a[l.h] = (a[l.h] || 0) + l.qty), a), {});
 async function cartAdd(items) {
   try { await json(N.routes.add + ".js", { items }); }
   catch (e) { toast(esc(e.description || e.message || "Gagal menambahkan ke keranjang.")); throw e; }
@@ -67,13 +59,12 @@ function renderCart() {
         <div class="mini-txt"><a class="mini-name" href="${i.url}" title="${esc(i.product_title)}">${esc(i.product_title)}</a>${i.product_has_only_default_variant ? "" : `<span class="muted small">${esc(i.variant_title.replaceAll(" / ", " · "))}</span>`}<span class="small">${rp(i.final_price / 100)} / unit</span></div>
         <div class="mini-act"><span class="stepper"><button type="button" data-key="${i.key}" data-q="${i.quantity - 1}" aria-label="Kurangi ${esc(i.product_title)}"${i.quantity > 1 ? "" : " disabled"}>−</button><output>${i.quantity}</output><button type="button" data-key="${i.key}" data-q="${i.quantity + 1}" aria-label="Tambah ${esc(i.product_title)}">+</button></span>
         <button type="button" class="link-btn" data-key="${i.key}" data-q="0">Hapus</button></div></div>`).join("")
-      + `<button type="button" class="plan-peek" data-plan-open><span><b>Muat di ruangan Anda?</b><br><span class="muted small">Atur isi keranjang ini di denah ruangan.</span></span><span class="link">Buka denah</span></button>`
     : `<p class="muted">Keranjang kosong.</p><a class="link" href="/collections/all">Lihat produk</a>`;
   $("#dcart-sum").textContent = `Subtotal ${rp(N.cart.total_price / 100)}`;
   $("#dcart-sum").closest(".drawer-foot").hidden = !N.cart.items.length; // empty cart: no "Subtotal Rp 0", no Checkout or quote for nothing
 }
 
-/* --- tools (finder, planner) on demand --- */
+/* --- Rekomendasi Produk script, on demand --- */
 let toolsP = null;
 const tools = () => (toolsP ||= new Promise((ok, no) => document.head.append(Object.assign(document.createElement("script"), { src: N.tools, onload: ok, onerror: no }))));
 
@@ -82,7 +73,6 @@ let lastOpener = null;
 function closeDrawer() {
   $$("[id^=drawer-]:not([hidden])").forEach((d) => (d.hidden = true));
   $("#ov").hidden = true;
-  if ($("#plan-panel")) $("#plan-panel").hidden = true;
   document.body.classList.remove("locked");
   lastOpener?.focus(); lastOpener = null;
 }
@@ -98,7 +88,7 @@ function openDrawer(name, opener) {
 function closeMega() {
   $$(".mm > button[aria-expanded=true]").forEach((b) => { b.setAttribute("aria-expanded", "false"); $("#" + b.getAttribute("aria-controls")).hidden = true; });
 }
-window.Nera = { $, $$, esc, rp, IMG, pimg, byH, toast, cartLines, cartQtyByHandle, cartAdd, cartUpdate, cartFetch, openDrawer, closeDrawer };
+window.Nera = { $, $$, esc, rp, IMG, pimg, byH, toast, cartAdd, cartFetch, openDrawer, closeDrawer };
 
 $$(".mm > button").forEach((b) => b.addEventListener("click", (e) => {
   e.stopPropagation();
@@ -114,8 +104,6 @@ document.addEventListener("click", (e) => {
   if (e.target.closest("[data-close]") || e.target.id === "ov") closeDrawer();
   const q = e.target.closest("[data-key][data-q]");
   if (q) cartChange(q.dataset.key, +q.dataset.q);
-  if (e.target.closest("[data-plan-open]")) tools().then(() => window.NeraTools.openPlan());
-  if (e.target.closest("[data-plan-close]")) $("#plan-panel").hidden = true;
 });
 const hdr = $("#site-header");
 if (hdr) { const top = () => hdr.classList.toggle("at-top", scrollY < 8); addEventListener("scroll", top, { passive: true }); top(); }
@@ -410,55 +398,29 @@ function downloads() {
   });
 }
 
-/* --- room set: the whole set in one /cart/add.js call; its plan becomes the cart's room plan --- */
+/* --- room set: the whole set in one /cart/add.js call --- */
 function roomSet() {
   const btn = $("[data-buy-set]"), set = JSON.parse($("#room-set")?.textContent || "null");
   if (!btn || !set) return;
   btn.addEventListener("click", async () => {
-    let old = null; try { old = JSON.parse(sessionStorage.getItem("plan")); } catch {}
-    const replace = !old?.items?.length || confirm("Ganti denah di keranjang dengan denah set ini?");
     btn.disabled = true;
     try { await cartAdd(set.items); } finally { btn.disabled = false; }
-    if (replace) {
-      const rid = () => Math.random().toString(36).slice(2, 8);
-      const pl = { w: set.w, d: set.d, cuts: [], items: (set.plan || []).map(([h, x, y, r = 0]) => ({ uid: rid(), h, x, y, r })), seen: cartQtyByHandle() };
-      try { sessionStorage.setItem("plan", JSON.stringify(pl)); } catch {}
-    }
     openDrawer("cart", btn);
   });
 }
 
-/* --- consultation form: attach the cart, a Rekomendasi pick (?hs=&n=) or the room plan --- */
+/* --- consultation form: attach the cart or a Rekomendasi pick (?hs=&n=) --- */
 function b2b() {
   const form = $("#b2b"), box = $("#attach"); if (!form || !box) return;
   const qs = new URLSearchParams(location.search);
   const pick = (qs.get("hs") || "").split(",").filter(Boolean).map((h) => `${Math.max(1, +qs.get("n") || 1)} × ${h}`);
   const lines = pick.length ? pick : N.cart.items.map((i) => `${i.quantity} × ${i.product_title}${i.product_has_only_default_variant ? "" : ` (${i.variant_title})`}`);
-  let pl = null; try { pl = JSON.parse(sessionStorage.getItem("plan")); } catch {}
-  // a product only partly on the plan says how many are drawn ("6 × Kursi (4 di denah)"); the "Lihat denah" link carries the layout
-  if (!pick.length && pl?.items?.length) {
-    const drawn = {}, done = new Set(); pl.items.forEach((o) => (drawn[o.h] = (drawn[o.h] || 0) + 1));
-    const qty = {}; N.cart.items.forEach((i) => (qty[i.handle] = (qty[i.handle] || 0) + i.quantity));
-    N.cart.items.forEach((i, k) => {
-      const h = i.handle, n = drawn[h] || 0;
-      if (done.has(h) || !(h in (pl.seen || {}) || pl.sz?.[h]) || n >= qty[h]) return; done.add(h);
-      lines[k] += qty[h] === i.quantity ? ` (${n} di denah)` : ` (${n} dari ${qty[h]} di denah)`;
-    });
-  }
-  const plan = pl?.items?.length ? `denah ${pl.w} × ${pl.d} cm${pl.cuts?.length ? " (tidak persegi)" : ""}` : "";
-  const what = [lines.length ? `${pick.length ? "pilihan Rekomendasi Produk" : "isi keranjang"} (${lines.length} baris)` : "", plan && "denah ruangan"].filter(Boolean).join(" dan ");
+  const what = lines.length ? `${pick.length ? "pilihan Rekomendasi Produk" : "isi keranjang"} (${lines.length} baris)` : "";
   box.hidden = !what;
   $("span", box).textContent = `Sertakan ${what}`;
-  // ponytail: the planner page is assumed to be /pages/perencana (CONTENT-MODEL); add a theme setting if Rexus renames it
-  const code = pl?.items?.length ? [`${pl.w}x${pl.d}`, ...(pl.cuts || []).map((c) => "~" + [c.x, c.y, c.w, c.d].map(Math.round)), ...pl.items.map((o) => [o.h, Math.round(o.x), Math.round(o.y), o.r || 0])].join(";") : "";
-  const link = code && `Lihat denah: ${location.origin}/pages/perencana?denah=${encodeURIComponent(code)}`;
-  // preview: sizes come with the plan (planSet in nera-tools.js) or from the cart's products
-  const size = (h) => pl.sz?.[h] || (N.products[h] && [N.products[h].w, N.products[h].d, N.products[h].kind === "desk" ? "desk" : "chair"]);
-  if (code) box.insertAdjacentHTML("afterend", `<div class="attach-preview" hidden><svg class="pl-mini" viewBox="-4 -4 ${pl.w + 8} ${pl.d + 8}" role="img" aria-label="Denah ${pl.w} × ${pl.d} cm"><defs><pattern id="pl-mini-hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V14" stroke="#bdb4a7" stroke-width="3"/></pattern></defs><rect class="pl-room" width="${pl.w}" height="${pl.d}"/>${(pl.cuts || []).map((c) => `<rect class="cut" x="${+c.x}" y="${+c.y}" width="${+c.w}" height="${+c.d}"/>`).join("")}${pl.items.map((o) => { const s = size(o.h); if (!s) return ""; const [w, d] = o.r % 2 ? [s[1], s[0]] : s; return `<rect class="${esc(s[2] || "")}" x="${+o.x}" y="${+o.y}" width="${+w}" height="${+d}"/>`; }).join("")}</svg></div>`);
   const sync = () => {
-    const on = $("[data-attach]", box).checked, prev = $(".attach-preview", form);
-    if (prev) prev.hidden = !on;
-    $("[data-attach-value]", form).value = on ? [...lines, plan, link].filter(Boolean).join("; ") : "";
+    const on = $("[data-attach]", box).checked;
+    $("[data-attach-value]", form).value = on ? lines.join("; ") : "";
   };
   form.addEventListener("change", sync); sync();
   form.addEventListener("submit", (e) => {
@@ -529,5 +491,5 @@ if (curTab) curTab.parentElement.scrollLeft += Math.max(0, curTab.getBoundingCli
 
 related(); product(); story(); gallery(); video(); fit(); downloads(); roomSet(); warranty(); toTop();
 cartFetch().then(b2b).catch(() => b2b());
-if ($("[data-finder]") || $("#planner")) tools();
+if ($("[data-finder]")) tools();
 })();

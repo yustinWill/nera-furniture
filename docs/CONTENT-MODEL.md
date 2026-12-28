@@ -27,7 +27,7 @@ Rules:
 | `opts[]` (Ukuran) | option **Ukuran** | native | footprint per value: variant metafields below |
 | `na[]` | the variant is missing or unavailable | native | |
 | `kind` | `custom.kind` | single_line_text, choices: `task exec meeting lounge desk table coffee storage lamp` | drives the type (`chair / desk / table / storage / accessory`) |
-| `w`, `d` | `custom.width_cm`, `custom.depth_cm` | number_integer | footprint, for the planner and the "fits your room" check |
+| `w`, `d` | `custom.width_cm`, `custom.depth_cm` | number_integer | footprint, for the "fits your room" check |
 | `min`, `max` | `custom.height_min_cm`, `custom.height_max_cm` | number_integer | desk: top height; chair: seat height; same value for a fixed height |
 | `adj` | `custom.height_adjustable` | boolean | |
 | `userMin`, `userMax` | `custom.user_height_min_cm`, `custom.user_height_max_cm` | number_integer | body height the product fits (chairs) |
@@ -63,10 +63,8 @@ Rules:
 | `story_step` | `image` (file, image), `heading` (single_line_text), `text` (multi_line_text) | product scroll story |
 | `room_set` — `SETS[]` | `name`, `room_type` (choices `workstation meeting executive reception home`), `photo` (file), `gallery` (list.file), `story` (multi_line_text), `width_cm`, `depth_cm` (number_integer), `plan` (json: `[["handle", x, y, rotation], …]`, cm, rotation 0–3), `extras` (json: `[["handle", qty], …]`, items not drawn on the plan) | Inspirasi gallery, room pages (metaobject **web pages**, URL handle `ruang` ⚠, template `metaobject/room_set`), "Beli satu set" |
 
-`plan` is not typed by hand. It is copied out of the room planner: inside the theme editor
-(`request.design_mode`; in the prototype `planner.html?admin`) the planner shows "Admin: salin ke
-Room set" with `width_cm`, `depth_cm`, `plan` and `extras` (accessories in the cart), each with a
-copy button (ADMIN-GUIDE C4). Columns and blocked areas (`cuts`) are not saved.
+`plan` only counts a room set's items (one row per drawn item); the room planner that drew it was removed
+2026-12-28, so it is typed by hand, or `extras` alone is used.
 
 ## 4. Theme editor (Online Store › Themes › Customize)
 
@@ -75,7 +73,7 @@ Section settings and blocks: things staff change, but which are not per-product 
 | Where | Section | Settings / blocks |
 |---|---|---|
 | every page | `nera-announcement` | text, link; empty = bar hidden |
-| every page | `nera-header` | menu = Navigation menu `main-menu`; blocks `mega-card` (menu_item = which top menu it appears under, label, title, optional text, link) for Rekomendasi Produk and Perencana ruang; logo |
+| every page | `nera-header` | menu = Navigation menu `main-menu`; blocks `mega-card` (menu_item = which top menu it appears under, label, title, optional text, link) for Rekomendasi Produk; logo |
 | every page | `nera-footer` | menus, contact text, social links |
 | home | `nera-hero` | image, optional eyebrow (large series name), heading, text, button label, link |
 | home | `nera-series-grid` | collections (list), heading |
@@ -88,7 +86,6 @@ Section settings and blocks: things staff change, but which are not per-product 
 | series collection | `nera-series-page` | heading of "Koleksi lainnya" |
 | room page | `nera-room-set` | button labels |
 | page `rekomendasi` | `nera-finder` | intro text, result button labels |
-| page `perencana` | `nera-planner` | blocks `template` (label, width_cm, depth_cm, items: one `handle × jumlah` per line) |
 | page `b2b` | `nera-b2b-form` | heading, text, image, submit and thank-you texts; blocks `field` (label, type text/email/tel/select/checkbox/textarea, options, required) — decided 2026-12-11. An email field always posts as `contact[email]` (Shopify needs it); a hidden `contact[Lampiran]` carries the cart / room plan; the message is tagged `b2b-konsultasi` |
 | page `garansi` | `nera-warranty` | heading, text, warranty system URL; blocks `faq` (question, answer) |
 | theme settings | `config/settings_schema.json` | colours, fonts, `b2b_page` (target of every "Minta penawaran" link) |
@@ -98,7 +95,6 @@ Section settings and blocks: things staff change, but which are not per-product 
 Changing these needs a developer. They are logic, not content:
 
 - Recommendation (`nera-finder`): the 5 questions and the rules (`WIDTH`, `SIT_STAND_FROM`, `ergo()` body ratios).
-- Planner: drawing, dragging, clearance in front of desks and lounge chairs (`FRONT`: 90 / 45 cm).
 - Size drawing on the product page.
 - Checkout: Shopify's own (logo and colours only below Plus). Payment = Xendit app, shipping rates = Biteship app.
 

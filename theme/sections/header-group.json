@@ -6,10 +6,9 @@
     "header": {
       "type": "nera-header",
       "blocks": {
-        "reco": { "type": "mega-card", "settings": { "menu_item": "Produk", "label": "Bantu memilih", "title": "Rekomendasi Produk", "link": "/pages/rekomendasi" } },
-        "planner": { "type": "mega-card", "settings": { "menu_item": "Ruang", "label": "Hanya di Nera", "title": "Perencana ruang", "text": "Susun denah ruangan Anda, cek ruang geraknya, lalu belanja isinya sekaligus.", "link": "/pages/perencana" } }
+        "reco": { "type": "mega-card", "settings": { "menu_item": "Produk", "label": "Bantu memilih", "title": "Rekomendasi Produk", "link": "/pages/rekomendasi" } }
       },
-      "block_order": ["reco", "planner"],
+      "block_order": ["reco"],
       "settings": { "menu": "main-menu" }
     }
   },

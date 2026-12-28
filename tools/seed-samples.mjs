@@ -190,7 +190,7 @@ for (const s of SETS) {
 
 // --- 5. pages (docs/INTEGRATION.md §5; needs read_content/write_content) ---
 const pageId = {};
-for (const [handle, title, templateSuffix] of [["rekomendasi", "Rekomendasi Produk", "rekomendasi"], ["perencana", "Perencana ruang", "perencana"],
+for (const [handle, title, templateSuffix] of [["rekomendasi", "Rekomendasi Produk", "rekomendasi"],
   ["b2b", "Untuk Bisnis", "b2b"], ["garansi", "Cek garansi", "garansi"], ["inspirasi", "Inspirasi ruang", "inspirasi"], ["contact", "Hubungi kami", ""]]) {
   const found = gql(`query($q: String!) { pages(first: 1, query: $q) { nodes { id } } }`, { q: `handle:${handle}` }).pages.nodes[0];
   pageId[handle] = found?.id || ok(gql(`mutation($p: PageCreateInput!) { pageCreate(page: $p) { page { id } userErrors { code message } } }`,

@@ -94,7 +94,6 @@ prototype are demo data: only Rexus's product sheet goes in.
 | Page | Handle | Template |
 |---|---|---|
 | Rekomendasi Produk | `rekomendasi` | `page.rekomendasi` |
-| Perencana ruang | `perencana` | `page.perencana` |
 | Untuk Bisnis | `b2b` | `page.b2b` |
 | Cek garansi | `garansi` | `page.garansi` |
 | Inspirasi ruang | `inspirasi` | `page.inspirasi` (all room sets; order = the section's room list) |
@@ -142,8 +141,8 @@ every push to that branch.
 
 1. **Theme settings**: colours, fonts, favicon, **Halaman konsultasi bisnis** = the `b2b` page. Note: the fixed
    `data-gaya="nera"` look overrides some colours in CSS, so not every colour setting shows.
-2. **Header**: menu `main-menu`; the two mega-card blocks (Rekomendasi Produk → `Produk`, Perencana ruang →
-   `Ruang`) via their "Tampil di menu" setting; logo.
+2. **Header**: menu `main-menu`; the mega-card block (Rekomendasi Produk → `Produk`) via its "Tampil di menu"
+   setting; logo.
 3. **Footer**: contact text, social links, one block per footer menu.
 4. **Home**: hero image and text; series collections; reco band (page = `rekomendasi`); spaces collections; room
    sets (pick 3 `room_set` entries); B2B and warranty bands.
@@ -153,8 +152,7 @@ every push to that branch.
    show only the spaces from their own ruang: tags.
 6. **Garansi** page: the warranty system URL (prototype value `https://app.rexus.id/warranty/register`, recorded
    July 2026: **re-verify before launch**, PLAN §3).
-7. **Perencana** page: the template blocks (one `handle × jumlah` per line, handles of real products).
-8. **B2B** page: the field blocks (keep one Email field: Shopify needs `contact[email]` to send the form).
+7. **B2B** page: the field blocks (keep one Email field: Shopify needs `contact[email]` to send the form).
 
 ## 9. Payments and shipping (summary of PLAN §4, not re-researched)
 
@@ -202,7 +200,6 @@ Each item is an action with the result that must appear. Do them with the store 
 **Cart**
 - [ ] The drawer's + / − / Hapus change `/cart.js` quantities and the header count.
 - [ ] "Checkout" opens Shopify checkout with the same lines; Xendit (test mode) and Biteship rates appear there.
-- [ ] "Buka denah" opens the room plan beside the drawer with one box per floor item in the cart.
 
 **Collection / series**
 - [ ] A space collection lists only products tagged with its `ruang:*` tag.
@@ -215,8 +212,7 @@ Each item is an action with the result that must appear. Do them with the store 
 **Room set** (`/pages/ruang/<handle>` ⚠)
 - [ ] The items list shows each product once with quantity = its rows in `plan` + its `extras` quantity, and the
       total equals the sum of the lines.
-- [ ] "Tambah set ke keranjang" adds every item in one step and opens the drawer; "Buka denah" shows the set's
-      layout.
+- [ ] "Tambah set ke keranjang" adds every item in one step and opens the drawer.
 
 **Rekomendasi Produk**
 - [ ] Answering Set lengkap / 170 cm / 4–8 jam / 1 monitor / Mesh shows one desk and one chair with reasons; the
@@ -224,75 +220,16 @@ Each item is an action with the result that must appear. Do them with the store 
 - [ ] "Tambah ke keranjang" adds both with the shown variants; at 5 sets the volume-quote link appears.
 - [ ] A height with no fitting product shows the "Belum ada … yang pas" notice, not an empty result.
 
-**Perencana ruang**
-- [ ] Each template button fills the plan with the products in its block; drag, rotate, duplicate and delete work
-      with mouse, touch and keyboard (arrows move, Enter opens the menu, Delete removes).
-- [ ] Two items placed on top of each other are reported.
-- [ ] The planner lists the whole cart; accessories show as "Aksesori · tidak ditata di denah" with their quantity only.
-      − in the list and Hapus on the drawing remove only the box (row: "1 dari 2 di denah"); + puts it back without a
-      cart request, and adds to the cart only once every unit is placed (as Duplikat does); templates and Kosongkan set it.
-
 **Untuk Bisnis**
 - [ ] Submitting with an empty required field shows "Wajib diisi." under it and does not send.
 - [ ] A valid submission shows the thank-you text, and the store's contact email receives the fields, the tag
-      `b2b-konsultasi` and "Lampiran" with the cart / plan summary.
-- [ ] With a plan saved, ticking "Sertakan …" draws the plan under it; the email's "Lihat denah: …/pages/perencana?denah=…"
-      link opens the planner with that exact plan (the planner page must use handle `perencana`).
+      `b2b-konsultasi` and "Lampiran" with the cart summary.
 
 **Garansi**
 - [ ] A code `REX25` + 12 valid characters opens the warranty system in a new tab with `?barcode=<code>`; an
       unknown format shows the warning and "lanjutkan saja" opens the same URL.
 
 **Performance (PLAN §5)**: Lighthouse mobile on home, product and collection meets the budget before launch.
-
-## 10.1 First run on the real store: planner, cart and quote (ordered, about 15 minutes)
-
-The demo (`proto/`) cannot prove these paths: its cart is in `sessionStorage`, Shopify's is `/cart.js`. Run this once
-on the unpublished theme (`theme dev` or the `--unpublished` push from step 7), in order, before the §10 checklist.
-Test carts only: nothing here reaches checkout.
-
-**Set-up.** One desk with **two colour variants** and one chair, both with `custom.width_cm` / `custom.depth_cm`;
-one lamp (`custom.kind` = lamp); the planner page with handle `perencana`; an empty cart. Desktop browser with
-DevTools › Network open, filtered on `cart`.
-
-1. **Cart loads before the planner syncs.** Add 2 chairs from the product page. Set Network throttling to *Slow 4G*
-   and open `/pages/perencana`.
-   → `GET /cart.js` answers before any `POST /cart/update.js`; the plan shows 2 chair boxes; the header still says 2
-   (not 0, not 4). *If not:* the `window.NERA.cartLoaded` guard in `syncCart` and the arrival block at the end of
-   `assets/nera-tools.js`.
-2. **Planner → cart.** Throttling off. Press + on the desk once.
-   → exactly one `POST /cart/update.js`, body `{"updates": {"<desk variant id>": 1}}` (`cartUpdate` in
-   `assets/nera.js`); header 3; no toast (a single step stays quiet).
-3. **Several at once.** Press a template button.
-   → one `POST /cart/update.js`; toast "Keranjang diperbarui: N item · Lihat"; "Lihat" opens the drawer and its lines
-   equal the planner list.
-4. **Colour lines survive.** Empty the plan (Kosongkan). From the desk's product page add colour A, then colour B
-   (two cart lines). Open the planner: 2 desk boxes. Press + on the desk once (every unit is placed, so the cart grows).
-   → the request raises the last line (colour B) to 2; no third line appears. Kosongkan → both lines go to 0.
-5. **Cart → planner.** In the cart drawer press + on the chair, then open the planner.
-   → one more chair box, no doubling after a reload. "Atur denah" in the drawer on this page closes the drawer and
-   scrolls to the planner (no second plan view).
-   Tap a chair box › Hapus → no cart request; the row says "1 dari 2 di denah". Reload: the box stays removed. Its + puts
-   the box back, again without a request. The list's − also sends no request: it removes a box, never a cart unit.
-6. **Accessories are left alone.** Add the lamp, then press Kosongkan in the planner.
-   → toast "Keranjang dikosongkan · Lihat"; desks and chairs leave the cart, the lamp stays.
-7. **Quote form, plan from the planner.** Build a plan with an L shape, open the B2B page.
-   → "Sertakan isi keranjang (N item) dan denah ruangan"; ticked, the plan is drawn under it with the blocked corner
-   hatched and every item boxed (sizes come from `sz`, saved with the plan by `planSet`). Unticked, it hides.
-8. **Quote form, plan from a room set.** Empty the cart. On a room set press "Tambah set ke keranjang" and accept
-   "Ganti denah di keranjang dengan denah set ini?". Go straight to the B2B page without opening the planner.
-   → the preview still boxes every item (sizes from the cart's products, `size()` in `b2b()` of `assets/nera.js`).
-9. **The email link.** Submit the form with a real inbox as the store's contact email.
-   → "Lampiran" lists each cart line once, then "denah W × D cm (tidak persegi)", then
-   "Lihat denah: https://<store>/pages/perencana?denah=…". Open that link in a private window: the same room, blocked
-   areas, positions and rotations; the address bar drops `?denah=`. That window's cart stays as it was until the plan is
-   first edited (the sync waits for `/cart.js`), then it takes the plan's items, as in step 2.
-10. **Admin box only in the editor.** Open the planner page in Online Store › Themes › Customize.
-   → "Admin: salin ke Room set" appears above the item list (the section adds `data-admin` only when
-   `request.design_mode`); "Salin" copies; the same page outside the editor has no such box.
-
-Anything that fails here is a theme bug, not content: note the step number and the Network request, and stop before
-§11.
 
 ## 11. Go-live and rollback
 
@@ -311,7 +248,6 @@ Rollback:
 
 ## 12. Things the theme does not do yet
 
-- The planner's "Salin denah" panel (copies `room_set` width, depth, plan and extras) is built but appears only inside the theme editor; ⚠ copying from the editor iframe is untested (no store yet).
-- The finder and planner read the first 250 products of the shop (`paginate by 250` ⚠); enough for launch.
+- The finder reads the first 250 products of the shop (`paginate by 250` ⚠); enough for launch.
 - Room pages look products up with `all_products`, ⚠ limited to 20 different handles per page.
 - Product JSON-LD comes from `{{ product | structured_data }}` ⚠; check with Google's Rich Results Test.
