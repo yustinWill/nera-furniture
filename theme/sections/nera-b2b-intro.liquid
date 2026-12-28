@@ -1,0 +1,66 @@
+{%- comment -%}
+  Untuk Bisnis, top half (proto/b2b.html): hero with photo + button, a grid of up to six room sets (first one large),
+  three numbered steps (blocks). The form below is nera-b2b-form.
+{%- endcomment -%}
+<section class="b2b-hero">
+  <figure class="bh-photo">{% if section.settings.image %}{% render 'nera-hero-img', image: section.settings.image, alt: '', ratio: 0.6 %}{% endif %}</figure>
+  <div class="wrap bh-body">
+    <h1>{{ section.settings.heading | escape }}</h1>
+    {%- if section.settings.text != blank %}<p>{{ section.settings.text | escape }}</p>{% endif -%}
+    {%- if section.settings.button != blank %}<div class="cta"><a class="btn light" href="#form">{{ section.settings.button | escape }}</a></div>{% endif -%}
+  </div>
+  {%- if section.settings.rooms != blank %}<a class="p-cue" href="#karya">Lihat inspirasi</a>{% endif -%}
+</section>
+
+{%- if section.settings.rooms != blank -%}
+<section class="wrap section" id="karya">
+  <div class="head-row"><h2>{{ section.settings.rooms_heading | escape }}</h2>{% if section.settings.rooms_link != blank %}<a class="link" href="{{ section.settings.rooms_link }}">Lihat semua ruang</a>{% endif %}</div>
+  <div class="karya">
+    {%- for r in section.settings.rooms -%}
+      <a href="{{ r.system.url }}">
+        {%- if r.photo != blank -%}
+          {%- if forloop.first -%}
+            {{ r.photo.value | image_url: width: 1600, height: 1333, crop: 'center' | image_tag: widths: '800,1600', sizes: '(max-width: 760px) 100vw, 66vw', loading: 'lazy', alt: r.name.value }}
+          {%- else -%}
+            {{ r.photo.value | image_url: width: 900, height: 720, crop: 'center' | image_tag: widths: '450,900', sizes: '(max-width: 760px) 100vw, 33vw', loading: 'lazy', alt: r.name.value }}
+          {%- endif -%}
+        {%- endif -%}
+        <span><b>{{ r.name.value | escape }}</b>{% case r.room_type.value %}{% when 'workstation' %}Area kerja{% when 'meeting' %}Ruang rapat{% when 'executive' %}Ruang eksekutif{% when 'reception' %}Lobi &amp; lounge{% when 'home' %}Kerja dari rumah{% endcase %}</span></a>
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
+
+{%- if section.blocks.size > 0 -%}
+<section class="wrap section" style="padding-top:0">
+  <ol class="steps3">
+    {%- for b in section.blocks -%}
+      <li {{ b.shopify_attributes }}><b>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</b><h3>{{ b.settings.heading | escape }}</h3>{% if b.settings.text != blank %}<p>{{ b.settings.text | escape }}</p>{% endif %}</li>
+    {%- endfor -%}
+  </ol>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Untuk Bisnis: pembuka",
+  "class": "nera-b2b-intro",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Foto utama" },
+    { "type": "text", "id": "heading", "label": "Judul", "default": "Kantor Anda, dirancang bersama Nera." },
+    { "type": "textarea", "id": "text", "label": "Teks" },
+    { "type": "text", "id": "button", "label": "Tombol (ke formulir)", "default": "Minta konsultasi" },
+    { "type": "text", "id": "rooms_heading", "label": "Judul set ruangan", "default": "Inspirasi ruang" },
+    { "type": "metaobject_list", "id": "rooms", "label": "Set ruangan (maks. 6, yang pertama besar)", "metaobject_type": "room_set", "limit": 6 },
+    { "type": "url", "id": "rooms_link", "label": "Tautan \"Lihat semua ruang\"" }
+  ],
+  "blocks": [
+    { "type": "step", "name": "Langkah", "settings": [
+      { "type": "text", "id": "heading", "label": "Judul" },
+      { "type": "textarea", "id": "text", "label": "Teks" }
+    ] }
+  ],
+  "max_blocks": 3,
+  "presets": [{ "name": "Untuk Bisnis: pembuka" }]
+}
+{% endschema %}
