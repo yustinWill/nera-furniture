@@ -198,21 +198,30 @@ for (const [handle, title, templateSuffix] of [["rekomendasi", "Rekomendasi Prod
   console.log("page", handle, found ? "(kept)" : "(new)");
 }
 
-// --- 6. main menu as the demo's header (needs read/write_online_store_navigation). A child with children = a mega column ---
+// --- 6. main and footer menus as the demo (needs read/write_online_store_navigation). A child with children = a mega column ---
 const colId = (h) => gql(`query($h: String!) { collectionByHandle(handle: $h) { id } }`, { h }).collectionByHandle.id;
 const col = (h, title, items = []) => ({ title, type: "COLLECTION", resourceId: colId(h), items });
 const pg = (h, title, items = []) => ({ title, type: "PAGE", resourceId: pageId[h], items });
-const menu = gql(`{ menus(first: 20) { nodes { id handle } } }`).menus.nodes.find((m) => m.handle === "main-menu");
-ok(gql(`mutation($id: ID!, $items: [MenuItemUpdateInput!]!) { menuUpdate(id: $id, title: "Main menu", handle: "main-menu", items: $items) { menu { id } userErrors { code message } } }`, {
-  id: menu.id, items: [
-    col("all", "Produk", [
-      col("all", "Kategori", [...TYPES.map((t) => col(t.toLowerCase(), t)), col("all", "Semua produk")]),
-      col("all", "Koleksi", SERIES.map((s) => col(s.slug, s.name))),
-    ]),
-    pg("inspirasi", "Ruang", [...Object.entries(SPACE_HANDLE).map(([k, h]) => col(h, SPACES[k])), pg("inspirasi", "Inspirasi ruang")]),
-    pg("b2b", "Untuk Bisnis", [pg("inspirasi", "Inspirasi ruang"), { title: "Konsultasi & penawaran", type: "HTTP", url: "/pages/b2b#form", items: [] }]),
-  ] }));
-console.log("main menu");
+const http = (url, title) => ({ title, type: "HTTP", url, items: [] });
+const menus = gql(`{ menus(first: 50) { nodes { id handle } } }`).menus.nodes;
+const upsertMenu = (handle, title, items) => {
+  const m = menus.find((x) => x.handle === handle);
+  ok(m ? gql(`mutation($id: ID!, $t: String!, $h: String!, $items: [MenuItemUpdateInput!]!) { menuUpdate(id: $id, title: $t, handle: $h, items: $items) { menu { id } userErrors { code message } } }`, { id: m.id, t: title, h: handle, items })
+    : gql(`mutation($t: String!, $h: String!, $items: [MenuItemCreateInput!]!) { menuCreate(title: $t, handle: $h, items: $items) { menu { id } userErrors { code message } } }`, { t: title, h: handle, items }));
+  console.log("menu", handle);
+};
+const categories = [...TYPES.map((t) => col(t.toLowerCase(), t)), col("all", "Semua produk")];
+const spaces = Object.entries(SPACE_HANDLE).map(([k, h]) => col(h, SPACES[k]));
+upsertMenu("main-menu", "Main menu", [
+  col("all", "Produk", [col("all", "Kategori", categories), col("all", "Koleksi", SERIES.map((s) => col(s.slug, s.name)))]),
+  pg("inspirasi", "Ruang", [...spaces, pg("inspirasi", "Inspirasi ruang")]),
+  pg("b2b", "Untuk Bisnis", [pg("inspirasi", "Inspirasi ruang"), http("/pages/b2b#form", "Konsultasi & penawaran")]),
+]);
+// footer columns as the demo's footer; theme/sections/footer-group.json has one menu block per handle
+upsertMenu("footer-produk", "Produk", categories);
+upsertMenu("footer-ruang", "Ruang", [...spaces, pg("inspirasi", "Inspirasi ruang")]);
+upsertMenu("footer-bisnis", "Untuk Bisnis", [pg("b2b", "Layanan bisnis"), http("/pages/b2b#form", "Konsultasi & penawaran")]);
+upsertMenu("footer-bantuan", "Bantuan", [pg("rekomendasi", "Rekomendasi Produk"), pg("garansi", "Cek garansi"), pg("contact", "Hubungi kami")]);
 
 fs.rmSync(TMP, { recursive: true, force: true });
 console.log("done");

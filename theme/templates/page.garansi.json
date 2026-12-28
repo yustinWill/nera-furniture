@@ -3,10 +3,11 @@
     "main": {
       "type": "nera-warranty",
       "blocks": {
-        "where": { "type": "faq", "settings": { "title": "Di mana kode garansi saya?", "text": "<p>Kode garansi tercetak pada label QR garansi di produk Anda. Kode diawali <b>REX</b>, 17 karakter.</p>" } }
+        "where": { "type": "faq", "settings": { "title": "Di mana kode garansi saya?", "text": "<p>Kode garansi tercetak pada label QR garansi di produk Anda. Kode diawali <b>REX</b>, 17 karakter.</p>" } },
+        "claim": { "type": "faq", "settings": { "title": "Cek status klaim", "text": "<p>Masuk ke <a href=\"https://app.rexus.id/warranty\">app.rexus.id/warranty</a>, lalu buka <b>My Warranties</b>.</p>" } }
       },
-      "block_order": ["where"],
-      "settings": {}
+      "block_order": ["where", "claim"],
+      "settings": { "url": "https://app.rexus.id/warranty/register" }
     }
   },
   "order": ["main"]
