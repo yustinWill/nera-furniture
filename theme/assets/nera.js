@@ -110,9 +110,13 @@ if (inp) {
 /* --- chair page --- */
 function product() {
   const form = $("#buy-form"); if (!form) return;
-  const sel = $("#variant"), add = $("#add"), qty = $("#qty");
-  const vid = () => +(sel?.value || form.elements.id.value), n = () => Math.max(1, Math.round(+qty.value) || 1);
-  sel?.addEventListener("change", () => { $("#price").textContent = sel.selectedOptions[0].dataset.price; });
+  const add = $("#add"), qty = $("#qty");
+  const vid = () => +form.elements.id.value, n = () => Math.max(1, Math.round(+qty.value) || 1); // id = the checked colour, or the one hidden input
+  form.addEventListener("change", (e) => {
+    if (e.target.name !== "id") return;
+    $("#price").textContent = e.target.dataset.price;
+    $("#v-name").textContent = e.target.dataset.name;
+  });
   $$("[data-step]", form).forEach((b) => b.addEventListener("click", () => (qty.value = Math.max(1, n() + +b.dataset.step))));
   form.addEventListener("submit", async (e) => {
     e.preventDefault();

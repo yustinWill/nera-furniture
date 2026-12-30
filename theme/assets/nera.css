@@ -182,7 +182,18 @@ button { cursor: pointer; }
 .p-info .price { font-size: 18px; margin-bottom: 12px; }
 .tagline { color: color-mix(in srgb, var(--ink) 70%, #fff); margin-bottom: 24px; }
 .buy { display: grid; gap: 10px; margin-bottom: 28px; }
-.buy-row { display: grid; grid-template-columns: 1fr 150px; gap: 12px; margin-bottom: 6px; }
+.buy-row { display: grid; grid-template-columns: 1fr 150px; gap: 12px; margin-bottom: 6px; align-items: end; }
+/* colour swatches: the real colour, a ring on the chosen one, faded when sold out */
+.swatches { border: 0; padding: 0; margin: 0; min-width: 0; }
+.swatches legend { padding: 0; margin-bottom: 6px; font-size: 13px; color: var(--muted); }
+.swatches legend b { font-weight: 400; color: var(--ink); }
+.swatches > div { display: flex; flex-wrap: wrap; gap: 10px; min-height: 48px; align-items: center; }
+.swatches label { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; }
+.swatches input { position: absolute; opacity: 0; pointer-events: none; }
+.swatches .dot { width: 30px; height: 30px; }
+.swatches input:checked + .dot { box-shadow: inset 0 0 0 1px rgb(0 0 0 / .15), 0 0 0 3px #fff, 0 0 0 4px var(--ink); }
+.swatches input:focus-visible + .dot { outline: 2px solid var(--ink); outline-offset: 5px; }
+.swatches input:disabled + .dot { opacity: .3; cursor: not-allowed; }
 .stepper { display: flex; border: 1px solid color-mix(in srgb, var(--ink) 25%, #fff); border-radius: 2px; min-height: 48px; }
 .stepper button { width: 40px; border: 0; background: none; font-size: 18px; }
 .stepper input, .stepper output { flex: 1; width: 100%; min-width: 0; border: 0; text-align: center; -moz-appearance: textfield; display: grid; place-items: center; }

@@ -53,11 +53,14 @@
       {%- form 'product', product, id: 'buy-form', class: 'buy', novalidate: 'novalidate' -%}
         <div class="buy-row">
           {%- unless product.has_only_default_variant -%}
-            <label class="field"><span>{{ product.options.first | escape }}</span>
-              <select name="id" id="variant">
-                {%- for x in product.variants %}<option value="{{ x.id }}" data-price="{{ x.price | money_without_trailing_zeros | escape }}"{% if x.id == v.id %} selected{% endif %}{% unless x.available %} disabled{% endunless %}>● {{ x.title | escape }}{% unless x.available %} — habis{% endunless %}</option>{% endfor -%}
-              </select>
-            </label>
+            <fieldset class="field swatches">
+              <legend>{{ product.options.first | escape }}: <b id="v-name">{{ v.title | escape }}</b></legend>
+              <div>
+                {%- for x in product.variants -%}
+                  <label title="{{ x.title | escape }}{% unless x.available %} (habis){% endunless %}"><input type="radio" name="id" value="{{ x.id }}" data-price="{{ x.price | money_without_trailing_zeros | escape }}" data-name="{{ x.title | escape }}"{% if x.id == v.id %} checked{% endif %}{% unless x.available %} disabled{% endunless %}><i class="dot" style="--c:{% render 'nera-color', name: x.title %}"></i><span class="sr-only">{{ x.title | escape }}{% unless x.available %}, habis{% endunless %}</span></label>
+                {%- endfor -%}
+              </div>
+            </fieldset>
           {%- else -%}<input type="hidden" name="id" value="{{ v.id }}">{%- endunless -%}
           <label class="field qty"><span>Jumlah</span><span class="stepper"><button type="button" data-step="-1" aria-label="Kurangi">−</button><input type="number" name="quantity" id="qty" value="1" min="1" inputmode="numeric" aria-label="Jumlah"><button type="button" data-step="1" aria-label="Tambah">+</button></span></label>
         </div>
