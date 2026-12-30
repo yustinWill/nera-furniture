@@ -21,7 +21,7 @@
         {%- endform -%}
       </div>
       <div class="f-brand">
-        <a class="logo" href="{{ routes.root_url }}">{% if settings.logo %}{{ settings.logo | image_url: width: 240 | image_tag: height: 28, width: settings.logo.width, alt: shop.name, style: 'height:28px;width:auto' }}{% else %}{{ shop.name | capitalize }}{% endif %}</a>
+        <a class="logo" href="{{ routes.root_url }}">{% if settings.logo %}{{ settings.logo | image_url: width: 240 | image_tag: height: 28, width: settings.logo.width, alt: shop.name, style: 'height:28px;width:auto' }}{% else %}{{ shop.name | escape }}{% endif %}</a>
         <p>{% if settings.instagram != blank %}<a href="{{ settings.instagram }}">Instagram</a>{% endif %}{% if settings.tiktok != blank %}<a href="{{ settings.tiktok }}">TikTok</a>{% endif %}</p>
       </div>
     </div>

@@ -9,7 +9,7 @@
       {%- if settings.logo -%}
         {{ settings.logo | image_url: width: 240 | image_tag: height: 28, width: settings.logo.width, alt: shop.name, style: 'height:28px;width:auto' }}
       {%- else -%}
-        {{ shop.name | capitalize }}
+        {{ shop.name | escape }}
       {%- endif -%}
     </a>
     <nav class="mainnav" aria-label="Utama">

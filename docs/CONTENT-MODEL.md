@@ -2,7 +2,8 @@
 
 The contract between the theme (`theme/`) and the Shopify admin. v2 (series, room sets, spaces, the
 planner) is gone with the pivot to three home ergonomic chairs; it is in git history before this date.
-Bahasa Indonesia only; no language switcher.
+Bahasa Indonesia only; no language switcher. **Layout follows the Figma; the look is ours** (the prototype's
+style: white, charcoal, light grey panels, Avenir Next / Nunito Sans, pill buttons, dark footer), not the Figma's colours.
 
 Rules: native fields first, metafields second, metaobjects only for content with its own shape. Namespace
 `custom`. An empty field hides its block.
@@ -46,7 +47,7 @@ blocks of the `nera-finder` section; an answer must be spelled exactly like the 
 | every page | `nera-announcement` | text, link; empty = hidden |
 | every page | `nera-header` | menu (`main-menu`, flat, 6 items); logo from theme settings, else the shop name |
 | every page | `nera-footer` | menu columns (blocks: `footer-layanan`, `footer-bantuan`), mission text, newsletter (customer form, tag `newsletter`), legal menu (`footer-legal`) |
-| home | `nera-promo` | collab / promotion banner; switch off with the section's eye icon |
+| home | `nera-promo` | collab / promotion banner, dark or light panel; switch off with the section's eye icon |
 | home | `nera-slides` | room photos with a line of text; arrows only, nothing moves by itself |
 | home, page `ruang` | `nera-rooms` | tiles: photo, caption, the chair it opens |
 | home | `nera-services` | big cards (colour panel + photo) and small notes |
@@ -57,7 +58,7 @@ blocks of the `nera-finder` section; an answer must be spelled exactly like the 
 | page `b2b` | `nera-b2b-form`, `nera-downloads` | form fields as blocks (an email field posts as `contact[email]`, tagged `b2b`); chairs for the 3D models |
 | page `lokasi` | `nera-locations`, `nera-cards` | places (name, details, the address for Google Maps; no API key) |
 | page `garansi` | `nera-warranty` | warranty system URL, FAQ blocks |
-| theme settings | | logo, WhatsApp, Instagram, TikTok, colours, font; **Tampilkan Find your NERA** (off), **Tampilkan pelengkap di keranjang** (off) |
+| theme settings | | logo, WhatsApp, Instagram, TikTok, colours (text, muted text, light panel, dark panel), font; **Tampilkan Find your NERA** (off), **Tampilkan pelengkap di keranjang** (off) |
 
 Cart add-ons ("Bikin makin nyaman"): Shopify's complementary products, set per chair in the **Search &
 Discovery** app; shown only while the theme setting is on.

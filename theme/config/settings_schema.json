@@ -2,7 +2,7 @@
   {
     "name": "theme_info",
     "theme_name": "Nera",
-    "theme_version": "0.2.0",
+    "theme_version": "0.3.0",
     "theme_author": "Nera (Rexus)",
     "theme_documentation_url": "https://github.com/yustinWill/nera-furniture/blob/main/docs/INTEGRATION.md",
     "theme_support_url": "https://github.com/yustinWill/nera-furniture"
@@ -12,7 +12,6 @@
     "settings": [
       { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Kosong = tulisan nama toko." },
       { "type": "image_picker", "id": "favicon", "label": "Favicon" },
-
       { "type": "url", "id": "whatsapp", "label": "Tautan WhatsApp", "info": "mis. https://wa.me/62812xxxxxxx" },
       { "type": "url", "id": "instagram", "label": "Instagram" },
       { "type": "url", "id": "tiktok", "label": "TikTok" }
@@ -28,18 +27,16 @@
   {
     "name": "Warna",
     "settings": [
-      { "type": "color", "id": "color_pine", "label": "Pine (utama)", "default": "#1F4F43" },
-      { "type": "color", "id": "color_sage", "label": "Sage", "default": "#D9DED3" },
-      { "type": "color", "id": "color_plaster", "label": "Plaster (latar panel)", "default": "#F5F6F3" },
-      { "type": "color", "id": "color_oak", "label": "Oak", "default": "#C79A6B" },
-      { "type": "color", "id": "color_rust", "label": "Rust", "default": "#B4583A" },
-      { "type": "color", "id": "color_ink", "label": "Teks", "default": "#1D2420" }
+      { "type": "color", "id": "color_ink", "label": "Teks dan tombol", "default": "#272727" },
+      { "type": "color", "id": "color_muted", "label": "Teks pelan", "default": "#666666" },
+      { "type": "color", "id": "color_surface", "label": "Panel terang", "default": "#EFEFEF" },
+      { "type": "color", "id": "color_dark", "label": "Panel gelap dan footer", "default": "#121212" }
     ]
   },
   {
     "name": "Huruf",
     "settings": [
-      { "type": "font_picker", "id": "type_font", "label": "Huruf", "default": "dm_sans_n4" }
+      { "type": "font_picker", "id": "type_font", "label": "Huruf", "default": "nunito_sans_n4", "info": "Perangkat Apple memakai Avenir Next bawaan sistem (seperti prototipe); huruf ini untuk perangkat lain." }
     ]
   }
 ]

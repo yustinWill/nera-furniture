@@ -1,6 +1,6 @@
 {
   "sections": {
-    "promo": { "type": "nera-promo", "settings": { "image": "shopify://shop_images/photo-1688578735122-f37256f1b8b0_2f7d17e4-3a6c-4993-8bc4-a515f5eac965.jpg", "heading": "Kenali NERA di sini", "text": "Lihat kursinya, bayangkan di rumah, temukan yang pas, dan yakin memilih.", "button": "Lihat kursi", "link": "shopify://collections/all", "tone": "pine" } },
+    "promo": { "type": "nera-promo", "settings": { "image": "shopify://shop_images/photo-1688578735122-f37256f1b8b0_2f7d17e4-3a6c-4993-8bc4-a515f5eac965.jpg", "heading": "Kenali NERA di sini", "text": "Lihat kursinya, bayangkan di rumah, temukan yang pas, dan yakin memilih.", "button": "Lihat kursi", "link": "shopify://collections/all", "tone": "dark" } },
     "slides": {
       "type": "nera-slides",
       "blocks": {
@@ -24,8 +24,8 @@
       "type": "nera-services",
       "settings": { "heading": "Layanan sebelum belanja" },
       "blocks": {
-        "f1": { "type": "feature", "settings": { "heading": "Cicilan 0%", "text": "Hingga (menyusul) bulan. Syarat dan ketentuan berlaku.", "image": "shopify://shop_images/photo-1688578735352-9a6f2ac3b70a.jpg", "tone": "rust" } },
-        "f2": { "type": "feature", "settings": { "heading": "Susun ruang kerja Anda", "text": "Mulai dari kursinya. Sisanya menyusul.", "image": "shopify://shop_images/photo-1701937189004-cbf07aed8186.jpg", "tone": "sage" } },
+        "f1": { "type": "feature", "settings": { "heading": "Cicilan 0%", "text": "Hingga (menyusul) bulan. Syarat dan ketentuan berlaku.", "image": "shopify://shop_images/photo-1688578735352-9a6f2ac3b70a.jpg", "tone": "dark" } },
+        "f2": { "type": "feature", "settings": { "heading": "Susun ruang kerja Anda", "text": "Mulai dari kursinya. Sisanya menyusul.", "image": "shopify://shop_images/photo-1701937189004-cbf07aed8186.jpg", "tone": "light" } },
         "n1": { "type": "note", "settings": { "heading": "Cara bayar mudah", "text": "Transfer bank, atau bayar di showroom. Detail menyusul." } },
         "n2": { "type": "note", "settings": { "heading": "Antar di hari yang sama", "text": "Untuk pesanan online tertentu. Toko dan area menyusul." } },
         "n3": { "type": "note", "settings": { "heading": "Gratis antar dan rakit", "text": "Untuk area Jadetabek. Di luar Jadetabek? Hubungi kami." } }
