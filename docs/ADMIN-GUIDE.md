@@ -1,5 +1,9 @@
 # Panduan admin Nera — mengelola konten di Shopify (draf v2, 2026-12-11)
 
+> **Sebagian sudah tidak berlaku sejak 2026-12-30.** NERA kini fokus pada tiga kursi dan temanya dibangun ulang.
+> Bagian tentang seri, set ruangan, perencana ruang dan ukuran meja tidak berlaku lagi. Acuan terbaru:
+> [CONTENT-MODEL.md](CONTENT-MODEL.md) v3.
+
 Untuk tim Rexus yang mengisi dan merawat isi situs Nera setelah peluncuran.
 Nama field mengikuti `docs/CONTENT-MODEL.md`; jika keduanya berbeda, CONTENT-MODEL yang benar.
 

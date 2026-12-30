@@ -1,0 +1,11 @@
+{%- comment -%} Colour name → swatch colour for the dots. Add a line when a new colour name appears. {%- endcomment -%}
+{%- case name -%}
+  {%- when 'Hijau', 'Green' -%}var(--pine)
+  {%- when 'Sage' -%}var(--sage)
+  {%- when 'Rust' -%}var(--rust)
+  {%- when 'Oak', 'Pasir', 'Sand' -%}var(--oak)
+  {%- when 'Hitam', 'Black' -%}#222
+  {%- when 'Putih', 'White' -%}#fff
+  {%- when 'Abu-abu', 'Grey', 'Gray' -%}#9a9d9b
+  {%- else -%}#ccc
+{%- endcase -%}

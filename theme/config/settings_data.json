@@ -25,7 +25,11 @@
           "agent_border_radius": 16
         }
       }
-    }
+    },
+    "whatsapp": "https://wa.me/6280000000000",
+    "finder_enabled": false,
+    "cart_addons": false,
+    "type_font": "dm_sans_n4"
   },
   "presets": {
     "Default": {}

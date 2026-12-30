@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "rooms": {
+      "type": "nera-rooms",
+      "settings": { "heading": "Pilih per ruang", "text": "Lihat setiap kursi di tempat ia akan tinggal. Ketuk ruangan untuk membuka kursinya." },
+      "blocks": {
+        "r1": { "type": "tile", "settings": { "image": "shopify://shop_images/photo-1688578735427-994ecdea3ea4.jpg", "caption": "SOREN di ruang kerja rumah", "product": "soren" } },
+        "r2": { "type": "tile", "settings": { "image": "shopify://shop_images/photo-1657757996603-acec063f1d9b.jpg", "caption": "ELIO di kamar tidur", "product": "elio" } },
+        "r3": { "type": "tile", "settings": { "image": "shopify://shop_images/photo-1683836809739-c10a7be81028.jpg", "caption": "ARDEN di studio", "product": "arden" } },
+        "r4": { "type": "tile", "settings": { "image": "shopify://shop_images/photo-1718220216044-006f43e3a9b1.jpg", "caption": "ARDEN dan SOREN di kantor", "product": "arden" } }
+      },
+      "block_order": ["r1", "r2", "r3", "r4"]
+    },
+    "finder": { "type": "nera-band", "settings": { "heading": "Belum yakin mana yang pas?", "text": "", "button": "Find your NERA", "link": "shopify://pages/rekomendasi", "finder": true } }
+  },
+  "order": ["rooms", "finder"]
+}

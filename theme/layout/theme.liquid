@@ -1,31 +1,28 @@
 <!doctype html>
-<html lang="{{ request.locale.iso_code }}" data-gaya="nera">
+<html lang="id">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="canonical" href="{{ canonical_url }}">
-  <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
   <title>{{ page_title }}{% unless page_title contains shop.name %} — {{ shop.name }}{% endunless %}</title>
   {%- if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
   {%- if settings.favicon %}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64 }}">{% endif %}
   {% render 'nera-meta-tags' %}
-
   <style>
-    {{ settings.type_heading_font | font_face: font_display: 'swap' }}
-    {{ settings.type_body_font | font_face: font_display: 'swap' }}
+    {{ settings.type_font | font_face: font_display: 'swap' }}
+    {{ settings.type_font | font_modify: 'weight', '500' | font_face: font_display: 'swap' }}
     :root {
-      --bg: {{ settings.color_bg }}; --surface: {{ settings.color_surface }}; --ink: {{ settings.color_ink }};
-      --muted: {{ settings.color_muted }}; --line: {{ settings.color_line }}; --accent: {{ settings.color_accent }};
-      --dark: {{ settings.color_dark }}; --cta: {{ settings.color_cta }};
-      --serif: {{ settings.type_heading_font.family }}, {{ settings.type_heading_font.fallback_families }};
-      --sans: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+      --pine: {{ settings.color_pine }}; --sage: {{ settings.color_sage }}; --plaster: {{ settings.color_plaster }};
+      --oak: {{ settings.color_oak }}; --rust: {{ settings.color_rust }}; --ink: {{ settings.color_ink }};
+      --font: {{ settings.type_font.family }}, {{ settings.type_font.fallback_families }};
     }
   </style>
   {{ 'nera.css' | asset_url | stylesheet_tag }}
   <script>
     document.documentElement.classList.add("js");
     window.NERA = {
-      routes: { cart: {{ routes.cart_url | json }}, add: {{ routes.cart_add_url | json }}, change: {{ routes.cart_change_url | json }}, suggest: {{ routes.predictive_search_url | json }}, b2b: {{ settings.b2b_page.url | default: '/pages/b2b' | json }} },
+      routes: { cart: {{ routes.cart_url | json }}, add: {{ routes.cart_add_url | json }}, change: {{ routes.cart_change_url | json }}, suggest: {{ routes.predictive_search_url | json }}, reco: {{ routes.product_recommendations_url | json }} },
+      addons: {{ settings.cart_addons | json }},
       tools: {{ 'nera-tools.js' | asset_url | json }}
     };
   </script>

@@ -1,72 +1,53 @@
 {%- comment -%}
-  Rekomendasi Produk (page "rekomendasi"). The 5 questions and the rules stay in code (CONTENT-MODEL §5,
-  assets/nera-tools.js). Liquid prints every product with custom.finder_slot as JSON; chair-style cards show the
-  top-ranked chair of each finder_style. ⚠ paginate by 250 reads the first 250 products of the shop.
+  Find your NERA (page "rekomendasi", blueprint slide 11): five questions, one at a time, each with "Lewati";
+  going back keeps every answer. The answer comes from the metaobject list "Aturan rekomendasi" (finder_rule):
+  read in "Urutan" order, a blank answer in a rule = any answer, the first rule that fits picks the chair
+  (assets/nera-tools.js). A skipped question only fits rules that leave it blank.
+  Hidden from the shop while theme setting "Tampilkan Find your NERA" is off; the page itself still opens.
 {%- endcomment -%}
-{%- paginate collections.all.products by 250 -%}
-  {%- for p in collections.all.products -%}
-    {%- if p.metafields.custom.finder_slot != blank %}<script type="application/json" data-nera-product>{% render 'nera-product-json', p: p %}</script>{% endif -%}
+<script type="application/json" id="finder-rules">[
+  {%- for r in metaobjects.finder_rule.values -%}
+    {%- assign p = r.kursi.value -%}
+    {"n":{{ r.urutan.value | default: 999 }},"a":{"tinggi":{{ r.tinggi.value | json }},"torso":{{ r.torso.value | json }},"berat":{{ r.berat.value | json }},"jam":{{ r.jam.value | json }},"posisi":{{ r.posisi.value | json }}},
+     "p":{"title":{{ p.title | json }},"tag":{{ p.metafields.custom.tagline.value | json }},"url":{{ p.url | json }},"img":{{ p.featured_image | image_url: width: 900 | json }}}}{% unless forloop.last %},{% endunless %}
   {%- endfor -%}
-{%- endpaginate -%}
-<div class="section" style="padding-top:24px" data-finder
-  data-add="{{ section.settings.add_label | escape }}" data-quote="{{ section.settings.quote_label | escape }}"
-  data-b2b="{{ settings.b2b_page.url | default: '/pages/b2b' }}" data-contact="{{ section.settings.contact_page.url | default: '/pages/contact' }}">
-  <h1 class="sr-only">{{ page.title | escape }}</h1>
-  {%- if section.settings.intro != blank %}<div class="wrap muted" style="max-width:60ch">{{ section.settings.intro }}</div>{% endif -%}
-  <form id="finder" class="fx wrap" novalidate toolname="recommend_products" tooldescription="Recommend a matching office chair and/or desk from what the user needs, their height in cm, daily sitting hours and screen setup." toolautosubmit>
-    <div class="fx-q">
-      <div class="fx-prog" aria-hidden="true"></div>
-      <p class="fx-count" id="fx-count" aria-live="polite"></p>
-      <fieldset class="step" data-k="what" toolparamdescription="What the user needs">
-        <legend class="q">Apa yang sedang Anda cari?</legend>
-        <div class="choices fx-cards">
-          <label class="choice"><input type="radio" name="what" value="set" checked><span><b>Set lengkap</b><small>Meja dan kursi yang serasi</small></span></label>
-          <label class="choice"><input type="radio" name="what" value="chair"><span><b>Kursi saja</b><small>Sudah punya meja</small></span></label>
-          <label class="choice"><input type="radio" name="what" value="desk"><span><b>Meja saja</b><small>Sudah punya kursi</small></span></label>
-        </div>
-      </fieldset>
-      <fieldset class="step" data-k="height" toolparamdescription="Body height in cm">
-        <legend class="q">Berapa tinggi badan Anda?</legend>
-        <output class="fx-h" id="fx-h" for="fx-range"></output>
-        <input class="fx-range" id="fx-range" type="range" name="height" min="140" max="205" step="1" value="170" aria-label="Tinggi badan dalam cm" toolparamdescription="Body height in cm, 140 to 205">
-        <p class="muted" id="fx-ergo"></p>
-      </fieldset>
-      <fieldset class="step" data-k="hours" data-skip="chair" toolparamdescription="Hours spent sitting per day">
-        <legend class="q">Berapa lama Anda bekerja di meja setiap hari?</legend>
-        <div class="choices fx-cards">
-          <label class="choice"><input type="radio" name="hours" value="short"><span><b>Kurang dari 4 jam</b><small>Sesekali</small></span></label>
-          <label class="choice"><input type="radio" name="hours" value="mid" checked><span><b>4 sampai 8 jam</b><small>Hari kerja normal</small></span></label>
-          <label class="choice"><input type="radio" name="hours" value="long"><span><b>Lebih dari 8 jam</b><small>Hampir sepanjang hari</small></span></label>
-        </div>
-      </fieldset>
-      <fieldset class="step" data-k="setup" data-skip="chair" toolparamdescription="Screen setup">
-        <legend class="q">Apa yang biasanya ada di meja Anda?</legend>
-        <div class="choices fx-cards">
-          <label class="choice"><input type="radio" name="setup" value="laptop"><span><b>Laptop</b><small>Meja ringkas sudah cukup</small></span></label>
-          <label class="choice"><input type="radio" name="setup" value="one" checked><span><b>Satu monitor</b><small>Dengan laptop atau PC</small></span></label>
-          <label class="choice"><input type="radio" name="setup" value="two"><span><b>Dua monitor atau lebih</b><small>Butuh meja yang lebar</small></span></label>
-        </div>
-      </fieldset>
-      <fieldset class="step" data-k="style" data-skip="desk" toolparamdescription="Preferred chair style">
-        <legend class="q">Kursi seperti apa yang Anda suka?</legend>
-        <div class="choices fx-cards fx-photo" id="fx-style"></div>
-      </fieldset>
-      <div class="step-nav"><button class="btn ghost" type="button" id="back">Kembali</button><button class="btn" id="next">Lanjut</button></div>
-    </div>
-    <figure class="fx-vis" id="fx-vis" aria-hidden="true"></figure>
-  </form>
-  <section id="result" class="wrap fx-result" hidden aria-live="polite" tabindex="-1"></section>
-</div>
+]</script>
+<section class="section finder" data-finder>
+  <div class="wrap narrow">
+    <h1 class="h-page">{{ section.settings.heading | escape }}</h1>
+    <form id="finder" novalidate>
+      {%- for block in section.blocks -%}
+        {%- assign s = block.settings -%}
+        <fieldset class="step" data-k="{{ s.key }}" {{ block.shopify_attributes }}{% unless forloop.first %} hidden{% endunless %}>
+          <p class="count">{{ forloop.index }} dari {{ forloop.length }}</p>
+          <legend>{{ s.question | escape }}</legend>
+          {%- if s.why != blank %}<p class="muted small">{{ s.why | escape }}</p>{% endif -%}
+          <div class="answers">
+            {%- assign opts = s.options | newline_to_br | split: '<br />' -%}
+            {%- for o in opts %}{% assign ans = o | strip %}{% if ans != blank %}<label><input type="radio" name="{{ s.key }}" value="{{ ans | escape }}"><span>{{ ans | escape }}</span></label>{% endif %}{% endfor -%}
+          </div>
+          <div class="step-nav">
+            {%- unless forloop.first %}<button type="button" class="link-btn" data-back>← Kembali</button>{% endunless -%}
+            <button type="button" class="link-btn" data-skip>Lewati</button>
+          </div>
+        </fieldset>
+      {%- endfor -%}
+    </form>
+    <div class="result" id="result" hidden></div>
+  </div>
+</section>
 
 {% schema %}
 {
-  "name": "Rekomendasi Produk",
+  "name": "Find your NERA",
   "class": "nera-finder",
-  "settings": [
-    { "type": "richtext", "id": "intro", "label": "Teks pembuka" },
-    { "type": "text", "id": "add_label", "label": "Label tombol keranjang", "default": "Tambah ke keranjang" },
-    { "type": "text", "id": "quote_label", "label": "Label tautan penawaran (5+ set)", "default": "Minta penawaran harga volume" },
-    { "type": "page", "id": "contact_page", "label": "Halaman kontak (saat tidak ada yang pas)" }
-  ]
+  "settings": [ { "type": "text", "id": "heading", "label": "Judul", "default": "Find your NERA" } ],
+  "blocks": [ { "type": "question", "name": "Pertanyaan", "settings": [
+    { "type": "select", "id": "key", "label": "Kolom di Aturan rekomendasi", "default": "tinggi", "options": [
+      { "value": "tinggi", "label": "Tinggi" }, { "value": "torso", "label": "Torso" }, { "value": "berat", "label": "Berat" }, { "value": "jam", "label": "Jam" }, { "value": "posisi", "label": "Posisi" } ] },
+    { "type": "text", "id": "question", "label": "Pertanyaan" },
+    { "type": "text", "id": "why", "label": "Kenapa kami bertanya" },
+    { "type": "textarea", "id": "options", "label": "Jawaban", "info": "Satu per baris, sama persis dengan pilihan di Aturan rekomendasi." }
+  ] } ]
 }
 {% endschema %}

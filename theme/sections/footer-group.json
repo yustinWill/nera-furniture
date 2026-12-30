@@ -5,13 +5,11 @@
     "footer": {
       "type": "nera-footer",
       "blocks": {
-        "produk": { "type": "menu", "settings": { "menu": "footer-produk" } },
-        "ruang": { "type": "menu", "settings": { "menu": "footer-ruang" } },
-        "bisnis": { "type": "menu", "settings": { "menu": "footer-bisnis" } },
+        "layanan": { "type": "menu", "settings": { "menu": "footer-layanan" } },
         "bantuan": { "type": "menu", "settings": { "menu": "footer-bantuan" } }
       },
-      "block_order": ["produk", "ruang", "bisnis", "bantuan"],
-      "settings": { "contact": "<p>Showroom: North Skywalk, Lantai 2, Pondok Indah Mall 2, Jakarta Selatan<br>Kantor: Mangga Dua Mall Lantai 4 No. 1, Jakarta</p><p><a href=\"tel:+6282211008668\">(+62) 822-1100-8668</a><br><a href=\"mailto:cs@rexus.id\">cs@rexus.id</a></p>" }
+      "block_order": ["layanan", "bantuan"],
+      "settings": { "legal": "footer-legal" }
     }
   },
   "order": ["footer"]

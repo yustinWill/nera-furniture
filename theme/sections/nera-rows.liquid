@@ -1,0 +1,26 @@
+{%- comment -%} Text beside a photo, alternating sides (Figma Our story "Why us?": Visi, Misi, Keyakinan). {%- endcomment -%}
+<section class="section rows">
+  <div class="wrap">
+    {%- if section.settings.heading != blank %}<h2 class="h-sec">{{ section.settings.heading | escape }}</h2>{% endif -%}
+    {%- for block in section.blocks -%}
+      <div class="row" {{ block.shopify_attributes }}>
+        <div class="row-txt"><h3>{{ block.settings.heading | escape }}</h3><p class="muted">{{ block.settings.text | escape }}</p></div>
+        <div class="row-img">{% if block.settings.image %}{{ block.settings.image | image_url: width: 1200 | image_tag: widths: '600,1200', sizes: '(max-width: 760px) 100vw, 50vw', loading: 'lazy', alt: '' }}{% endif %}</div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Teks dan foto",
+  "class": "nera-rows",
+  "settings": [ { "type": "text", "id": "heading", "label": "Judul" } ],
+  "blocks": [ { "type": "row", "name": "Baris", "settings": [
+    { "type": "text", "id": "heading", "label": "Judul" },
+    { "type": "textarea", "id": "text", "label": "Teks" },
+    { "type": "image_picker", "id": "image", "label": "Foto" }
+  ] } ],
+  "presets": [ { "name": "Teks dan foto" } ]
+}
+{% endschema %}

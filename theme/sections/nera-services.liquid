@@ -1,0 +1,42 @@
+{%- comment -%}
+  "Layanan sebelum belanja" (Figma home): big cards (colour panel + photo) and small notes underneath.
+{%- endcomment -%}
+<section class="section services">
+  <div class="wrap">
+    {%- if section.settings.heading != blank %}<h2 class="h-sec">{{ section.settings.heading | escape }}</h2>{% endif -%}
+    <div class="sv-big">
+      {%- for block in section.blocks -%}{%- if block.type == 'feature' -%}
+        <div class="sv-card tone-{{ block.settings.tone }}" {{ block.shopify_attributes }}>
+          <div><h3>{{ block.settings.heading | escape }}</h3>{% if block.settings.text != blank %}<p>{{ block.settings.text | escape }}</p>{% endif %}</div>
+          {%- if block.settings.image %}{{ block.settings.image | image_url: width: 1000 | image_tag: widths: '500,1000', sizes: '(max-width: 760px) 50vw, 30vw', loading: 'lazy', alt: '' }}{% endif -%}
+        </div>
+      {%- endif -%}{%- endfor -%}
+    </div>
+    <div class="sv-notes">
+      {%- for block in section.blocks -%}{%- if block.type == 'note' -%}
+        <div {{ block.shopify_attributes }}><h3>{{ block.settings.heading | escape }}</h3><p class="muted">{{ block.settings.text | escape }}</p></div>
+      {%- endif -%}{%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Layanan",
+  "class": "nera-services",
+  "settings": [ { "type": "text", "id": "heading", "label": "Judul", "default": "Layanan sebelum belanja" } ],
+  "blocks": [
+    { "type": "feature", "name": "Kartu besar", "settings": [
+      { "type": "text", "id": "heading", "label": "Judul" },
+      { "type": "text", "id": "text", "label": "Teks" },
+      { "type": "image_picker", "id": "image", "label": "Foto" },
+      { "type": "select", "id": "tone", "label": "Warna", "default": "rust", "options": [ { "value": "rust", "label": "Rust" }, { "value": "sage", "label": "Sage" }, { "value": "pine", "label": "Pine" } ] }
+    ] },
+    { "type": "note", "name": "Catatan kecil", "settings": [
+      { "type": "text", "id": "heading", "label": "Judul" },
+      { "type": "text", "id": "text", "label": "Teks" }
+    ] }
+  ],
+  "presets": [ { "name": "Layanan" } ]
+}
+{% endschema %}

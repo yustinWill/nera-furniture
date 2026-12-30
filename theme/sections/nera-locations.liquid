@@ -1,0 +1,38 @@
+{%- comment -%}
+  Where to buy (Figma, blueprint slide 28): numbered places on a Pine panel beside a map. The map is Google Maps'
+  keyless embed of the chosen place (no API key, no billing); tapping a place moves the map (nera.js).
+{%- endcomment -%}
+{%- assign first = section.blocks.first.settings -%}
+<section class="locations">
+  <div class="wrap"><h1 class="h-page">{{ section.settings.heading | escape }}</h1>{% if section.settings.text != blank %}<p class="muted lead">{{ section.settings.text | escape }}</p>{% endif %}</div>
+  <div class="loc-grid">
+    <ol class="loc-list">
+      {%- for block in section.blocks -%}
+        {%- assign s = block.settings -%}
+        <li {{ block.shopify_attributes }}>
+          <button type="button" data-map="{{ s.query | url_encode }}"{% if forloop.first %} aria-pressed="true"{% endif %}><b>{{ forloop.index }}</b> {{ s.name | escape }}</button>
+          <div class="small">{{ s.details }}</div>
+          <a class="link" href="https://www.google.com/maps/search/?api=1&query={{ s.query | url_encode }}" target="_blank" rel="noopener">Buka di Google Maps</a>
+        </li>
+      {%- endfor -%}
+    </ol>
+    <iframe class="loc-map" title="Peta lokasi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q={{ first.query | url_encode }}&z=14&output=embed"></iframe>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lokasi",
+  "class": "nera-locations",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Judul", "default": "Temukan showroom atau pop-up store kami" },
+    { "type": "text", "id": "text", "label": "Teks", "default": "Coba setiap kursi. Santai saja." }
+  ],
+  "blocks": [ { "type": "place", "name": "Tempat", "settings": [
+    { "type": "text", "id": "name", "label": "Nama", "default": "NERA Showroom" },
+    { "type": "richtext", "id": "details", "label": "Alamat dan jam buka" },
+    { "type": "text", "id": "query", "label": "Alamat untuk peta", "info": "Alamat atau nama tempat seperti di Google Maps." }
+  ] } ],
+  "presets": [ { "name": "Lokasi" } ]
+}
+{% endschema %}

@@ -1,23 +1,38 @@
 {
   "sections": {
-    "hero": { "type": "nera-hero", "settings": { "image": "shopify://shop_images/photo-1688578735122-f37256f1b8b0_2f7d17e4-3a6c-4993-8bc4-a515f5eac965.jpg", "eyebrow": "Lumo", "heading": "Tubuh nyaman, pikiran jernih.", "text": "4 produk", "button": "Lihat koleksi", "link": "/collections/lumo" } },
-    "series": { "type": "nera-series-grid", "settings": { "collections": ["orbe", "sola", "arka"] } },
-    "reco": {
-      "type": "nera-reco-band",
+    "promo": { "type": "nera-promo", "settings": { "image": "shopify://shop_images/photo-1688578735122-f37256f1b8b0_2f7d17e4-3a6c-4993-8bc4-a515f5eac965.jpg", "heading": "Kenali NERA di sini", "text": "Lihat kursinya, bayangkan di rumah, temukan yang pas, dan yakin memilih.", "button": "Lihat kursi", "link": "shopify://collections/all", "tone": "pine" } },
+    "slides": {
+      "type": "nera-slides",
       "blocks": {
-        "s1": { "type": "step", "settings": { "text": "Apa yang dicari" } },
-        "s2": { "type": "step", "settings": { "text": "Tinggi badan" } },
-        "s3": { "type": "step", "settings": { "text": "Jam kerja per hari" } },
-        "s4": { "type": "step", "settings": { "text": "Isi meja" } },
-        "s5": { "type": "step", "settings": { "text": "Gaya kursi" } }
+        "s1": { "type": "slide", "settings": { "image": "shopify://shop_images/photo-1718220216044-006f43e3a9b1.jpg", "heading": "Ruang kerja yang membuat betah pulang.", "text": "" } },
+        "s2": { "type": "slide", "settings": { "image": "shopify://shop_images/photo-1657757996603-acec063f1d9b.jpg", "heading": "Kursi yang tak ingin Anda sembunyikan.", "text": "ELIO menjaga garisnya tetap sederhana, jadi cocok untuk kamar tidur Anda." } }
       },
-      "block_order": ["s1", "s2", "s3", "s4", "s5"],
-      "settings": { "text": "Jawab 5 pertanyaan singkat. Kami sarankan set meja dan kursi sesuai tinggi badan, jam kerja dan isi meja Anda, lengkap dengan tinggi duduk dan tinggi meja yang ideal." }
+      "block_order": ["s1", "s2"]
     },
-    "spaces": { "type": "nera-spaces", "settings": { "collections": ["area-kerja", "ruang-rapat", "eksekutif", "lobi"] } },
-    "rooms": { "type": "nera-room-sets", "settings": { "rooms": ["area-kerja-terbuka", "ruang-direksi", "lobi"], "link": "shopify://pages/inspirasi" } },
-    "b2b": { "type": "nera-b2b-band", "settings": { "text": "Dari satu ruang rapat sampai satu lantai penuh: kami bantu memilih, menata dan mengirim furnitur untuk tim Anda.", "link": "/pages/b2b#form" } },
-    "warranty": { "type": "nera-warranty-band", "settings": {} }
+    "rooms": {
+      "type": "nera-rooms",
+      "settings": { "heading": "Lihat di rumah" },
+      "blocks": {
+        "r1": { "type": "tile", "settings": { "image": "shopify://shop_images/photo-1688578735427-994ecdea3ea4.jpg", "caption": "SOREN di ruang kerja rumah", "product": "soren" } },
+        "r2": { "type": "tile", "settings": { "image": "shopify://shop_images/photo-1657757996603-acec063f1d9b.jpg", "caption": "ELIO di kamar tidur", "product": "elio" } },
+        "r3": { "type": "tile", "settings": { "image": "shopify://shop_images/photo-1683836809739-c10a7be81028.jpg", "caption": "ARDEN di studio", "product": "arden" } },
+        "r4": { "type": "tile", "settings": { "image": "shopify://shop_images/photo-1718220216044-006f43e3a9b1.jpg", "caption": "ARDEN dan SOREN di kantor", "product": "arden" } }
+      },
+      "block_order": ["r1", "r2", "r3", "r4"]
+    },
+    "services": {
+      "type": "nera-services",
+      "settings": { "heading": "Layanan sebelum belanja" },
+      "blocks": {
+        "f1": { "type": "feature", "settings": { "heading": "Cicilan 0%", "text": "Hingga (menyusul) bulan. Syarat dan ketentuan berlaku.", "image": "shopify://shop_images/photo-1688578735352-9a6f2ac3b70a.jpg", "tone": "rust" } },
+        "f2": { "type": "feature", "settings": { "heading": "Susun ruang kerja Anda", "text": "Mulai dari kursinya. Sisanya menyusul.", "image": "shopify://shop_images/photo-1701937189004-cbf07aed8186.jpg", "tone": "sage" } },
+        "n1": { "type": "note", "settings": { "heading": "Cara bayar mudah", "text": "Transfer bank, atau bayar di showroom. Detail menyusul." } },
+        "n2": { "type": "note", "settings": { "heading": "Antar di hari yang sama", "text": "Untuk pesanan online tertentu. Toko dan area menyusul." } },
+        "n3": { "type": "note", "settings": { "heading": "Gratis antar dan rakit", "text": "Untuk area Jadetabek. Di luar Jadetabek? Hubungi kami." } }
+      },
+      "block_order": ["f1", "f2", "n1", "n2", "n3"]
+    },
+    "chairs": { "type": "nera-chairs", "settings": { "heading": "Beri ruang untuk yang lebih baik.", "collection": "all", "limit": 3, "link_label": "Lihat produk kami" } }
   },
-  "order": ["hero", "series", "reco", "spaces", "rooms", "b2b", "warranty"]
+  "order": ["promo", "slides", "rooms", "services", "chairs"]
 }

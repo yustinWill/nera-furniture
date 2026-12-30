@@ -1,97 +1,67 @@
 {%- comment -%}
-  Product grid with Shopify's native filters (Search & Discovery app decides which: price, Warna,
-  custom.width_cm, custom.height_adjustable, CONTENT-MODEL §2) and sorting. Plain GET form: works without JS.
+  Shop (Figma "Our chairs", blueprint slide 12): search box, sort, filters (category, features from tags "fitur:…",
+  colour from the Warna option), one card per colour. With a handful of products everything filters in the browser
+  (nera.js shop()); ⚠ reads the first 50 products of the collection.
 {%- endcomment -%}
-{%- paginate collection.products by section.settings.per_page -%}
-<div class="wrap" id="produk">
-  <form class="shop-bar" id="ff" toolname="filter_products" tooldescription="Filter and sort the products in this collection." toolautosubmit action="{{ collection.url }}">
-    {%- assign tabs = 'all,kursi,meja,penyimpanan,aksesori' | split: ',' -%}
-    {%- if tabs contains collection.handle -%}
-      <nav class="cat-tabs" aria-label="Kategori">{% for h in tabs %}<a href="{{ routes.collections_url }}/{{ h }}"{% if h == collection.handle %} aria-current="page"{% endif %}><span>{% if h == 'all' %}Semua{% else %}{{ collections[h].title | escape }}{% endif %}</span></a>{% endfor %}</nav>
-    {%- endif -%}
-    <div class="shop-tools">
-      <span class="muted">{{ collection.products_count }} produk</span>
-      {%- if collection.filters.size > 0 -%}
-        {%- liquid
-          assign active = 0
-          for f in collection.filters
-            assign active = active | plus: f.active_values.size
-            if f.min_value.value != nil or f.max_value.value != nil
-              assign active = active | plus: 1
-            endif
-          endfor
-        -%}
-        <button type="button" class="tool" data-open="filters"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2"/></svg>Filter{% if active > 0 %} ({{ active }}){% endif %}</button>
-      {%- endif -%}
-      {%- if section.settings.show_sort -%}
-        <label class="sort tool"><span class="muted">Urutkan:</span>
-          <select name="sort_by" data-autosubmit toolparamdescription="Sort order (Shopify sort_by value)">
-            <option value="{{ collection.default_sort_by }}">Unggulan</option>
-            {%- for o in collection.sort_options %}{% case o.value %}{% when 'price-ascending', 'price-descending' %}<option value="{{ o.value }}"{% if o.value == collection.sort_by %} selected{% endif %}>Harga {% if o.value == 'price-ascending' %}terendah{% else %}tertinggi{% endif %}</option>{% endcase %}{% endfor -%}
-          </select></label>
-      {%- endif -%}
+{%- liquid
+  assign feats = ''
+  assign colors = ''
+  for p in collection.products limit: 50
+    for t in p.tags
+      if t contains 'fitur:'
+        assign feats = feats | append: t | append: '|'
+      endif
+    endfor
+    for v in p.variants
+      assign colors = colors | append: v.title | append: '|'
+    endfor
+  endfor
+  assign feats = feats | split: '|' | uniq | sort
+  assign colors = colors | split: '|' | uniq
+-%}
+<section class="section shop" data-shop>
+  <div class="wrap">
+    <h1 class="h-page">{{ section.settings.heading | default: collection.title | escape }}</h1>
+    <div class="shop-bar">
+      <input type="search" data-q placeholder="Cari nama, warna atau fitur" aria-label="Cari kursi">
+      <select data-sort aria-label="Urutkan">
+        <option value="">Urutkan</option><option value="lo">Harga terendah</option><option value="hi">Harga tertinggi</option><option value="az">Nama A–Z</option>
+      </select>
     </div>
-    <aside class="drawer right" id="drawer-filters" hidden aria-label="Filter">
-      <div class="drawer-head"><h3>Filter</h3><button type="button" class="icon" data-close aria-label="Tutup">✕</button></div>
-      <div class="drawer-body">
-        {%- for f in collection.filters -%}
-          <fieldset><legend>{{ f.label | escape }}</legend>
-            {%- case f.type -%}
-              {%- when 'price_range' -%}
-                <div class="row">
-                  <label class="field"><span>Dari (Rp)</span><input type="number" name="{{ f.min_value.param_name }}" toolparamdescription="Minimum price in rupiah" value="{% if f.min_value.value %}{{ f.min_value.value | divided_by: 100 }}{% endif %}" min="0" inputmode="numeric"></label>
-                  <label class="field"><span>Sampai (Rp)</span><input type="number" name="{{ f.max_value.param_name }}" toolparamdescription="Maximum price in rupiah" value="{% if f.max_value.value %}{{ f.max_value.value | divided_by: 100 }}{% endif %}" min="0" inputmode="numeric"></label>
-                </div>
-              {%- when 'boolean' -%}
-                {%- for v in f.values -%}
-                  {%- if v.value == 'true' %}<label class="opt"><input type="checkbox" name="{{ v.param_name }}" toolparamdescription="{{ f.label | escape }}: {{ v.label | escape }}" value="{{ v.value }}"{% if v.active %} checked{% endif %}> {{ f.label | escape }} ({{ v.count }})</label>{% endif -%}
-                {%- endfor -%}
-              {%- else -%}
-                {%- for v in f.values -%}
-                  <label class="opt"><input type="checkbox" name="{{ v.param_name }}" toolparamdescription="{{ f.label | escape }}: {{ v.label | escape }}" value="{{ v.value }}"{% if v.active %} checked{% endif %}{% if v.count == 0 and v.active == false %} disabled{% endif %}> {{ v.label | escape }} ({{ v.count }})</label>
-                {%- endfor -%}
-            {%- endcase -%}
+    <div class="shop-grid">
+      <details class="filters" open>
+        <summary>Filter</summary>
+        <fieldset><legend>Kategori</legend>
+          <label><input type="checkbox" checked disabled> Kursi</label>
+          <label class="muted"><input type="checkbox" disabled> Meja (segera)</label>
+          <label class="muted"><input type="checkbox" disabled> Aksesori (segera)</label>
+        </fieldset>
+        {%- if feats.size > 0 -%}
+          <fieldset><legend>Fitur</legend>
+            {%- for t in feats %}<label><input type="checkbox" name="fitur" value="{{ t | escape }}"> {{ t | remove: 'fitur:' | replace: '-', ' ' | capitalize }}</label>{% endfor -%}
           </fieldset>
-        {%- endfor -%}
+        {%- endif -%}
+        <fieldset><legend>Warna</legend>
+          {%- for c in colors %}<label class="dot-l"><input type="checkbox" name="warna" value="{{ c | escape }}"><i class="dot" style="--c:{% render 'nera-color', name: c %}"></i> {{ c | escape }}</label>{% endfor -%}
+        </fieldset>
+        <button type="button" class="link-btn rust" data-clear>Hapus filter</button>
+      </details>
+      <div>
+        <div class="grid">
+          {%- for p in collection.products limit: 50 -%}
+            {%- for v in p.variants %}{% render 'nera-card', product: p, variant: v, sizes: '(max-width: 760px) 50vw, 25vw' %}{% endfor -%}
+          {%- endfor -%}
+        </div>
+        <p class="muted" data-empty hidden>Tidak ada kursi yang cocok. <button type="button" class="link-btn" data-clear>Hapus filter</button></p>
       </div>
-      <div class="drawer-foot"><button type="submit" class="btn">Tampilkan produk</button><a class="link" href="{{ collection.url }}?sort_by={{ collection.sort_by }}">Hapus semua filter</a></div>
-    </aside>
-  </form>
-  <div class="pills">
-    {%- for f in collection.filters -%}
-      {%- for v in f.active_values %}<a class="pill" href="{{ v.url_to_remove }}" aria-label="Hapus filter {{ v.label | escape }}">{{ v.label | escape }} ✕</a>{% endfor -%}
-    {%- endfor -%}
-  </div>
-  {%- if collection.products.size > 0 -%}
-    <div class="grid editorial" style="--cols:{{ section.settings.columns }}">
-      {%- comment -%} editorial grid: of every 5, the 1st is full width on phones and the 1st two are half width on desktop {%- endcomment -%}
-      {%- for p in collection.products -%}
-        {%- assign m = forloop.index0 | modulo: 5 -%}
-        {%- if m == 0 %}{% assign s = '(max-width: 760px) 100vw, 50vw' %}{% elsif m == 1 %}{% assign s = '50vw' %}{% else %}{% assign s = '(max-width: 760px) 50vw, 33vw' %}{% endif -%}
-        {%- render 'nera-card', product: p, sizes: s -%}
-      {%- endfor -%}
     </div>
-  {%- else -%}
-    <div class="empty"><p>Tidak ada produk untuk kombinasi filter ini.</p><a class="btn ghost" href="{{ collection.url }}">Hapus semua filter</a></div>
-  {%- endif -%}
-  {%- if paginate.pages > 1 -%}
-    <nav class="pills" aria-label="Halaman" style="margin-top:32px">
-      {%- if paginate.previous %}<a class="pill" href="{{ paginate.previous.url }}">← Sebelumnya</a>{% endif -%}
-      <span class="muted">Halaman {{ paginate.current_page }} dari {{ paginate.pages }}</span>
-      {%- if paginate.next %}<a class="pill" href="{{ paginate.next.url }}">Berikutnya →</a>{% endif -%}
-    </nav>
-  {%- endif -%}
-</div>
-{%- endpaginate -%}
+  </div>
+</section>
 
 {% schema %}
 {
-  "name": "Koleksi: produk",
+  "name": "Daftar kursi",
   "class": "nera-collection-grid",
-  "settings": [
-    { "type": "range", "id": "columns", "label": "Produk per baris", "min": 2, "max": 4, "step": 1, "default": 3 },
-    { "type": "range", "id": "per_page", "label": "Produk per halaman", "min": 12, "max": 48, "step": 4, "default": 24 },
-    { "type": "checkbox", "id": "show_sort", "label": "Tampilkan urutan", "default": true }
-  ]
+  "settings": [ { "type": "text", "id": "heading", "label": "Judul", "default": "Kursi kami", "info": "Kosong = nama koleksi." } ]
 }
 {% endschema %}

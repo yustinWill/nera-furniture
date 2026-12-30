@@ -1,5 +1,9 @@
 # Nera — integration procedure: from zero to live (draft v1, 2026-12-11)
 
+> **Out of date since 2026-12-30.** NERA pivoted to three home chairs and the theme was rebuilt. Series, spaces,
+> room sets (`room_set`), the mega menu, Inspirasi and the room planner below no longer exist. Current contract:
+> [CONTENT-MODEL.md](CONTENT-MODEL.md) v3. The Xendit, Biteship and checkout parts still apply.
+
 How the theme in `theme/` meets a real Shopify store. Companion files: `docs/PLAN.md` (why),
 `docs/CONTENT-MODEL.md` (the data contract), `docs/ADMIN-GUIDE.md` (how staff edit content),
 `theme/metafields.json` (every definition, ready to apply).

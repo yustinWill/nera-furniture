@@ -1,19 +1,18 @@
 {
   "sections": {
-    "intro": {"type": "nera-b2b-intro", "blocks": {"s1": {"type": "step", "settings": {"heading": "Ceritakan ruang Anda", "text": "Isi formulir singkat di bawah, atau kunjungi showroom kami."}}, "s2": {"type": "step", "settings": {"heading": "Tim Nera menghubungi Anda", "text": "Lewat WhatsApp atau telepon, untuk memahami kebutuhan tim Anda."}}, "s3": {"type": "step", "settings": {"heading": "Usulan & penawaran", "text": "Usulan tata letak, daftar produk dan harga volume untuk seluruh ruangan."}}}, "block_order": ["s1", "s2", "s3"], "settings": {"image": "shopify://shop_images/photo-1764410481612-7544525b2991_7512224d-0e21-48bc-8c4d-3a8e002d622d.jpg", "heading": "Kantor Anda, dirancang bersama Nera.", "text": "Dari satu ruang rapat sampai satu lantai penuh: kami bantu memilih, menata dan mengirim furnitur untuk tim Anda.", "button": "Minta konsultasi", "rooms_heading": "Inspirasi ruang", "rooms": ["area-kerja-terbuka", "ruang-rapat-pimpinan", "lounge-kantor", "ruang-kerja-pribadi", "studio-kolaborasi", "lobi"], "rooms_link": "shopify://pages/inspirasi"}},
     "form": {
       "type": "nera-b2b-form",
       "blocks": {
         "name": { "type": "field", "settings": { "label": "Nama", "type": "text", "required": true } },
         "company": { "type": "field", "settings": { "label": "Perusahaan", "type": "text" } },
-        "phone": { "type": "field", "settings": { "label": "WhatsApp", "type": "tel", "placeholder": "+62…", "required": true } },
         "email": { "type": "field", "settings": { "label": "Email", "type": "email", "required": true } },
-        "notes": { "type": "field", "settings": { "label": "Kebutuhan Anda", "type": "textarea", "placeholder": "Mis. ruang rapat untuk 10 orang di Jakarta, pindah kantor bulan Maret." } },
-        "consent": { "type": "field", "settings": { "label": "Saya setuju dihubungi terkait permintaan ini.", "type": "checkbox", "required": true } }
+        "wa": { "type": "field", "settings": { "label": "WhatsApp", "type": "tel" } },
+        "qty": { "type": "field", "settings": { "label": "Berapa kursi?", "type": "number" } }
       },
-      "block_order": ["name", "company", "phone", "email", "notes", "consent"],
-      "settings": { "image": "shopify://shop_images/photo-1729551610680-c6ea05b08937_cd598b26-e970-4879-92df-71ce9341d24d.jpg" }
-    }
+      "block_order": ["name", "company", "email", "wa", "qty"],
+      "settings": { "image": "shopify://shop_images/photo-1431540015161-0bf868a2d407.jpg" }
+    },
+    "models": { "type": "nera-downloads", "settings": { "products": ["soren", "elio", "arden"] } }
   },
-  "order": ["intro", "form"]
+  "order": ["form", "models"]
 }

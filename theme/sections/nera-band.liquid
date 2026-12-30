@@ -1,0 +1,32 @@
+{%- comment -%}
+  A photo beside a short invitation (Figma chair page "Find our showroom"), or, with no photo, a plain panel
+  (Figma Shop by room "Not sure which one fits?"). "Only with Find your NERA" hides it while the finder is off.
+{%- endcomment -%}
+{%- unless section.settings.finder and settings.finder_enabled == false -%}
+<section class="section band{% unless section.settings.image %} plain{% endunless %}">
+  <div class="{% if section.settings.image %}band-grid{% else %}wrap{% endif %}">
+    {%- if section.settings.image %}<div class="band-img">{{ section.settings.image | image_url: width: 1600 | image_tag: widths: '800,1600', sizes: '(max-width: 760px) 100vw, 60vw', loading: 'lazy', alt: '' }}</div>{% endif -%}
+    <div class="band-txt">
+      <h2>{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank %}<p class="muted">{{ section.settings.text | escape }}</p>{% endif -%}
+      {%- if section.settings.button != blank %}<a class="btn" href="{{ section.settings.link }}">{{ section.settings.button | escape }}</a>{% endif -%}
+    </div>
+  </div>
+</section>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Ajakan",
+  "class": "nera-band",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Foto", "info": "Kosong = panel polos." },
+    { "type": "text", "id": "heading", "label": "Judul", "default": "Temukan showroom atau pop-up store kami" },
+    { "type": "text", "id": "text", "label": "Teks", "default": "Coba setiap kursi. Santai saja." },
+    { "type": "text", "id": "button", "label": "Tombol", "default": "Lihat lokasi" },
+    { "type": "url", "id": "link", "label": "Tautan" },
+    { "type": "checkbox", "id": "finder", "label": "Hanya saat Find your NERA aktif", "default": false }
+  ],
+  "presets": [ { "name": "Ajakan" } ]
+}
+{% endschema %}

@@ -1,0 +1,23 @@
+{%- comment -%} Our story opening (Figma "About NERA"): a wide photo, the title, one larger line, then the story. {%- endcomment -%}
+<section class="story">
+  {%- if section.settings.image %}<div class="story-img">{{ section.settings.image | image_url: width: 2400 | image_tag: widths: '900,1600,2400', sizes: '100vw', alt: '' }}</div>{% endif -%}
+  <div class="wrap story-txt">
+    <h1 class="h-page">{{ section.settings.heading | escape }}</h1>
+    {%- if section.settings.lead != blank %}<p class="story-lead">{{ section.settings.lead | escape }}</p>{% endif -%}
+    <div class="rte">{{ section.settings.text }}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cerita",
+  "class": "nera-story",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Foto" },
+    { "type": "text", "id": "heading", "label": "Judul", "default": "Tentang NERA" },
+    { "type": "text", "id": "lead", "label": "Kalimat pembuka" },
+    { "type": "richtext", "id": "text", "label": "Cerita" }
+  ],
+  "presets": [ { "name": "Cerita" } ]
+}
+{% endschema %}

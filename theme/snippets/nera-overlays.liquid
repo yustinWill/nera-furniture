@@ -1,18 +1,24 @@
-{%- comment -%} Cart drawer (Ajax Cart API, filled by nera.js), predictive search, room-plan panel beside the cart. {%- endcomment -%}
+{%- comment -%}
+  Cart drawer (Ajax Cart API, filled by nera.js), the cart add-ons ("Bikin makin nyaman", theme setting, Shopify's
+  complementary products), predictive search, and the phone menu.
+{%- endcomment -%}
 <div class="overlay" id="ov" hidden></div>
-<aside class="drawer right" id="drawer-cart" hidden aria-label="{{ 'general.cart.title' | t }}">
-  <div class="drawer-head"><h3>{{ 'general.cart.title' | t }}</h3><button type="button" class="icon" data-close aria-label="Tutup">✕</button></div>
-  <div class="drawer-body" id="dcart-list"></div>
+<aside class="drawer right" id="drawer-cart" hidden aria-label="Keranjang">
+  <div class="drawer-head"><h2>Keranjang</h2><button type="button" class="icon" data-close aria-label="Tutup">✕</button></div>
+  <div class="drawer-body"><div id="dcart-list"></div><div id="dcart-addons" hidden></div></div>
   <form class="drawer-foot" action="{{ routes.cart_url }}" method="post">
     <span id="dcart-sum"></span>
-    <button type="submit" name="checkout" class="btn">{{ 'general.cart.checkout' | t }}</button>
-    <a class="link" href="{{ settings.b2b_page.url | default: '/pages/b2b' }}#form">Minta penawaran untuk isi keranjang</a>
-    <p class="muted small">{{ 'general.cart.shipping_note' | t }}</p>
+    <button type="submit" name="checkout" class="btn block">Lanjut ke pembayaran</button>
+    <button type="button" class="link-btn" data-close>Lanjut lihat-lihat</button>
   </form>
 </aside>
-<div class="search-panel" id="drawer-search" hidden role="dialog" aria-label="{{ 'general.search.title' | t }}">
+<aside class="drawer left" id="drawer-menu" hidden aria-label="Menu">
+  <div class="drawer-head"><span class="logo">{{ shop.name | capitalize }}</span><button type="button" class="icon" data-close aria-label="Tutup">✕</button></div>
+  <nav class="drawer-body menu-list">{% for link in linklists['main-menu'].links %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor %}</nav>
+</aside>
+<div class="search-panel" id="drawer-search" hidden role="dialog" aria-label="Cari">
   <div class="wrap">
-    <form id="q-form" role="search" toolname="search_products" tooldescription="Search the Nera office furniture catalogue (chairs, desks, storage, lamps) and open the results." toolautosubmit action="{{ routes.search_url }}"><input type="search" id="q" name="q" toolparamdescription="Search words in Indonesian or English, e.g. kursi ergonomis, meja rapat" placeholder="Cari kursi, meja…" autocomplete="off" aria-label="{{ 'general.search.title' | t }}"><input type="hidden" name="type" value="product"><button type="button" class="icon" data-close aria-label="Tutup">✕</button></form>
+    <form role="search" action="{{ routes.search_url }}"><input type="search" id="q" name="q" placeholder="Cari kursi…" autocomplete="off" aria-label="Cari"><input type="hidden" name="type" value="product"><button type="button" class="icon" data-close aria-label="Tutup">✕</button></form>
     <div id="q-results"></div>
   </div>
 </div>

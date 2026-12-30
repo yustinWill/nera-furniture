@@ -1,22 +1,18 @@
 {
   "sections": {
-    "main": { "type": "nera-product-main", "settings": {} },
-    "story": { "type": "nera-product-story", "settings": {} },
-    "gallery": { "type": "nera-product-gallery", "settings": {} },
-    "film": { "type": "nera-product-film", "settings": {} },
-    "features": { "type": "nera-product-features", "settings": {} },
-    "model": { "type": "nera-product-3d", "settings": {} },
-    "lookbook": { "type": "nera-product-lookbook", "settings": {} },
-    "specs": {
-      "type": "nera-product-specs",
+    "main": {
+      "type": "nera-product-main",
       "blocks": {
-        "ship": { "type": "accordion", "settings": { "title": "Pengiriman & instalasi", "text": "<p>Ongkir dihitung saat checkout. Instalasi untuk pesanan kantor diatur bersama tim Nera setelah pembayaran.</p>" } },
-        "warranty": { "type": "accordion", "settings": { "title": "Garansi", "text": "<p>Daftarkan dan klaim garansi secara online. <a href=\"/pages/garansi\">Cek garansi →</a></p>" } }
+        "kirim": { "type": "text", "settings": { "title": "Pengiriman dan perakitan", "text": "<p>Gratis antar dan rakit untuk area Jadetabek. Di luar Jadetabek? Tanya kami lewat chat.</p>" } },
+        "garansi": { "type": "text", "settings": { "title": "Perawatan dan garansi", "text": "<p>Masa garansi menyusul. Cara merawat kursi dan cara klaim garansi ada di halaman Garansi.</p>", "link": "shopify://pages/garansi", "link_label": "Garansi dan perawatan" } },
+        "retur": { "type": "text", "settings": { "title": "Pengembalian", "text": "<p>Ketentuan pengembalian menyusul.</p>", "link": "/policies/refund-policy", "link_label": "Kebijakan pengembalian" } },
+        "ukuran": { "type": "size", "settings": { "title": "Ukuran dan detail" } },
+        "coba": { "type": "text", "settings": { "title": "Coba sebelum beli", "text": "<p>Belum yakin ini yang pas? Datang ke showroom kami, duduk sebentar dan rasakan sendiri. Kami bantu menyetelnya.</p>", "link": "shopify://pages/lokasi", "link_label": "Lihat lokasi", "open": true } }
       },
-      "block_order": ["ship", "warranty"],
-      "settings": {}
+      "block_order": ["kirim", "garansi", "retur", "ukuran", "coba"],
+      "settings": { "eyebrow": "NERA" }
     },
-    "related": { "type": "nera-product-related", "settings": { "heading": "Produk lain" } }
+    "band": { "type": "nera-band", "settings": { "image": "shopify://shop_images/photo-1772475385529-92037713a057.jpg", "heading": "Temukan showroom atau pop-up store kami", "text": "Coba setiap kursi. Santai saja.", "button": "Lihat lokasi", "link": "shopify://pages/lokasi" } }
   },
-  "order": ["main", "story", "gallery", "film", "features", "model", "lookbook", "specs", "related"]
+  "order": ["main", "band"]
 }

@@ -1,1 +1,16 @@
-{ "sections": { "main": { "type": "nera-finder", "settings": {} } }, "order": ["main"] }
+{
+  "sections": {
+    "finder": {
+      "type": "nera-finder",
+      "blocks": {
+        "q1": { "type": "question", "settings": { "key": "tinggi", "question": "Berapa tinggi badan Anda?", "options": "< 160 cm\n160–170 cm\n170–180 cm\n> 180 cm" } },
+        "q2": { "type": "question", "settings": { "key": "torso", "question": "Berapa panjang torso Anda?", "why": "Dari pinggul sampai bahu, saat duduk tegak. Menentukan tinggi sandaran yang pas.", "options": "< 43 cm\n43–48 cm\n48–53 cm\n> 53 cm" } },
+        "q3": { "type": "question", "settings": { "key": "berat", "question": "Berapa berat badan Anda?", "why": "Boleh dilewati. Membantu kami memilih topangan dan dudukan yang cukup kuat.", "options": "< 60 kg\n60–80 kg\n80–100 kg\n> 100 kg" } },
+        "q4": { "type": "question", "settings": { "key": "jam", "question": "Berapa lama biasanya Anda duduk?", "options": "< 4 jam\n4–8 jam\n> 8 jam" } },
+        "q5": { "type": "question", "settings": { "key": "posisi", "question": "Bagaimana Anda suka duduk?", "options": "Tegak\nBersandar\nCampuran" } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4", "q5"]
+    }
+  },
+  "order": ["finder"]
+}

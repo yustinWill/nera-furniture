@@ -1,18 +1,28 @@
-{%- comment -%} product card (card() in proto/app.js): packshot, second photo on hover, label, name, size, price. {%- endcomment -%}
-{%- assign m = product.metafields.custom -%}
-<article class="card">
-  <a class="card-img" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
-    {%- if product.featured_media -%}
-      {{ product.featured_media | image_url: width: 1200 | image_tag: widths: '300,600,900,1200', sizes: sizes, loading: 'lazy', alt: product.title }}
-    {%- endif -%}
-    {%- if product.media[1] -%}
-      {{ product.media[1] | image_url: width: 1200 | image_tag: widths: '300,600,900,1200', sizes: sizes, loading: 'lazy', alt: '', class: 'alt' }}
-    {%- endif -%}
+{%- comment -%}
+  Product card. Pass `variant` for one card per colour (blueprint slide 12): the colour's own photo, the product photo
+  for the first colour, else "Foto menyusul". Name, one line (custom.tagline), price — no badges, no struck-out price.
+  data-* feed the shop page's search and filters (nera.js shop()).
+{%- endcomment -%}
+{%- liquid
+  assign img = product.featured_image
+  assign url = product.url
+  if variant
+    assign url = variant.url
+    if variant.featured_image
+      assign img = variant.featured_image
+    elsif variant.id != product.variants.first.id
+      assign img = nil
+    endif
+  endif
+  assign tags = product.tags | join: ' '
+  assign item = variant | default: product
+-%}
+<article class="card" data-name="{{ product.title | downcase | escape }} {{ variant.title | downcase | escape }} {{ product.metafields.custom.tagline | downcase | escape }}"
+  data-fitur="{{ tags | escape }}" data-warna="{{ variant.title | escape }}" data-price="{{ variant.price | default: product.price }}">
+  <a class="card-img" href="{{ url }}" tabindex="-1" aria-hidden="true">
+    {%- if img -%}{{ img | image_url: width: 900 | image_tag: widths: '450,900', sizes: sizes, loading: 'lazy', alt: '' }}{%- else -%}<span class="soon">Foto menyusul</span>{%- endif -%}
   </a>
-  <div class="meta">
-    <span class="label">{% if m.height_adjustable.value %}<span class="kind">{% render 'nera-kind-label', kind: m.kind.value %} · </span>Tinggi bisa diatur{% else %}{% render 'nera-kind-label', kind: m.kind.value %}{% endif %}</span>
-    <a class="name" href="{{ product.url }}">{{ product.title | escape }}</a>
-    <span class="muted">{% render 'nera-dims', product: product %}</span>
-    <span>{% render 'nera-price', item: product %}{% if m.quote_first.value %} <span class="muted">· volume via penawaran</span>{% endif %}</span>
-  </div>
+  <a class="name" href="{{ url }}">{{ product.title | escape }}{% if variant and product.variants.size > 1 %} <span>{{ variant.title | escape }}</span>{% endif %}</a>
+  {%- if product.metafields.custom.tagline != blank %}<p class="muted">{{ product.metafields.custom.tagline | escape }}</p>{% endif -%}
+  <p class="price">{% render 'nera-price', item: item %}</p>
 </article>

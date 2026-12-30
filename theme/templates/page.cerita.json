@@ -1,0 +1,27 @@
+{
+  "sections": {
+    "story": { "type": "nera-story", "settings": {
+      "image": "shopify://shop_images/photo-1653463174231-3911539cfdd9.jpg",
+      "heading": "Tentang NERA",
+      "lead": "Kursi yang baik harus terasa pas dan terlihat pas.",
+      "text": "<p>Sebagian besar dari kita menghabiskan lebih banyak waktu di meja kerja daripada di sudut lain rumah. Jadi meja itu, dan kursi di depannya, seharusnya menjadi tempat yang benar-benar Anda sukai.</p><p>Tapi menemukan kursi yang tepat lebih sulit dari seharusnya. Kursi yang nyaman sering terlihat seperti milik ruang rapat. Kursi yang cantik mulai terasa sakit setelah satu-dua jam. Dan kursi yang bisa keduanya sering lebih mahal dari yang ingin kita keluarkan.</p><p>Kami memulai NERA karena menurut kami Anda tidak perlu memilih.</p><p>Kami membuat kursi yang akan senang Anda lihat di kamar setiap hari, dan cukup nyaman untuk hari-hari yang panjang. Kami memikirkan warna, bentuk dan tekstur, karena kursi juga bagian dari rumah Anda. Dan kami memikirkan bagaimana kursi itu pas dengan Anda: di mana punggung Anda butuh topangan, di mana lengan Anda bersandar, dan bagaimana Anda benar-benar duduk saat tak ada yang melihat.</p><p>Kami juga membuatnya untuk tahan lama. Setiap kursi NERA diuji menurut BIFMA X5.1, standar internasional untuk keamanan dan ketahanan kursi kantor. Jadi Anda bisa duduk, bersandar, dan tidak perlu berpikir dua kali.</p><p>Kami merancang dengan memikirkan orang-orang di Asia Tenggara, untuk cara kita hidup dan bekerja di sini. Kami mulai dari kursi. Seiring waktu, kami akan membawa perhatian yang sama ke seluruh ruang kerja Anda.</p><p><strong>NERA. Dibuat untuk cara Anda bekerja. Dirancang untuk ruang yang Anda cintai.</strong></p>"
+    } },
+    "why": {
+      "type": "nera-rows",
+      "settings": { "heading": "Mengapa kami?" },
+      "blocks": {
+        "visi": { "type": "row", "settings": { "heading": "Visi", "text": "Kami ingin setiap orang punya tempat kerja yang nyaman diduduki dan enak dipandang, entah itu studio, kantor, atau sudut kamar tidur.", "image": "shopify://shop_images/photo-1718220216044-006f43e3a9b1.jpg" } },
+        "misi": { "type": "row", "settings": { "heading": "Misi", "text": "Kami membuat kursi yang tetap nyaman sepanjang hari yang panjang dan terlihat serasi di ruangan Anda, dengan harga yang wajar. Kami mulai dari kursi. Sisa ruang kerja Anda menyusul.", "image": "shopify://shop_images/photo-1688578735997-32626d2babd4.jpg" } },
+        "yakin": { "type": "row", "settings": { "heading": "Keyakinan", "text": "Anda tidak perlu memilih antara nyaman dan cantik. Kursi harus pas dengan Anda, cocok dengan ruangan Anda, dan tahan lama. Itulah mengapa setiap kursi NERA diuji menurut BIFMA X5.1.", "image": "shopify://shop_images/photo-1657757996603-acec063f1d9b.jpg" } }
+      },
+      "block_order": ["visi", "misi", "yakin"]
+    },
+    "certs": {
+      "type": "nera-cards",
+      "settings": { "heading": "Sertifikasi kami", "text": "Sertifikasi dan izin usaha kami.", "boxes": true },
+      "blocks": { "bifma": { "type": "card", "settings": { "heading": "Sertifikat BIFMA" } }, "izin": { "type": "card", "settings": { "heading": "Izin usaha" } } },
+      "block_order": ["bifma", "izin"]
+    }
+  },
+  "order": ["story", "why", "certs"]
+}

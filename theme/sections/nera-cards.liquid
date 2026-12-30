@@ -1,0 +1,40 @@
+{%- comment -%}
+  Plain cards: Our story "Sertifikasi kami" (with picture boxes: a certificate scan, or "… menyusul" while there is none)
+  and Where to buy "Datang dan coba / Belanja online" (no picture boxes; links inside the text).
+{%- endcomment -%}
+<section class="section cards">
+  <div class="wrap">
+    {%- if section.settings.heading != blank %}<h2 class="h-sec">{{ section.settings.heading | escape }}</h2>{% endif -%}
+    {%- if section.settings.text != blank %}<p class="muted lead">{{ section.settings.text | escape }}</p>{% endif -%}
+    <div class="cards-grid n{{ section.blocks.size }}">
+      {%- for block in section.blocks -%}
+        <div class="c-card{% if section.settings.boxes %} boxed{% endif %}" {{ block.shopify_attributes }}>
+          {%- if section.settings.boxes -%}
+            <div class="c-box">{% if block.settings.image %}{{ block.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', alt: block.settings.heading }}{% else %}<span>{{ block.settings.heading | escape }} menyusul</span>{% endif %}</div>
+          {%- else -%}
+            <h3>{{ block.settings.heading | escape }}</h3>
+            {%- if block.settings.text != blank %}<div class="muted">{{ block.settings.text }}</div>{% endif -%}
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kartu",
+  "class": "nera-cards",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Judul" },
+    { "type": "text", "id": "text", "label": "Teks" },
+    { "type": "checkbox", "id": "boxes", "label": "Kotak gambar (sertifikat)", "default": false }
+  ],
+  "blocks": [ { "type": "card", "name": "Kartu", "settings": [
+    { "type": "text", "id": "heading", "label": "Judul" },
+    { "type": "richtext", "id": "text", "label": "Teks" },
+    { "type": "image_picker", "id": "image", "label": "Gambar (kotak gambar)" }
+  ] } ],
+  "presets": [ { "name": "Kartu" } ]
+}
+{% endschema %}

@@ -1,0 +1,33 @@
+{%- comment -%}
+  The chairs on the home page (blueprint slide 33): name, one line, one photo; the price waits on the chair page.
+  Products of a collection (default: all). Phones: a swipe row.
+{%- endcomment -%}
+{%- assign col = section.settings.collection | default: collections.all -%}
+<section class="section chairs">
+  <div class="wrap">
+    <div class="h-row"><h2 class="h-sec">{{ section.settings.heading | escape }}</h2>{% if section.settings.link_label != blank %}<a class="link" href="{{ col.url }}">{{ section.settings.link_label | escape }}</a>{% endif %}</div>
+    <div class="row-scroll">
+      {%- for p in col.products limit: section.settings.limit -%}
+        <a class="chair" href="{{ p.url }}">
+          <span class="card-img">{% if p.featured_image %}{{ p.featured_image | image_url: width: 900 | image_tag: widths: '450,900', sizes: '(max-width: 760px) 70vw, 30vw', loading: 'lazy', alt: '' }}{% endif %}</span>
+          <b class="name">{{ p.title | escape }}</b>
+          {%- if p.metafields.custom.tagline != blank %}<span class="muted">{{ p.metafields.custom.tagline | escape }}</span>{% endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kursi",
+  "class": "nera-chairs",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Judul", "default": "Beri ruang untuk yang lebih baik." },
+    { "type": "collection", "id": "collection", "label": "Koleksi" },
+    { "type": "range", "id": "limit", "label": "Jumlah", "min": 2, "max": 8, "step": 1, "default": 3 },
+    { "type": "text", "id": "link_label", "label": "Tautan", "default": "Lihat produk kami" }
+  ],
+  "presets": [ { "name": "Kursi" } ]
+}
+{% endschema %}

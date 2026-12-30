@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "map": {
+      "type": "nera-locations",
+      "settings": { "heading": "Temukan showroom atau pop-up store kami", "text": "Coba setiap kursi. Santai saja." },
+      "blocks": {
+        "showroom": { "type": "place", "settings": { "name": "NERA Showroom", "details": "<p>Alamat: menyusul<br>Jam buka: menyusul</p>", "query": "Jakarta Selatan" } },
+        "popup": { "type": "place", "settings": { "name": "NERA Pop-up Store", "details": "<p>Lokasi: menyusul<br>Tanggal: menyusul</p>", "query": "Jakarta Pusat" } }
+      },
+      "block_order": ["showroom", "popup"]
+    },
+    "ways": {
+      "type": "nera-cards",
+      "blocks": {
+        "coba": { "type": "card", "settings": { "heading": "Datang dan coba", "text": "<p>Lihat di mana pop-up kami berikutnya.</p>" } },
+        "online": { "type": "card", "settings": { "heading": "Belanja online", "text": "<p>Shopee, Tokopedia, TikTok Shop (tautan menyusul)</p>" } }
+      },
+      "block_order": ["coba", "online"]
+    }
+  },
+  "order": ["map", "ways"]
+}

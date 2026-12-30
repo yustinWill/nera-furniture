@@ -1,3 +1,2 @@
-{%- comment -%} price + struck-out compare-at (CONTENT-MODEL §1 `was`). Pass product or variant as `item`. {%- endcomment -%}
+{%- comment -%} Price, shown once and plain (blueprint slide 13: no crossed-out numbers). Pass product or variant as `item`. {%- endcomment -%}
 {{- item.price | money_without_trailing_zeros -}}
-{%- if item.compare_at_price > item.price %} <s>{{ item.compare_at_price | money_without_trailing_zeros }}</s>{% endif -%}
