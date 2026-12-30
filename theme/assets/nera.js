@@ -117,7 +117,8 @@ function product() {
     const d = e.target.dataset;
     $("#price").textContent = d.price;
     $("#v-name").textContent = d.name;
-    if (d.img) view(d.img); // this colour has its own photo
+    if (mv) { view("spin"); fabric(e.target); } // 3D: switch the model's fabric
+    else if (d.img) view(d.img); // this colour has its own photo
   });
   $$("[data-step]", form).forEach((b) => b.addEventListener("click", () => (qty.value = Math.max(1, n() + +b.dataset.step))));
   form.addEventListener("submit", async (e) => {
@@ -140,7 +141,26 @@ function product() {
   // uploaded video: plays muted only while on screen (sound via its own controls); not under reduced motion
   const vid0 = $("video[data-autoplay]");
   if (vid0 && !reduced) new IntersectionObserver(([e]) => (e.isIntersecting ? vid0.play().catch(() => {}) : vid0.pause()), { threshold: 0.4 }).observe(vid0);
-  const spin = spinner();
+  const spin = spinner(), mv = model();
+  // colour → model variant: same name (any case), else the same position. ponytail: position is a guess for files
+  // whose variants are not named after the colours; ask the 3D artist to name them "Putih", "Hijau" …
+  const fabric = (input) => {
+    const names = mv?.availableVariants || []; if (!names.length) return;
+    const all = $$("input[name=id]", form);
+    mv.variantName = names.find((x) => x.toLowerCase() === input.dataset.name.toLowerCase()) ?? names[all.indexOf(input) % names.length];
+  };
+  mv?.addEventListener("load", () => { const c = $("input[name=id]:checked", form); if (c) fabric(c); });
+}
+
+// 3D model: Shopify's <model-viewer> (loaded on demand by Shopify), AR button only where the phone can do it
+function model() {
+  const mv = $("[data-model]"); if (!mv) return null;
+  if (reduced) mv.removeAttribute("auto-rotate");
+  window.Shopify?.loadFeatures?.([{ name: "model-viewer-ui", version: "1.0", onLoad: () => {} }]);
+  const ar = $("[data-ar]");
+  mv.addEventListener("load", () => { if (ar && mv.canActivateAR) ar.hidden = false; });
+  ar?.addEventListener("click", () => mv.activateAR());
+  return mv;
 }
 
 // 360°: frames shown one at a time. Turns by itself (one full turn per ~6 s) until the visitor drags or slides;
