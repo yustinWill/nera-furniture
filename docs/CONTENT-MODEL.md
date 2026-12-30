@@ -13,12 +13,12 @@ Rules: native fields first, metafields second, metaobjects only for content with
 | What | Shopify | Notes |
 |---|---|---|
 | name, price, photos, description | native | price is shown once, never struck out; description = "Ukuran dan detail" on the chair page |
-| colours | option **Warna** | the shop shows **one card per colour**: the colour's own variant image, else the product photo for the first colour, else "Foto menyusul". Dot colours: `snippets/nera-color.liquid` (add a line for a new colour name) |
+| colours | option **Warna** | the shop shows **one card per colour**: the colour's own variant image, else the product photo for the first colour, else "Foto menyusul". On the chair page, picking a colour that has its own variant image shows that photo. Dot colours: link **Warna** to Shopify's colour list (product › Warna › "Hubungkan ke metafield" › Color) and pick or add an entry; any name works ("Putih Gading"). Unlinked names are looked up in the store's colour list by label, then the fixed lines in `snippets/nera-color.liquid` |
 | one line under the name | `custom.tagline` (single_line_text) | cards, chair page, finder result |
 | 360° spin | `custom.spin` (list.file_reference, images) | one full turn, in order (24–36 photos on a turntable, same light and crop). Empty or 1 photo = a still photo. Turns by itself, a drag or the slider takes over, resumes after 3 s |
-| video | product media, video | "▶ Video" under the spin |
+| video | product media, video (upload or YouTube) | under the gallery; plays muted while on screen, sound via its controls; none under reduced motion |
 | shop filters | tags `fitur:<slug>` (e.g. `fitur:sandaran-kepala`) | label = slug with spaces, capitalised |
-| 3D model files (offices) | `custom.documents` (list.file_reference) | "Model 3D untuk kantor" on page `b2b`; link text = the file's alt text (e.g. "Revit"), else its extension |
+| downloads / 3D model files | `custom.documents` (list.file_reference) | chair page › **Spesifikasi** (under the description, "File menyusul" when empty) and "Model 3D untuk kantor" on page `b2b`; link text = the file's alt text (e.g. "Revit"), else its file name / extension |
 
 The sample chairs SOREN, ELIO, ARDEN (vendor `NERA (SAMPLE)`, tag `sample`) are placeholders; prices,
 colours and photos are not NERA's. Seed: `tools/seed-chairs.mjs`.

@@ -3,6 +3,9 @@
   Left: 360° spin from custom.spin (ordered photos of one full turn) — turns by itself, a drag or the slider takes over
   smoothly, it resumes after a pause (nera.js spin()). No spin photos = the first photo. Thumbnails = the product photos.
   Right: name, price once, one line, colour, quantity, Tambah ke keranjang / Beli sekarang, then closed details.
+  Colour dots: the option's Shopify swatch (Warna linked to the store's colour list, any name, e.g. "Putih Gading"),
+  else snippets/nera-color. A colour with its own photo (variant image) shows that photo when picked.
+  Video (uploaded or YouTube) under the gallery: plays muted while on screen, sound only via its controls.
   No "Ask us" button: the Shopify Inbox chat bubble is on every page.
 {%- endcomment -%}
 {%- liquid
@@ -28,9 +31,8 @@
         {%- endif -%}
         <div class="shot" id="shot" hidden></div>
       </div>
-      {%- if frames.size > 1 or video -%}
+      {%- if frames.size > 1 -%}
         <div class="spin-ctl">
-          {%- if video %}<button type="button" class="btn sm" data-video>▶ Video</button><template id="p-video">{{ video | media_tag: autoplay: true, loop: true, muted: true, controls: true }}</template>{% endif -%}
           {%- if frames.size > 1 -%}
             <label class="spin-range"><input type="range" min="0" max="{{ frames.size | minus: 1 }}" value="0" step="0.01" data-spin-range aria-label="Putar foto"><small>Geser untuk melihat semua sisi</small></label>
             <button type="button" class="btn sm" data-spin-toggle aria-pressed="true">Putar 360°</button>
@@ -43,6 +45,15 @@
           <button type="button" data-shot="{{ m | image_url: width: 1400 }}" aria-label="{{ m.alt | default: 'Foto' | escape }} {{ forloop.index }}">{{ m | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}</button>
         {%- endif -%}{%- endfor -%}
       </div>
+      {%- if video -%}
+        <div class="p-video">
+          {%- if video.media_type == 'video' -%}
+            {{ video | video_tag: muted: true, loop: true, playsinline: true, controls: true, preload: 'none', data-autoplay: '' }}
+          {%- else -%}
+            {{ video | external_video_url: autoplay: 1, mute: 1, loop: 1, playlist: video.external_id | external_video_tag: loading: 'lazy' }}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
     </div>
 
     <div class="p-info">
@@ -56,8 +67,10 @@
             <fieldset class="field swatches">
               <legend>{{ product.options.first | escape }}: <b id="v-name">{{ v.title | escape }}</b></legend>
               <div>
+                {%- assign values = product.options_with_values.first.values -%}
                 {%- for x in product.variants -%}
-                  <label title="{{ x.title | escape }}{% unless x.available %} (habis){% endunless %}"><input type="radio" name="id" value="{{ x.id }}" data-price="{{ x.price | money_without_trailing_zeros | escape }}" data-name="{{ x.title | escape }}"{% if x.id == v.id %} checked{% endif %}{% unless x.available %} disabled{% endunless %}><i class="dot" style="--c:{% render 'nera-color', name: x.title %}"></i><span class="sr-only">{{ x.title | escape }}{% unless x.available %}, habis{% endunless %}</span></label>
+                  {%- assign sw = values | where: 'name', x.option1 | first -%}
+                  <label title="{{ x.title | escape }}{% unless x.available %} (habis){% endunless %}"><input type="radio" name="id" value="{{ x.id }}" data-price="{{ x.price | money_without_trailing_zeros | escape }}" data-name="{{ x.title | escape }}"{% if x.featured_image %} data-img="{{ x.featured_image | image_url: width: 1400 }}"{% endif %}{% if x.id == v.id %} checked{% endif %}{% unless x.available %} disabled{% endunless %}><i class="dot" style="--c:{% if sw.swatch.color %}{{ sw.swatch.color }}{% else %}{% render 'nera-color', name: x.title %}{% endif %}"></i><span class="sr-only">{{ x.title | escape }}{% unless x.available %}, habis{% endunless %}</span></label>
                 {%- endfor -%}
               </div>
             </fieldset>
@@ -75,10 +88,19 @@
               assign body = product.description
             endif
           -%}
-          {%- if body != blank -%}
+          {%- if body != blank or block.type == 'size' -%}
             <details {{ block.shopify_attributes }}{% if block.settings.open %} open{% endif %}>
               <summary>{{ block.settings.title | escape }}</summary>
-              <div class="rte">{{ body }}{% if block.settings.link != blank %}<p><a class="link" href="{{ block.settings.link }}">{{ block.settings.link_label | default: 'Selengkapnya' | escape }}</a></p>{% endif %}</div>
+              <div class="rte">{{ body }}
+                {%- if block.type == 'size' -%}
+                  <p class="docs"><b>Unduhan</b>
+                    {%- for f in product.metafields.custom.documents.value -%}
+                      <a class="link" href="{{ f.url }}" download>↓ {{ f.alt | default: f.url | split: '?' | first | split: '/' | last | escape }}</a>
+                    {%- else -%}<span class="muted">File menyusul</span>
+                    {%- endfor -%}
+                  </p>
+                {%- endif -%}
+                {%- if block.settings.link != blank %}<p><a class="link" href="{{ block.settings.link }}">{{ block.settings.link_label | default: 'Selengkapnya' | escape }}</a></p>{% endif %}</div>
             </details>
           {%- endif -%}
         {%- endfor -%}
@@ -100,9 +122,9 @@
       { "type": "text", "id": "link_label", "label": "Label tautan" },
       { "type": "checkbox", "id": "open", "label": "Terbuka", "default": false }
     ] },
-    { "type": "size", "name": "Ukuran dan detail", "limit": 1, "settings": [
-      { "type": "text", "id": "title", "label": "Judul", "default": "Ukuran dan detail" },
-      { "type": "paragraph", "content": "Isi = deskripsi produk." },
+    { "type": "size", "name": "Spesifikasi", "limit": 1, "settings": [
+      { "type": "text", "id": "title", "label": "Judul", "default": "Spesifikasi" },
+      { "type": "paragraph", "content": "Isi = deskripsi produk, lalu file unduhan dari kolom produk Dokumen (custom.documents)." },
       { "type": "checkbox", "id": "open", "label": "Terbuka", "default": false }
     ] }
   ]

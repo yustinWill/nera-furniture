@@ -329,3 +329,9 @@ button { cursor: pointer; }
   .answers { grid-template-columns: 1fr; }
   .f-legal span { margin-left: 0; width: 100%; }
 }
+
+/* chair page: video under the gallery, downloads inside Spesifikasi */
+.p-video { margin-top: 16px; aspect-ratio: 16 / 9; background: var(--dark); border-radius: 4px; overflow: hidden; }
+.p-video video, .p-video iframe { width: 100%; height: 100%; border: 0; object-fit: cover; display: block; }
+.docs { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; }
+.docs b { font-weight: 500; width: 100%; }

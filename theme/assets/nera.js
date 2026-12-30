@@ -114,8 +114,10 @@ function product() {
   const vid = () => +form.elements.id.value, n = () => Math.max(1, Math.round(+qty.value) || 1); // id = the checked colour, or the one hidden input
   form.addEventListener("change", (e) => {
     if (e.target.name !== "id") return;
-    $("#price").textContent = e.target.dataset.price;
-    $("#v-name").textContent = e.target.dataset.name;
+    const d = e.target.dataset;
+    $("#price").textContent = d.price;
+    $("#v-name").textContent = d.name;
+    if (d.img) view(d.img); // this colour has its own photo
   });
   $$("[data-step]", form).forEach((b) => b.addEventListener("click", () => (qty.value = Math.max(1, n() + +b.dataset.step))));
   form.addEventListener("submit", async (e) => {
@@ -128,15 +130,16 @@ function product() {
 
   // gallery: the 360° spin or one photo
   const shot = $("#shot"), thumbs = $$("#thumbs [data-shot]");
-  $("#thumbs")?.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-shot]"); if (!b) return;
-    thumbs.forEach((x) => x.toggleAttribute("aria-current", x === b));
-    const s = b.dataset.shot;
+  const view = (s) => { // "spin" or a photo URL
+    thumbs.forEach((x) => x.toggleAttribute("aria-current", x.dataset.shot === s));
     shot.hidden = s === "spin";
     if (s !== "spin") shot.innerHTML = `<img src="${s}" alt="">`;
     spin?.(s === "spin");
-  });
-  $("[data-video]")?.addEventListener("click", () => { shot.hidden = false; shot.innerHTML = $("#p-video").innerHTML; thumbs.forEach((x) => x.removeAttribute("aria-current")); spin?.(false); });
+  };
+  $("#thumbs")?.addEventListener("click", (e) => { const b = e.target.closest("[data-shot]"); if (b) view(b.dataset.shot); });
+  // uploaded video: plays muted only while on screen (sound via its own controls); not under reduced motion
+  const vid0 = $("video[data-autoplay]");
+  if (vid0 && !reduced) new IntersectionObserver(([e]) => (e.isIntersecting ? vid0.play().catch(() => {}) : vid0.pause()), { threshold: 0.4 }).observe(vid0);
   const spin = spinner();
 }
 

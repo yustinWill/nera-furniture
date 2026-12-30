@@ -1,4 +1,12 @@
-{%- comment -%} Colour name → swatch colour for the dots. Add a line when a new colour name appears. {%- endcomment -%}
+{%- comment -%}
+  Colour name → dot colour. First the store's colour list (Konten › Metaobjek › Color, any name, e.g. "Putih Gading"),
+  else the fixed lines below. The chair page prefers the product's own linked swatch over this.
+{%- endcomment -%}
+{%- assign hex = '' -%}
+{%- for m in shop.metaobjects['shopify--color-pattern'].values -%}
+  {%- if m.label.value == name %}{% assign hex = m.color.value %}{% break %}{% endif -%}
+{%- endfor -%}
+{%- if hex != '' -%}{{ hex }}{%- else -%}
 {%- case name -%}
   {%- when 'Hijau', 'Green' -%}#3e5f4f
   {%- when 'Sage' -%}#b3bca8
@@ -9,3 +17,4 @@
   {%- when 'Abu-abu', 'Grey', 'Gray' -%}#9a9d9b
   {%- else -%}#ccc
 {%- endcase -%}
+{%- endif -%}
