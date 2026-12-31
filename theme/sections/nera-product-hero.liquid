@@ -12,7 +12,7 @@
       <p class="p-hero-name">{{ product.title | escape }}</p>
       {%- if product.metafields.custom.tagline != blank %}<p>{{ product.metafields.custom.tagline | escape }}</p>{% endif -%}
     </div>
-    <a class="p-hero-more" href="#buy">Lihat detail <span aria-hidden="true">↓</span></a>
+    <a class="p-hero-more" href="#buy">Lihat detail <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></a>
   </section>
 {%- endif -%}
 {%- if product.metafields.custom.intro != blank -%}
