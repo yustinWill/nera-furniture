@@ -165,7 +165,7 @@ function product() {
   const view = (s) => { // "spin" or a photo URL
     want = s;
     thumbs.forEach((x) => x.toggleAttribute("aria-current", x.dataset.shot === s));
-    const ctl = $(".spin-ctl"); if (ctl) ctl.style.visibility = s === "spin" ? "" : "hidden"; // its buttons only work on the 3D/360 view; keeps its space so the thumbnails don't jump
+    const ctl = $(".spin-ctl"); if (ctl) ctl.hidden = s !== "spin"; // its buttons only work on the 3D/360 view
     if (s === "spin") { shot.hidden = true; spin?.(true); return; }
     const im = Object.assign(new Image(), { src: s, alt: "" });
     im.decode().catch(() => {}).finally(() => { // keep the current picture until the new one is ready: no grey flash

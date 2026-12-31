@@ -174,8 +174,12 @@ button { cursor: pointer; }
 .spin img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; }
 .spin img:first-child, .spin img.on { opacity: 1; }
 .spin.ready img:first-child:not(.on) { opacity: 0; }
-.spin-ctl { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
+.spin-ctl { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 2; display: flex; align-items: center; gap: 10px; pointer-events: none; }
+.spin-ctl > * { pointer-events: auto; } /* drags on the hint still reach the 3D model */
+.spin-ctl small { pointer-events: none; color: var(--muted); }
+.spin-ctl .btn.ghost { background: rgb(255 255 255 / .9); }
 .spin-ctl small { flex: 1; font-size: 13px; }
+@media (max-width: 760px) { .spin-ctl small { display: none; } .spin-ctl { justify-content: flex-end; } } /* phones: buttons only, the hint would cover the chair */
 .thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 14px; }
 .thumbs button { aspect-ratio: 1; padding: 0; border: 1px solid transparent; background: var(--surface); overflow: hidden; font-size: 14px; }
 .thumbs button img { width: 100%; height: 100%; object-fit: cover; }

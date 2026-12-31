@@ -40,17 +40,15 @@
           {{ hero | image_url: width: 1400 | image_tag: widths: '700,1400', sizes: '(max-width: 900px) 100vw, 55vw', alt: product.title }}
         {%- endif -%}
         <div class="shot" id="shot" hidden></div>
-      </div>
-      {%- if model -%}
-        <div class="spin-ctl"><small class="muted">Geser untuk memutar, cubit untuk memperbesar</small><button type="button" class="btn sm ghost" data-spin-toggle>❚❚ Jeda</button><button type="button" class="btn sm" data-ar hidden>Lihat di ruangan</button></div>
-      {%- elsif frames.size > 1 -%}
-        <div class="spin-ctl">
-          {%- if frames.size > 1 -%}
-            <small class="muted">Geser untuk memutar</small>
+        {%- if model or frames.size > 1 -%}
+          {%- comment -%} on the picture, bottom edge: hint left, buttons right {%- endcomment -%}
+          <div class="spin-ctl">
+            <small>{% if model %}Geser untuk memutar, cubit untuk memperbesar{% else %}Geser untuk memutar{% endif %}</small>
             <button type="button" class="btn sm ghost" data-spin-toggle>❚❚ Jeda</button>
-          {%- endif -%}
-        </div>
-      {%- endif -%}
+            {%- if model %}<button type="button" class="btn sm" data-ar hidden>Lihat di ruangan</button>{% endif -%}
+          </div>
+        {%- endif -%}
+      </div>
       <div class="thumbs" id="thumbs">
         {%- if model %}<button type="button" class="t-360" data-shot="spin" aria-current="true">3D</button>{% elsif frames.size > 1 %}<button type="button" class="t-360" data-shot="spin" aria-current="true">360°</button>{% endif -%}
         {%- for m in product.media -%}{%- if m.media_type == 'image' -%}
