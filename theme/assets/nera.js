@@ -210,7 +210,7 @@ function product() {
 // pause / play button of both viewers: names what a click does
 const label = (b, turning) => { if (!b) return; b.classList.toggle("paused", !turning); b.title = turning ? "Jeda putaran" : "Putar"; b.setAttribute("aria-label", b.title); };
 
-// 3D model: Shopify's <model-viewer> (loaded on demand by Shopify), AR button only where the phone can do it
+// 3D model: Shopify's <model-viewer> (loaded on demand by Shopify)
 function model() {
   const mv = $("[data-model]"); if (!mv) return null;
   if (reduced) mv.removeAttribute("auto-rotate");
@@ -222,9 +222,11 @@ function model() {
   });
   mv.addEventListener("pointerdown", () => (mv.autoRotateDelay = 3000));
   window.Shopify?.loadFeatures?.([{ name: "model-viewer-ui", version: "1.0", onLoad: () => {} }]);
-  const ar = $("[data-ar]");
-  mv.addEventListener("load", () => { if (ar && mv.canActivateAR) ar.hidden = false; });
-  ar?.addEventListener("click", () => mv.activateAR());
+  // loading: a ring that fills with the download, "Memuat 3D · 45%", gone once the chair is there
+  const box = $("[data-mv-load]"), pct = $("[data-mv-pct]", box);
+  mv.addEventListener("progress", (e) => { const p = Math.round(e.detail.totalProgress * 100); box.style.setProperty("--p", p); pct.textContent = `Memuat 3D · ${p}%`; });
+  mv.addEventListener("load", () => box.classList.add("done"));
+  mv.addEventListener("error", () => (pct.textContent = "Model 3D gagal dimuat"));
   return mv;
 }
 

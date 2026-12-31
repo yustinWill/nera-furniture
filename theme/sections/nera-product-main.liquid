@@ -1,7 +1,7 @@
 {%- comment -%}
   Chair page top (Figma SOREN, blueprint slides 13–15).
   Left: a 3D model (product media, GLB) wins: Shopify's model viewer, turns by itself, drag in any direction, zoom,
-  "Lihat di ruangan" (AR) on phones that can, and picking a colour switches the model's fabric when the file has
+  and picking a colour switches the model's fabric when the file has
   colour variants (KHR_materials_variants, named after the colours). Else the 360° spin from custom.spin (ordered photos of one full turn) — turns by itself, a drag takes over
   smoothly, it resumes after a pause (nera.js spin()). No spin photos = the first photo. Thumbnails = the product photos.
   Right: name, price once, one line, colour, quantity, Tambah ke keranjang / Beli sekarang, then closed details.
@@ -27,7 +27,8 @@
     <div class="p-media">
       <div class="stage" id="stage">
         {%- if model -%}
-          {{ model | model_viewer_tag: image_size: '1400x', data-model: '', camera-controls: '', auto-rotate: '', auto-rotate-delay: 3000, rotation-per-second: '20deg', interaction-prompt: 'none', touch-action: 'pan-y', shadow-intensity: 1, environment-image: 'neutral', ar: '', ar-modes: 'webxr scene-viewer quick-look', alt: product.title }}
+          {{ model | model_viewer_tag: image_size: '1400x', data-model: '', camera-controls: '', auto-rotate: '', auto-rotate-delay: 3000, rotation-per-second: '20deg', interaction-prompt: 'none', touch-action: 'pan-y', shadow-intensity: 1, environment-image: 'neutral', alt: product.title }}
+          <div class="mv-load" data-mv-load role="status"><i></i><span data-mv-pct>Memuat 3D</span></div>
         {%- elsif frames.size > 1 -%}
           <div class="spin" data-spin aria-label="Foto 360° {{ product.title | escape }}, geser untuk memutar" role="img">
             {%- for f in frames -%}
@@ -46,7 +47,6 @@
           <div class="spin-ctl">
             <small>{% if model %}Geser untuk memutar, cubit untuk memperbesar{% else %}Geser untuk memutar{% endif %}</small>
             <button type="button" class="round-btn" data-spin-toggle aria-label="Jeda putaran" title="Jeda putaran"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 6v12M15 6v12"/><path class="i-play" d="M8 5.5v13l10.5-6.5z"/></svg></button>
-            {%- if model %}<button type="button" class="btn sm" data-ar hidden>Lihat di ruangan</button>{% endif -%}
           </div>
         {%- endif -%}
       </div>
