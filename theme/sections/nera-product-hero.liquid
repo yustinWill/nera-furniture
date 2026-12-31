@@ -1,6 +1,8 @@
 {%- comment -%}
   Chair page opening (blueprint slide 13 "A room comes first. The plain photo follows"; the earlier prototype's hero).
-  A full-width room photo (custom.room_photos, first) with the name and tagline, then the one-paragraph statement
+  The room photo (custom.room_photos, first) fills the first screen under a see-through header (white logo and menu,
+  solid again once scrolled: body.hero-top, nera.js), name and tagline centred, the prototype's corner "Lihat detail"
+  cue; then the one-paragraph statement
   (custom.intro). No room photo = no hero; the page starts at the buy block.
   The slim bar (name, price, Tambah ke keranjang) slides in at the top once the buy button has scrolled away.
 {%- endcomment -%}
@@ -12,7 +14,7 @@
       <p class="p-hero-name">{{ product.title | escape }}</p>
       {%- if product.metafields.custom.tagline != blank %}<p>{{ product.metafields.custom.tagline | escape }}</p>{% endif -%}
     </div>
-    <a class="p-hero-more" href="#buy">Lihat detail <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></a>
+    <a class="p-cue" href="#buy">Lihat detail</a>
   </section>
 {%- endif -%}
 {%- if product.metafields.custom.intro != blank -%}

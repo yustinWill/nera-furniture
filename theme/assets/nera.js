@@ -319,5 +319,11 @@ function warranty() {
 if ($("[data-finder]")) document.head.append(Object.assign(document.createElement("script"), { src: N.tools, defer: true }));
 window.Nera = { $, $$, esc, rp };
 product(); shop(); warranty();
+// chair page hero: the header lies see-through over the photo until the page scrolls
+if ($(".p-hero")) {
+  const ann = $(".nera-announcement"); if (ann) document.documentElement.style.setProperty("--ann", ann.offsetHeight + "px");
+  const top = () => document.body.classList.toggle("hero-top", scrollY < 8);
+  addEventListener("scroll", top, { passive: true }); top();
+}
 cartFetch().catch(() => {});
 })();
