@@ -9,6 +9,8 @@
   others show buttons; a combination that doesn't exist or is sold out fades and the button says so.
   Colour dots: the option's Shopify swatch (Warna linked to the store's colour list, any name, e.g. "Putih Gading"),
   else snippets/nera-color. A colour with its own photo (variant image) shows that photo when picked.
+  Photo sets: a photo whose alt text names a colour (e.g. "… Toska, samping") shows only while that colour is picked;
+  photos naming no colour always show.
   Video (uploaded or YouTube) under the gallery: plays muted while on screen, sound only via its controls.
   No "Ask us" button: the Shopify Inbox chat bubble is on every page.
 {%- endcomment -%}
@@ -34,7 +36,8 @@
             {%- endfor -%}
           </div>
         {%- elsif product.featured_image -%}
-          {{ product.featured_image | image_url: width: 1400 | image_tag: widths: '700,1400', sizes: '(max-width: 900px) 100vw, 55vw', alt: product.title }}
+          {%- assign hero = v.featured_image | default: product.featured_image -%}
+          {{ hero | image_url: width: 1400 | image_tag: widths: '700,1400', sizes: '(max-width: 900px) 100vw, 55vw', alt: product.title }}
         {%- endif -%}
         <div class="shot" id="shot" hidden></div>
       </div>
@@ -51,7 +54,7 @@
       <div class="thumbs" id="thumbs">
         {%- if model %}<button type="button" class="t-360" data-shot="spin" aria-current="true">3D</button>{% elsif frames.size > 1 %}<button type="button" class="t-360" data-shot="spin" aria-current="true">360°</button>{% endif -%}
         {%- for m in product.media -%}{%- if m.media_type == 'image' -%}
-          <button type="button" data-shot="{{ m | image_url: width: 1400 }}" aria-label="{{ m.alt | default: 'Foto' | escape }} {{ forloop.index }}">{{ m | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}</button>
+          <button type="button" data-shot="{{ m | image_url: width: 1400 }}" data-alt="{{ m.alt | escape }}" aria-label="{{ m.alt | default: 'Foto' | escape }} {{ forloop.index }}">{{ m | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}</button>
         {%- endif -%}{%- endfor -%}
       </div>
       {%- if video -%}

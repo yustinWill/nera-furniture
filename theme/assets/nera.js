@@ -132,9 +132,23 @@ function product() {
     $("#price").textContent = v.price;
     const u = new URL(location); u.searchParams.set("variant", v.id); history.replaceState(null, "", u); // shareable, keeps preview params
     const c = $("[data-color]", form);
+    const first = c && photos(c);
     if (mv) { view("spin"); if (c) fabric($("input:checked", c)); } // 3D: switch the model's fabric
-    else if (v.img) view(v.img); // this combination has its own photo
+    else if (v.img || first) view(v.img || first); // this combination's photo, else its colour's first photo
   });
+  // photo sets: thumbnails whose alt text names another colour hide; returns the first photo left
+  const photos = (c) => {
+    const all = $$("input", c).map((i) => i.value.toLowerCase()), on = $("input:checked", c).value.toLowerCase();
+    const words = (t) => ` ${t.toLowerCase().replace(/[^\p{L}\p{N}-]+/gu, " ")} `;
+    let first = null;
+    thumbs.forEach((b) => {
+      if (b.dataset.alt === undefined) return; // 3D / 360 thumb
+      const w = words(b.dataset.alt), named = all.filter((x) => w.includes(` ${x} `));
+      b.hidden = named.length > 0 && !named.includes(on);
+      if (!b.hidden && !first) first = b.dataset.shot;
+    });
+    return first;
+  };
   mark(picked());
   $$("[data-step]", form).forEach((b) => b.addEventListener("click", () => (qty.value = Math.max(1, n() + +b.dataset.step))));
   form.addEventListener("submit", async (e) => {
@@ -164,6 +178,7 @@ function product() {
   const vid0 = $("video[data-autoplay]");
   if (vid0 && !reduced) new IntersectionObserver(([e]) => (e.isIntersecting ? vid0.play().catch(() => {}) : vid0.pause()), { threshold: 0.4 }).observe(vid0);
   const spin = spinner(), mv = model();
+  if ($("[data-color]", form)) photos($("[data-color]", form)); // start with the picked colour's photo set
   // colour → model variant: same name (any case), else the same position. ponytail: position is a guess for files
   // whose variants are not named after the colours; ask the 3D artist to name them "Putih", "Hijau" …
   const fabric = (input) => {

@@ -14,6 +14,7 @@ Rules: native fields first, metafields second, metaobjects only for content with
 |---|---|---|
 | name, price, photos, description | native | price is shown once, never struck out; description = "Ukuran dan detail" on the chair page |
 | colours | option **Warna** — keep it the FIRST option | the shop shows **one card per colour that has its own variant image**; the first colour always gets a card (product photo); other colours without a photo get no card and no filter entry. On the chair page, picking a colour that has its own variant image shows that photo. Dot colours: link **Warna** to Shopify's colour list (product › Warna › "Hubungkan ke metafield" › Color) and pick or add an entry; any name works ("Putih Gading"). Unlinked names are looked up in the store's colour list by label, then the fixed lines in `snippets/nera-color.liquid` |
+| photo sets per colour | product photos' **alt text** | a photo whose alt text names a colour value (e.g. "Kursi Lounge Beludru Toska, samping") shows only while that colour is picked; photos naming no colour always show. The variant's own photo is the main picture; without one, the colour's first photo |
 | other options | up to 2 more Shopify options, e.g. **Sandaran kepala** (Dengan / Tanpa), Ukuran, Bahan | buttons under the colour dots on the chair page; each combination is a variant with its own price, SKU, stock and (optional) photo. A combination that isn't created or is sold out fades and the button says "Kombinasi ini tidak tersedia" / "Habis". They add no shop cards (cards are per colour). Picking updates the address (`?variant=`), so a link opens that exact choice. Sample: ARDEN, Hitam / Rust × Dengan / Tanpa (Rust + Tanpa not created) |
 | one line under the name | `custom.tagline` (single_line_text) | cards, chair page, finder result |
 | 3D model (best) | product media, 3D model (GLB, ideally under ~5 MB; Shopify makes the iPhone USDZ itself) | replaces the spin: turns by itself (one turn per 6 s, resumes 3 s after a drag), drag in any direction, pinch to zoom, **Lihat di ruangan** (AR) on phones that support it. Colour variants inside the file (KHR_materials_variants) **named like the Warna values** ("Putih", "Hijau") switch with the colour dots; unnamed ones follow by position. Source: the maker's CAD, converted and optimised, or a 3D artist. SOREN carries a TEST model (Khronos "Sheen Chair", CC BY 4.0): delete it when NERA's own arrives |
@@ -24,9 +25,9 @@ Rules: native fields first, metafields second, metaobjects only for content with
 
 The sample chairs SOREN, ELIO, ARDEN (vendor `NERA (SAMPLE)`, tag `sample`) are placeholders; prices,
 colours and photos are not NERA's. Seed: `tools/seed-chairs.mjs`. A fourth sample, **Kursi Lounge Beludru**
-(`kursi-lounge-beludru`, same vendor and tag, made by hand 2026-12-31), shows a photo per colour: each variant
-(Hijau, Biru, Abu-abu) has its own image (Unsplash stand-ins of similar chairs), so the photo follows the colour
-dot and the shop shows three cards. Delete it with the other samples.
+(`kursi-lounge-beludru`, same vendor and tag, made by hand 2026-12-31), shows price and a photo SET per colour:
+Oranye Rp 4.200.000 and Toska Rp 4.450.000, three photos each (depan, samping, belakang) rendered from the Sheen
+Chair 3D model (Khronos, CC BY 4.0), so it is the same chair in both colours. Delete it with the other samples.
 
 Publish each chair to **Online Store** and **Inbox** (the chat recommends only products on Inbox).
 
