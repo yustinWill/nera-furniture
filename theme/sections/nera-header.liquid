@@ -1,18 +1,13 @@
 {%- comment -%}
   Header (Figma): logo, the six menu items (Navigation menu, default main-menu, flat), search and cart icons (cart
-  shows a Rust count badge when not empty). Logo = theme setting image, else the shop name as the blueprint's spaced
-  wordmark in Pine.
+  shows a Rust count badge when not empty). Logo = snippets/nera-logo.
   Phones: the menu opens as a drawer (#drawer-menu, snippets/nera-overlays). Logo = theme setting, else the shop name.
 {%- endcomment -%}
 {%- assign menu = section.settings.menu | default: linklists['main-menu'] -%}
 <header class="site-header" id="site-header">
   <div class="wrap bar">
     <a class="logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} — beranda">
-      {%- if settings.logo -%}
-        {{ settings.logo | image_url: width: 240 | image_tag: height: 28, width: settings.logo.width, alt: shop.name, style: 'height:28px;width:auto' }}
-      {%- else -%}
-        {{ shop.name | escape }}
-      {%- endif -%}
+      {%- render 'nera-logo' -%}
     </a>
     <nav class="mainnav" aria-label="Utama">
       {%- for link in menu.links %}<a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>{% endfor -%}

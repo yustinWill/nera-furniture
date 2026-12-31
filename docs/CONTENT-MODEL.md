@@ -4,8 +4,8 @@ The contract between the theme (`theme/`) and the Shopify admin. v2 (series, roo
 planner) is gone with the pivot to three home ergonomic chairs; it is in git history before this date.
 Bahasa Indonesia only; no language switcher. **Layout follows the Figma; colours, font and wordmark follow the
 blueprint deck** (slide 31: Pine #1F4F43 buttons and logo, Sage #D9DED3 quiet areas and photo backgrounds, Plaster
-#F5F6F3 background, Rust #B4583A small touches such as the cart count; DM Sans; the logo is the spaced wordmark
-N E R A until NERA uploads a logo image in theme settings). Pill buttons and the frosted header stay.
+#F5F6F3 background, Rust #B4583A small touches such as the cart count; DM Sans; the logo is the deck's N mark +
+"Nera" (theme/assets/nera-logo.png, white in the footer); a logo image in theme settings replaces it). Pill buttons and the frosted header stay.
 
 Rules: native fields first, metafields second, metaobjects only for content with its own shape. Namespace
 `custom`. An empty field hides its block.

@@ -69,7 +69,9 @@ button { cursor: pointer; }
   .site-header { background: color-mix(in srgb, var(--bg) 92%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 }
 .bar { display: flex; align-items: center; gap: 32px; min-height: 68px; }
-.logo { font-size: 17px; font-weight: 500; color: var(--accent); text-decoration: none; letter-spacing: .34em; margin-right: -.34em; } /* blueprint wordmark: N E R A */
+.logo { display: block; line-height: 0; }
+.logo-img { display: block; height: 30px; width: auto; }
+.site-footer .logo-img { filter: brightness(0) invert(1); } /* white on the Pine footer */
 .mainnav { display: flex; gap: 26px; margin-left: auto; font-size: 14px; font-weight: 400; }
 .mainnav a, .tools a { text-decoration: none; }
 .mainnav a:hover, .mainnav a[aria-current] { text-decoration: underline; text-underline-offset: 6px; }
@@ -282,7 +284,7 @@ button { cursor: pointer; }
 /* footer */
 /* footer: dark, as in our prototype */
 .site-footer { background: var(--dark); color: rgb(255 255 255 / .72); padding: 64px 0 32px; margin-top: 40px; font-size: 14px; }
-.site-footer h2, .site-footer .logo { color: #eee; }
+.site-footer h2 { color: #eee; }
 .site-footer h2 { font-size: 15px; font-weight: 500; margin-bottom: 14px; }
 .site-footer a:hover { color: #fff; }
 .f-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }

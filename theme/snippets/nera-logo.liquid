@@ -1,0 +1,6 @@
+{%- comment -%} NERA logo: the theme setting image if set, else the deck's logo (assets/nera-logo.png). {%- endcomment -%}
+{%- if settings.logo -%}
+  {{ settings.logo | image_url: width: 300 | image_tag: alt: shop.name, class: 'logo-img' }}
+{%- else -%}
+  <img class="logo-img" src="{{ 'nera-logo.png' | asset_url }}" width="252" height="88" alt="{{ shop.name | escape }}">
+{%- endif -%}

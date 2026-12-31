@@ -10,7 +10,7 @@
   {
     "name": "Umum",
     "settings": [
-      { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Kosong = tulisan nama toko." },
+      { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Kosong = logo NERA dari blueprint." },
       { "type": "image_picker", "id": "favicon", "label": "Favicon" },
       { "type": "url", "id": "whatsapp", "label": "Tautan WhatsApp", "info": "mis. https://wa.me/62812xxxxxxx" },
       { "type": "url", "id": "instagram", "label": "Instagram" },
