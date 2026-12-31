@@ -69,7 +69,6 @@
     </div>
 
     <div class="p-info">
-      <p class="eyebrow">{{ section.settings.eyebrow | default: shop.name | escape }}</p>
       <h1 id="name">{{ product.title | escape }}</h1>
       <p class="price" id="price">{% render 'nera-price', item: v %}</p>
       {%- if product.metafields.custom.tagline != blank %}<p class="tagline">{{ product.metafields.custom.tagline | escape }}</p>{% endif -%}
@@ -143,7 +142,7 @@
 {
   "name": "Produk: utama",
   "class": "nera-product-main",
-  "settings": [ { "type": "text", "id": "eyebrow", "label": "Label di atas nama", "default": "NERA" } ],
+  "settings": [],
   "blocks": [
     { "type": "text", "name": "Rincian", "settings": [
       { "type": "text", "id": "title", "label": "Judul", "default": "Pengiriman dan perakitan" },

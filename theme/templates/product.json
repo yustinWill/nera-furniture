@@ -10,7 +10,7 @@
         "coba": { "type": "text", "settings": { "title": "Coba sebelum beli", "text": "<p>Belum yakin ini yang pas? Datang ke showroom kami, duduk sebentar dan rasakan sendiri. Kami bantu menyetelnya.</p>", "link": "shopify://pages/lokasi", "link_label": "Lihat lokasi", "open": true } }
       },
       "block_order": ["kirim", "garansi", "retur", "ukuran", "coba"],
-      "settings": { "eyebrow": "NERA" }
+      "settings": {}
     },
     "band": { "type": "nera-band", "settings": { "image": "shopify://shop_images/photo-1772475385529-92037713a057.jpg", "heading": "Temukan showroom atau pop-up store kami", "text": "Coba setiap kursi. Santai saja.", "button": "Lihat lokasi", "link": "shopify://pages/lokasi" } }
   },
