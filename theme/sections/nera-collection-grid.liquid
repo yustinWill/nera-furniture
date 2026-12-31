@@ -1,6 +1,7 @@
 {%- comment -%}
   Shop (Figma "Our chairs", blueprint slide 12): search box, sort, filters (category, features from tags "fitur:…",
-  colour from the Warna option), one card per colour. With a handful of products everything filters in the browser
+  colour from the Warna option), one card per colour that has its own photo; the first colour always gets one (the
+  product photo), other colours without a photo get no card and no filter entry. With a handful of products everything filters in the browser
   (nera.js shop()); ⚠ reads the first 50 products of the collection.
 {%- endcomment -%}
 {%- liquid
@@ -13,7 +14,9 @@
       endif
     endfor
     for v in p.variants
-      assign colors = colors | append: v.title | append: '|'
+      if v.featured_image or forloop.first
+        assign colors = colors | append: v.title | append: '|'
+      endif
     endfor
   endfor
   assign feats = feats | split: '|' | uniq | sort
@@ -49,7 +52,7 @@
       <div>
         <div class="grid">
           {%- for p in collection.products limit: 50 -%}
-            {%- for v in p.variants %}{% render 'nera-card', product: p, variant: v, sizes: '(max-width: 760px) 50vw, 25vw' %}{% endfor -%}
+            {%- for v in p.variants %}{% if v.featured_image or forloop.first %}{% render 'nera-card', product: p, variant: v, sizes: '(max-width: 760px) 50vw, 25vw' %}{% endif %}{% endfor -%}
           {%- endfor -%}
         </div>
         <p class="muted" data-empty hidden>Tidak ada kursi yang cocok. <button type="button" class="link-btn" data-clear>Hapus filter</button></p>
