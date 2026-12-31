@@ -10,12 +10,12 @@
   {% render 'nera-meta-tags' %}
   <style>
     {{ settings.type_font | font_face: font_display: 'swap' }}
-    {{ settings.type_font | font_modify: 'weight', '300' | font_face: font_display: 'swap' }}
     {{ settings.type_font | font_modify: 'weight', '500' | font_face: font_display: 'swap' }}
-    {{ settings.type_font | font_modify: 'weight', '600' | font_face: font_display: 'swap' }}
+    {{ settings.type_font | font_modify: 'weight', '700' | font_face: font_display: 'swap' }}
     :root {
-      --ink: {{ settings.color_ink }}; --muted: {{ settings.color_muted }}; --surface: {{ settings.color_surface }}; --dark: {{ settings.color_dark }};
-      --font: "Avenir Next", Avenir, {{ settings.type_font.family }}, {{ settings.type_font.fallback_families }};
+      --accent: {{ settings.color_accent }}; --ink: {{ settings.color_ink }}; --muted: {{ settings.color_muted }}; --bg: {{ settings.color_bg }};
+      --surface: {{ settings.color_surface }}; --dark: {{ settings.color_dark }}; --note: {{ settings.color_note }};
+      --font: {{ settings.type_font.family }}, {{ settings.type_font.fallback_families }};
     }
   </style>
   {{ 'nera.css' | asset_url | stylesheet_tag }}

@@ -2,8 +2,10 @@
 
 The contract between the theme (`theme/`) and the Shopify admin. v2 (series, room sets, spaces, the
 planner) is gone with the pivot to three home ergonomic chairs; it is in git history before this date.
-Bahasa Indonesia only; no language switcher. **Layout follows the Figma; the look is ours** (the prototype's
-style: white, charcoal, light grey panels, Avenir Next / Nunito Sans, pill buttons, dark footer), not the Figma's colours.
+Bahasa Indonesia only; no language switcher. **Layout follows the Figma; colours, font and wordmark follow the
+blueprint deck** (slide 31: Pine #1F4F43 buttons and logo, Sage #D9DED3 quiet areas and photo backgrounds, Plaster
+#F5F6F3 background, Rust #B4583A small touches such as the cart count; DM Sans; the logo is the spaced wordmark
+N E R A until NERA uploads a logo image in theme settings). Pill buttons and the frosted header stay.
 
 Rules: native fields first, metafields second, metaobjects only for content with its own shape. Namespace
 `custom`. An empty field hides its block.
@@ -65,7 +67,7 @@ blocks of the `nera-finder` section; an answer must be spelled exactly like the 
 | page `b2b` | `nera-b2b-form`, `nera-downloads` | form fields as blocks (an email field posts as `contact[email]`, tagged `b2b`); chairs for the 3D models |
 | page `lokasi` | `nera-locations`, `nera-cards` | places (name, details, the address for Google Maps; no API key) |
 | page `garansi` | `nera-warranty` | warranty system URL, FAQ blocks |
-| theme settings | | logo, WhatsApp, Instagram, TikTok, colours (text, muted text, light panel, dark panel), font; **Tampilkan Find your NERA** (off), **Tampilkan pelengkap di keranjang** (off) |
+| theme settings | | logo, WhatsApp, Instagram, TikTok, colours (Pine, text, muted text, Plaster, Sage, dark panel, Rust), font (DM Sans); **Tampilkan Find your NERA** (off), **Tampilkan pelengkap di keranjang** (off) |
 
 Cart add-ons ("Bikin makin nyaman"): Shopify's complementary products, set per chair in the **Search &
 Discovery** app; shown only while the theme setting is on.

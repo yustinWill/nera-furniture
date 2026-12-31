@@ -32,7 +32,7 @@ async function cartChange(key, quantity) {
   counts();
 }
 function counts() {
-  $$(".cart b").forEach((b) => (b.textContent = N.cart.item_count));
+  $$(".cart b").forEach((b) => { b.textContent = N.cart.item_count; b.hidden = !N.cart.item_count; });
   if (!$("#drawer-cart")?.hidden) renderCart();
 }
 function renderCart() {

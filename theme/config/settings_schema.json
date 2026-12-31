@@ -27,16 +27,20 @@
   {
     "name": "Warna",
     "settings": [
-      { "type": "color", "id": "color_ink", "label": "Teks dan tombol", "default": "#272727" },
+      { "type": "paragraph", "content": "Warna blueprint NERA: Pine, Sage, Plaster, Rust." },
+      { "type": "color", "id": "color_accent", "label": "Tombol dan logo (Pine)", "default": "#1F4F43" },
+      { "type": "color", "id": "color_ink", "label": "Teks", "default": "#272727" },
       { "type": "color", "id": "color_muted", "label": "Teks pelan", "default": "#666666" },
-      { "type": "color", "id": "color_surface", "label": "Panel terang", "default": "#EFEFEF" },
-      { "type": "color", "id": "color_dark", "label": "Panel gelap dan footer", "default": "#121212" }
+      { "type": "color", "id": "color_bg", "label": "Latar (Plaster)", "default": "#F5F6F3" },
+      { "type": "color", "id": "color_surface", "label": "Area tenang dan latar foto (Sage)", "default": "#D9DED3" },
+      { "type": "color", "id": "color_dark", "label": "Panel gelap dan footer", "default": "#1F4F43" },
+      { "type": "color", "id": "color_note", "label": "Sentuhan kecil, mis. jumlah keranjang (Rust)", "default": "#B4583A" }
     ]
   },
   {
     "name": "Huruf",
     "settings": [
-      { "type": "font_picker", "id": "type_font", "label": "Huruf", "default": "nunito_sans_n4", "info": "Perangkat Apple memakai Avenir Next bawaan sistem (seperti prototipe); huruf ini untuk perangkat lain." }
+      { "type": "font_picker", "id": "type_font", "label": "Huruf", "default": "dm_sans_n4" }
     ]
   }
 ]
