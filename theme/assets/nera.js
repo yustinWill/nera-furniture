@@ -187,6 +187,14 @@ function product() {
     mv.variantName = names.find((x) => x.toLowerCase() === input.value.toLowerCase()) ?? names[all.indexOf(input) % names.length];
   };
   mv?.addEventListener("load", () => { const c = $("[data-color] input:checked", form); if (c) fabric(c); });
+  // viewer full screen: the stage itself grows to fill the window (3D, spin or photo, same controls); Esc or the button closes
+  const stage = $("#stage"), full = $("[data-full]");
+  const setFull = (on) => {
+    stage.classList.toggle("full", on); document.body.classList.toggle("locked", on);
+    full.classList.toggle("on", on); full.title = on ? "Tutup tampilan besar" : "Perbesar"; full.setAttribute("aria-label", full.title);
+  };
+  full?.addEventListener("click", () => setFull(!stage.classList.contains("full")));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && stage?.classList.contains("full")) setFull(false); });
   // slim bar: shows once the buy button has scrolled up out of view; its button adds the picked variant
   const bar = $("#p-bar");
   if (bar) {
@@ -200,7 +208,7 @@ function product() {
 }
 
 // pause / play button of both viewers: names what a click does
-const label = (b, turning) => b && (b.textContent = turning ? "❚❚ Jeda" : "▶ Putar");
+const label = (b, turning) => { if (!b) return; b.classList.toggle("paused", !turning); b.title = turning ? "Jeda putaran" : "Putar"; b.setAttribute("aria-label", b.title); };
 
 // 3D model: Shopify's <model-viewer> (loaded on demand by Shopify), AR button only where the phone can do it
 function model() {

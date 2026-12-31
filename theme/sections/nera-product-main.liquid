@@ -40,11 +40,12 @@
           {{ hero | image_url: width: 1400 | image_tag: widths: '700,1400', sizes: '(max-width: 900px) 100vw, 55vw', alt: product.title }}
         {%- endif -%}
         <div class="shot" id="shot" hidden></div>
+        <button type="button" class="round-btn st-full" data-full aria-label="Perbesar" title="Perbesar"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-open" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="i-close" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
         {%- if model or frames.size > 1 -%}
           {%- comment -%} on the picture, bottom edge: hint left, buttons right {%- endcomment -%}
           <div class="spin-ctl">
             <small>{% if model %}Geser untuk memutar, cubit untuk memperbesar{% else %}Geser untuk memutar{% endif %}</small>
-            <button type="button" class="btn sm ghost" data-spin-toggle>❚❚ Jeda</button>
+            <button type="button" class="round-btn" data-spin-toggle aria-label="Jeda putaran" title="Jeda putaran"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 6v12M15 6v12"/><path class="i-play" d="M8 5.5v13l10.5-6.5z"/></svg></button>
             {%- if model %}<button type="button" class="btn sm" data-ar hidden>Lihat di ruangan</button>{% endif -%}
           </div>
         {%- endif -%}

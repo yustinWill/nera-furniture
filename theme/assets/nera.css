@@ -218,7 +218,17 @@ button { cursor: pointer; }
 .spin-ctl { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 2; display: flex; align-items: center; gap: 10px; pointer-events: none; }
 .spin-ctl > * { pointer-events: auto; } /* drags on the hint still reach the 3D model */
 .spin-ctl small { pointer-events: none; color: var(--muted); }
-.spin-ctl .btn.ghost:not(:hover) { background: rgb(255 255 255 / .9); } /* on hover the ghost button fills Pine with white text */
+.round-btn { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--accent); border-radius: 50%; background: rgb(255 255 255 / .9); color: var(--accent); cursor: pointer; transition: background .2s, color .2s; }
+.round-btn:hover { background: var(--accent); color: #fff; }
+.round-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.round-btn .i-play, .round-btn.paused .i-pause, .round-btn .i-close, .round-btn.on .i-open { display: none; }
+.round-btn.paused .i-play, .round-btn.on .i-close { display: inline; }
+.round-btn .i-play { fill: currentColor; stroke: none; }
+.st-full { position: absolute; top: 14px; right: 16px; z-index: 3; }
+/* full-screen viewer: the stage covers the window, photos fit whole */
+.stage.full { position: fixed; inset: 0; z-index: 60; aspect-ratio: auto; }
+.stage.full > img, .stage.full .shot img, .stage.full .spin img { object-fit: contain; }
+body:has(.stage.full) shopify-chat { display: none; } /* the Inbox bubble would cover the viewer controls */
 .spin-ctl small { flex: 1; font-size: 13px; }
 @media (max-width: 760px) { .spin-ctl small { display: none; } .spin-ctl { justify-content: flex-end; } } /* phones: buttons only, the hint would cover the chair */
 .thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 14px; }
