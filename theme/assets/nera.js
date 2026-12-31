@@ -177,14 +177,13 @@ function model() {
 // the drag follows the finger with easing, then it resumes after 3 s. Reduced motion = no self-turning.
 function spinner() {
   const el = $("[data-spin]"); if (!el) return null;
-  const frames = $$("img", el), n = frames.length, range = $("[data-spin-range]"), tog = $("[data-spin-toggle]");
+  const frames = $$("img", el), n = frames.length, tog = $("[data-spin-toggle]");
   let pos = 0, target = 0, auto = !reduced, held = false, idle = 0, shown = -1, visible = true, last = performance.now();
   frames.forEach((f) => f.setAttribute("loading", "eager")); // all frames are needed for a smooth turn
   el.classList.add("ready");
   const show = () => {
     const k = ((Math.round(pos) % n) + n) % n;
     if (k !== shown) { frames[shown]?.classList.remove("on"); frames[k].classList.add("on"); shown = k; }
-    if (range && document.activeElement !== range) range.value = ((pos % n) + n) % n;
   };
   const tick = (now) => {
     const dt = Math.min(64, now - last); last = now;
@@ -201,7 +200,6 @@ function spinner() {
   el.addEventListener("pointermove", (e) => { if (held) target = p0 - ((e.clientX - x0) / el.clientWidth) * n; });
   const up = () => { if (!held) return; held = false; el.classList.remove("dragging"); pause(); };
   el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
-  range?.addEventListener("input", () => { const k = Math.floor(target / n) * n; target = k + +range.value; pause(); });
   const setAuto = (on) => { auto = on; label(tog, on); };
   tog?.addEventListener("click", () => setAuto(!auto));
   setAuto(auto);

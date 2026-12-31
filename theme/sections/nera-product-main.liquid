@@ -2,7 +2,7 @@
   Chair page top (Figma SOREN, blueprint slides 13–15).
   Left: a 3D model (product media, GLB) wins: Shopify's model viewer, turns by itself, drag in any direction, zoom,
   "Lihat di ruangan" (AR) on phones that can, and picking a colour switches the model's fabric when the file has
-  colour variants (KHR_materials_variants, named after the colours). Else the 360° spin from custom.spin (ordered photos of one full turn) — turns by itself, a drag or the slider takes over
+  colour variants (KHR_materials_variants, named after the colours). Else the 360° spin from custom.spin (ordered photos of one full turn) — turns by itself, a drag takes over
   smoothly, it resumes after a pause (nera.js spin()). No spin photos = the first photo. Thumbnails = the product photos.
   Right: name, price once, one line, colour, quantity, Tambah ke keranjang / Beli sekarang, then closed details.
   Colour dots: the option's Shopify swatch (Warna linked to the store's colour list, any name, e.g. "Putih Gading"),
@@ -41,7 +41,7 @@
       {%- elsif frames.size > 1 -%}
         <div class="spin-ctl">
           {%- if frames.size > 1 -%}
-            <label class="spin-range"><input type="range" min="0" max="{{ frames.size | minus: 1 }}" value="0" step="0.01" data-spin-range aria-label="Putar foto"><small>Geser untuk melihat semua sisi</small></label>
+            <small class="muted">Geser untuk memutar</small>
             <button type="button" class="btn sm ghost" data-spin-toggle>❚❚ Jeda</button>
           {%- endif -%}
         </div>
