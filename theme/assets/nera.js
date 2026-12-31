@@ -152,10 +152,20 @@ function product() {
   mv?.addEventListener("load", () => { const c = $("input[name=id]:checked", form); if (c) fabric(c); });
 }
 
+// pause / play button of both viewers: names what a click does
+const label = (b, turning) => b && (b.textContent = turning ? "❚❚ Jeda" : "▶ Putar");
+
 // 3D model: Shopify's <model-viewer> (loaded on demand by Shopify), AR button only where the phone can do it
 function model() {
   const mv = $("[data-model]"); if (!mv) return null;
   if (reduced) mv.removeAttribute("auto-rotate");
+  const tog = $("[data-spin-toggle]");
+  label(tog, mv.hasAttribute("auto-rotate"));
+  tog?.addEventListener("click", () => {
+    mv.autoRotateDelay = 0; // Play turns at once; the 3 s wait is only for after a drag
+    mv.autoRotate = !mv.autoRotate; label(tog, mv.autoRotate);
+  });
+  mv.addEventListener("pointerdown", () => (mv.autoRotateDelay = 3000));
   window.Shopify?.loadFeatures?.([{ name: "model-viewer-ui", version: "1.0", onLoad: () => {} }]);
   const ar = $("[data-ar]");
   mv.addEventListener("load", () => { if (ar && mv.canActivateAR) ar.hidden = false; });
@@ -192,8 +202,8 @@ function spinner() {
   const up = () => { if (!held) return; held = false; el.classList.remove("dragging"); pause(); };
   el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
   range?.addEventListener("input", () => { const k = Math.floor(target / n) * n; target = k + +range.value; pause(); });
-  const setAuto = (on) => { auto = on && !reduced; tog?.setAttribute("aria-pressed", auto); };
-  tog?.addEventListener("click", () => setAuto(tog.getAttribute("aria-pressed") !== "true"));
+  const setAuto = (on) => { auto = on; label(tog, on); };
+  tog?.addEventListener("click", () => setAuto(!auto));
   setAuto(auto);
   requestAnimationFrame(tick);
   return (on) => { visible = on; };
