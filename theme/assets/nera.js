@@ -134,6 +134,7 @@ function product() {
   const view = (s) => { // "spin" or a photo URL
     thumbs.forEach((x) => x.toggleAttribute("aria-current", x.dataset.shot === s));
     shot.hidden = s === "spin";
+    const ctl = $(".spin-ctl"); if (ctl) ctl.style.visibility = s === "spin" ? "" : "hidden"; // its buttons only work on the 3D/360 view; keeps its space so the thumbnails don't jump
     if (s !== "spin") shot.innerHTML = `<img src="${s}" alt="">`;
     spin?.(s === "spin");
   };
