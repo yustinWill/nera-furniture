@@ -1,0 +1,48 @@
+{%- comment -%}
+  Chair page story, after the buy block (blueprint slide 13: "reads like a story, with the details last"; the
+  earlier prototype's feature band, rows and "Di berbagai ruang").
+  Highlights = custom.highlights (list of "Sorotan kursi" entries: photo, heading, text). The first is a full-width
+  photo with its line under it; the rest alternate text and photo. Then custom.room_photos after the first (the hero)
+  as a room mosaic. Nothing filled in = nothing shown.
+{%- endcomment -%}
+{%- assign hs = product.metafields.custom.highlights.value -%}
+{%- assign rooms = product.metafields.custom.room_photos.value -%}
+{%- assign h = hs | first -%}
+{%- if h -%}
+  <section class="p-feature">
+    {%- if h.image.value %}<div class="p-feature-img">{{ h.image.value | image_url: width: 2400 | image_tag: widths: '800,1400,2000,2400', sizes: '100vw', loading: 'lazy', alt: '' }}</div>{% endif -%}
+    <div class="wrap p-feature-txt"><h2>{{ h.heading.value | escape }}</h2>{% if h.text.value != blank %}<p class="muted">{{ h.text.value | escape }}</p>{% endif %}</div>
+  </section>
+{%- endif -%}
+{%- if hs.size > 1 -%}
+  <section class="section rows p-rows">
+    <div class="wrap">
+      {%- for h in hs offset: 1 -%}
+        <div class="row">
+          <div class="row-txt"><h3>{{ h.heading.value | escape }}</h3>{% if h.text.value != blank %}<p class="muted">{{ h.text.value | escape }}</p>{% endif %}</div>
+          <div class="row-img">{% if h.image.value %}{{ h.image.value | image_url: width: 1200 | image_tag: widths: '600,1200', sizes: '(max-width: 760px) 100vw, 50vw', loading: 'lazy', alt: '' }}{% endif %}</div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </section>
+{%- endif -%}
+{%- if rooms.size > 1 -%}
+  <section class="section">
+    <div class="wrap">
+      <h2 class="h-sec">{{ section.settings.rooms_heading | escape }}</h2>
+      <div class="mosaic">
+        {%- for r in rooms offset: 1 limit: 4 -%}
+          <div class="tile">{{ r | image_url: width: 1600 | image_tag: widths: '600,1000,1600', sizes: '(max-width: 760px) 100vw, 50vw', loading: 'lazy', alt: r.alt }}{% if r.alt != blank and r.alt != product.title %}<span class="tag">{{ r.alt | escape }}</span>{% endif %}</div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Cerita kursi",
+  "class": "nera-product-story",
+  "settings": [ { "type": "text", "id": "rooms_heading", "label": "Judul foto ruang", "default": "Di rumah" } ]
+}
+{% endschema %}

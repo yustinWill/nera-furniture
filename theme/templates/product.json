@@ -3,16 +3,91 @@
     "main": {
       "type": "nera-product-main",
       "blocks": {
-        "kirim": { "type": "text", "settings": { "title": "Pengiriman dan perakitan", "text": "<p>Gratis antar dan rakit untuk area Jadetabek. Di luar Jadetabek? Tanya kami lewat chat.</p>" } },
-        "garansi": { "type": "text", "settings": { "title": "Perawatan dan garansi", "text": "<p>Masa garansi menyusul. Cara merawat kursi dan cara klaim garansi ada di halaman Garansi.</p>", "link": "shopify://pages/garansi", "link_label": "Garansi dan perawatan" } },
-        "retur": { "type": "text", "settings": { "title": "Pengembalian", "text": "<p>Ketentuan pengembalian menyusul.</p>", "link": "/policies/refund-policy", "link_label": "Kebijakan pengembalian" } },
-        "ukuran": { "type": "size", "settings": { "title": "Spesifikasi" } },
-        "coba": { "type": "text", "settings": { "title": "Coba sebelum beli", "text": "<p>Belum yakin ini yang pas? Datang ke showroom kami, duduk sebentar dan rasakan sendiri. Kami bantu menyetelnya.</p>", "link": "shopify://pages/lokasi", "link_label": "Lihat lokasi", "open": true } }
+        "kirim": {
+          "type": "text",
+          "settings": {
+            "title": "Pengiriman dan perakitan",
+            "text": "<p>Gratis antar dan rakit untuk area Jadetabek. Di luar Jadetabek? Tanya kami lewat chat.</p>"
+          }
+        },
+        "garansi": {
+          "type": "text",
+          "settings": {
+            "title": "Perawatan dan garansi",
+            "text": "<p>Masa garansi menyusul. Cara merawat kursi dan cara klaim garansi ada di halaman Garansi.</p>",
+            "link": "shopify://pages/garansi",
+            "link_label": "Garansi dan perawatan"
+          }
+        },
+        "retur": {
+          "type": "text",
+          "settings": {
+            "title": "Pengembalian",
+            "text": "<p>Ketentuan pengembalian menyusul.</p>",
+            "link": "/policies/refund-policy",
+            "link_label": "Kebijakan pengembalian"
+          }
+        },
+        "ukuran": {
+          "type": "size",
+          "settings": {
+            "title": "Spesifikasi"
+          }
+        },
+        "coba": {
+          "type": "text",
+          "settings": {
+            "title": "Coba sebelum beli",
+            "text": "<p>Belum yakin ini yang pas? Datang ke showroom kami, duduk sebentar dan rasakan sendiri. Kami bantu menyetelnya.</p>",
+            "link": "shopify://pages/lokasi",
+            "link_label": "Lihat lokasi",
+            "open": true
+          }
+        }
       },
-      "block_order": ["kirim", "garansi", "retur", "ukuran", "coba"],
+      "block_order": [
+        "kirim",
+        "garansi",
+        "retur",
+        "ukuran",
+        "coba"
+      ],
       "settings": {}
     },
-    "band": { "type": "nera-band", "settings": { "image": "shopify://shop_images/photo-1772475385529-92037713a057.jpg", "heading": "Temukan showroom atau pop-up store kami", "text": "Coba setiap kursi. Santai saja.", "button": "Lihat lokasi", "link": "shopify://pages/lokasi" } }
+    "band": {
+      "type": "nera-band",
+      "settings": {
+        "image": "shopify://shop_images/photo-1772475385529-92037713a057.jpg",
+        "heading": "Temukan showroom atau pop-up store kami",
+        "text": "Coba setiap kursi. Santai saja.",
+        "button": "Lihat lokasi",
+        "link": "shopify://pages/lokasi"
+      }
+    },
+    "hero": {
+      "type": "nera-product-hero",
+      "settings": {}
+    },
+    "story": {
+      "type": "nera-product-story",
+      "settings": {
+        "rooms_heading": "Di rumah"
+      }
+    },
+    "more": {
+      "type": "nera-chairs",
+      "settings": {
+        "heading": "Kursi lainnya",
+        "limit": 3,
+        "link_label": "Lihat semua kursi"
+      }
+    }
   },
-  "order": ["main", "band"]
+  "order": [
+    "hero",
+    "main",
+    "story",
+    "more",
+    "band"
+  ]
 }

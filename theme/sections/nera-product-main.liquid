@@ -22,12 +22,12 @@
   assign video = video | default: ext
   assign model = product.media | where: 'media_type', 'model' | first
 -%}
-<section class="p-main">
+<section class="p-main" id="buy">
   <div class="wrap p-grid">
     <div class="p-media">
       <div class="stage" id="stage">
         {%- if model -%}
-          {{ model | model_viewer_tag: image_size: '1400x', data-model: '', camera-controls: '', auto-rotate: '', auto-rotate-delay: 3000, rotation-per-second: '60deg', interaction-prompt: 'none', touch-action: 'pan-y', shadow-intensity: 1, environment-image: 'neutral', ar: '', ar-modes: 'webxr scene-viewer quick-look', alt: product.title }}
+          {{ model | model_viewer_tag: image_size: '1400x', data-model: '', camera-controls: '', auto-rotate: '', auto-rotate-delay: 3000, rotation-per-second: '20deg', interaction-prompt: 'none', touch-action: 'pan-y', shadow-intensity: 1, environment-image: 'neutral', ar: '', ar-modes: 'webxr scene-viewer quick-look', alt: product.title }}
         {%- elsif frames.size > 1 -%}
           <div class="spin" data-spin aria-label="Foto 360° {{ product.title | escape }}, geser untuk memutar" role="img">
             {%- for f in frames -%}

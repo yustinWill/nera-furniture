@@ -1,0 +1,31 @@
+{%- comment -%}
+  Chair page opening (blueprint slide 13 "A room comes first. The plain photo follows"; the earlier prototype's hero).
+  A full-width room photo (custom.room_photos, first) with the name and tagline, then the one-paragraph statement
+  (custom.intro). No room photo = no hero; the page starts at the buy block.
+  The slim bar (name, price, Tambah ke keranjang) slides in at the top once the buy button has scrolled away.
+{%- endcomment -%}
+{%- assign room = product.metafields.custom.room_photos.value | first -%}
+{%- if room -%}
+  <section class="p-hero">
+    {{ room | image_url: width: 2400 | image_tag: widths: '800,1400,2000,2400', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: room.alt | default: product.title }}
+    <div class="p-hero-copy" aria-hidden="true">
+      <p class="p-hero-name">{{ product.title | escape }}</p>
+      {%- if product.metafields.custom.tagline != blank %}<p>{{ product.metafields.custom.tagline | escape }}</p>{% endif -%}
+    </div>
+    <a class="p-hero-more" href="#buy">Lihat detail <span aria-hidden="true">↓</span></a>
+  </section>
+{%- endif -%}
+{%- if product.metafields.custom.intro != blank -%}
+  <section class="section p-intro"><div class="wrap"><p>{{ product.metafields.custom.intro | escape | newline_to_br }}</p></div></section>
+{%- endif -%}
+<div class="p-bar" id="p-bar" hidden>
+  <div class="wrap">
+    <b>{{ product.title | escape }}</b>
+    <span class="muted" data-bar-price></span>
+    <button type="button" class="btn sm" data-bar-add>Tambah ke keranjang</button>
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Pembuka kursi", "class": "nera-product-hero", "settings": [] }
+{% endschema %}

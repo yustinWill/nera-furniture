@@ -1,13 +1,16 @@
 {%- comment -%}
   The chairs on the home page (blueprint slide 33): name, one line, one photo; the price waits on the chair page.
-  Products of a collection (default: all). Phones: a swipe row.
+  Products of a collection (default: all), minus the chair being viewed (chair page: "Kursi lainnya"). Phones: a swipe row.
 {%- endcomment -%}
 {%- assign col = section.settings.collection | default: collections.all -%}
 <section class="section chairs">
   <div class="wrap">
     <div class="h-row"><h2 class="h-sec">{{ section.settings.heading | escape }}</h2>{% if section.settings.link_label != blank %}<a class="link" href="{{ col.url }}">{{ section.settings.link_label | escape }}</a>{% endif %}</div>
     <div class="row-scroll">
-      {%- for p in col.products limit: section.settings.limit -%}
+      {%- assign shown = 0 -%}
+      {%- for p in col.products limit: 24 -%}
+        {%- if p.id == product.id or shown >= section.settings.limit %}{% continue %}{% endif -%}
+        {%- assign shown = shown | plus: 1 -%}
         <a class="chair" href="{{ p.url }}">
           <span class="card-img">{% if p.featured_image %}{{ p.featured_image | image_url: width: 900 | image_tag: widths: '450,900', sizes: '(max-width: 760px) 70vw, 30vw', loading: 'lazy', alt: '' }}{% endif %}</span>
           <b class="name">{{ p.title | escape }}</b>

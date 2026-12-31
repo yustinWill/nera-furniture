@@ -187,6 +187,16 @@ function product() {
     mv.variantName = names.find((x) => x.toLowerCase() === input.value.toLowerCase()) ?? names[all.indexOf(input) % names.length];
   };
   mv?.addEventListener("load", () => { const c = $("[data-color] input:checked", form); if (c) fabric(c); });
+  // slim bar: shows once the buy button has scrolled up out of view; its button adds the picked variant
+  const bar = $("#p-bar");
+  if (bar) {
+    $("[data-bar-add]", bar).addEventListener("click", () => form.requestSubmit());
+    new IntersectionObserver(([e]) => {
+      const on = !e.isIntersecting && e.boundingClientRect.bottom < 0;
+      if (on) $("[data-bar-price]", bar).textContent = $("#price").textContent.trim();
+      bar.hidden = !on;
+    }).observe(add);
+  }
 }
 
 // pause / play button of both viewers: names what a click does
@@ -225,7 +235,7 @@ function spinner() {
   const tick = (now) => {
     const dt = Math.min(64, now - last); last = now;
     if (visible) {
-      if (auto && !held && now > idle) target += (n / 6000) * dt;
+      if (auto && !held && now > idle) target += (n / 18000) * dt; // one turn in 18 s, as slow as the 3D model
       pos += (target - pos) * Math.min(1, dt / 90);
       show();
     }
