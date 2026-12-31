@@ -59,7 +59,7 @@ blocks of the `nera-finder` section; an answer must be spelled exactly like the 
 | every page | `nera-announcement` | text, link; empty = hidden |
 | every page | `nera-header` | menu (`main-menu`, flat, 6 items); logo from theme settings, else the shop name |
 | every page | `nera-footer` | menu columns (blocks: `footer-layanan`, `footer-bantuan`), mission text, newsletter (customer form, tag `newsletter`), legal menu (`footer-legal`) |
-| home | `nera-promo` | collab / promotion banner, dark or light panel; switch off with the section's eye icon |
+| home | `nera-promo` | promotion / collab / launch banner: small label, heading, text, button, photo (the photo links like the button), dark or light panel; switch off with the section's eye icon. SAMPLE now: "ARDEN sudah tiba." launch, label "Kursi baru · Januari 2027" (made-up date) |
 | home | `nera-slides` | room photos with a line of text; arrows only, nothing moves by itself |
 | home, page `ruang` | `nera-rooms` | tiles: photo, caption, the chair it opens |
 | home | `nera-services` | big cards (colour panel + photo) and small notes |

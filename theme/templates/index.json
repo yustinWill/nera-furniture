@@ -1,38 +1,157 @@
 {
   "sections": {
-    "promo": { "type": "nera-promo", "settings": { "image": "shopify://shop_images/photo-1688578735122-f37256f1b8b0_2f7d17e4-3a6c-4993-8bc4-a515f5eac965.jpg", "heading": "Kenali NERA di sini", "text": "Lihat kursinya, bayangkan di rumah, temukan yang pas, dan yakin memilih.", "button": "Lihat kursi", "link": "shopify://collections/all", "tone": "dark" } },
+    "promo": {
+      "type": "nera-promo",
+      "settings": {
+        "image": "shopify://shop_images/photo-1683836809739-c10a7be81028.jpg",
+        "heading": "ARDEN sudah tiba.",
+        "text": "Topangan lembut dari kepala sampai punggung bawah, dengan atau tanpa sandaran kepala. Coba langsung di showroom kami.",
+        "button": "Lihat ARDEN",
+        "link": "shopify://products/arden",
+        "tone": "dark",
+        "label": "Kursi baru · Januari 2027"
+      }
+    },
     "slides": {
       "type": "nera-slides",
       "blocks": {
-        "s1": { "type": "slide", "settings": { "image": "shopify://shop_images/photo-1718220216044-006f43e3a9b1.jpg", "heading": "Ruang kerja yang membuat betah pulang.", "text": "" } },
-        "s2": { "type": "slide", "settings": { "image": "shopify://shop_images/photo-1657757996603-acec063f1d9b.jpg", "heading": "Kursi yang tak ingin Anda sembunyikan.", "text": "ELIO menjaga garisnya tetap sederhana, jadi cocok untuk kamar tidur Anda." } }
+        "s1": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/photo-1718220216044-006f43e3a9b1.jpg",
+            "heading": "Ruang kerja yang membuat betah pulang.",
+            "text": ""
+          }
+        },
+        "s2": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/photo-1657757996603-acec063f1d9b.jpg",
+            "heading": "Kursi yang tak ingin Anda sembunyikan.",
+            "text": "ELIO menjaga garisnya tetap sederhana, jadi cocok untuk kamar tidur Anda."
+          }
+        }
       },
-      "block_order": ["s1", "s2"]
+      "block_order": [
+        "s1",
+        "s2"
+      ]
     },
     "rooms": {
       "type": "nera-rooms",
-      "settings": { "heading": "Lihat di rumah" },
-      "blocks": {
-        "r1": { "type": "tile", "settings": { "image": "shopify://shop_images/photo-1688578735427-994ecdea3ea4.jpg", "caption": "SOREN di ruang kerja rumah", "product": "soren" } },
-        "r2": { "type": "tile", "settings": { "image": "shopify://shop_images/photo-1657757996603-acec063f1d9b.jpg", "caption": "ELIO di kamar tidur", "product": "elio" } },
-        "r3": { "type": "tile", "settings": { "image": "shopify://shop_images/photo-1683836809739-c10a7be81028.jpg", "caption": "ARDEN di studio", "product": "arden" } },
-        "r4": { "type": "tile", "settings": { "image": "shopify://shop_images/photo-1718220216044-006f43e3a9b1.jpg", "caption": "ARDEN dan SOREN di kantor", "product": "arden" } }
+      "settings": {
+        "heading": "Lihat di rumah"
       },
-      "block_order": ["r1", "r2", "r3", "r4"]
+      "blocks": {
+        "r1": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/photo-1688578735427-994ecdea3ea4.jpg",
+            "caption": "SOREN di ruang kerja rumah",
+            "product": "soren"
+          }
+        },
+        "r2": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/photo-1657757996603-acec063f1d9b.jpg",
+            "caption": "ELIO di kamar tidur",
+            "product": "elio"
+          }
+        },
+        "r3": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/photo-1683836809739-c10a7be81028.jpg",
+            "caption": "ARDEN di studio",
+            "product": "arden"
+          }
+        },
+        "r4": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/photo-1718220216044-006f43e3a9b1.jpg",
+            "caption": "ARDEN dan SOREN di kantor",
+            "product": "arden"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
     },
     "services": {
       "type": "nera-services",
-      "settings": { "heading": "Layanan sebelum belanja" },
-      "blocks": {
-        "f1": { "type": "feature", "settings": { "heading": "Cicilan 0%", "text": "Hingga (menyusul) bulan. Syarat dan ketentuan berlaku.", "image": "shopify://shop_images/photo-1688578735352-9a6f2ac3b70a.jpg", "tone": "dark" } },
-        "f2": { "type": "feature", "settings": { "heading": "Susun ruang kerja Anda", "text": "Mulai dari kursinya. Sisanya menyusul.", "image": "shopify://shop_images/photo-1701937189004-cbf07aed8186.jpg", "tone": "light" } },
-        "n1": { "type": "note", "settings": { "heading": "Cara bayar mudah", "text": "Transfer bank, atau bayar di showroom. Detail menyusul." } },
-        "n2": { "type": "note", "settings": { "heading": "Antar di hari yang sama", "text": "Untuk pesanan online tertentu. Toko dan area menyusul." } },
-        "n3": { "type": "note", "settings": { "heading": "Gratis antar dan rakit", "text": "Untuk area Jadetabek. Di luar Jadetabek? Hubungi kami." } }
+      "settings": {
+        "heading": "Layanan sebelum belanja"
       },
-      "block_order": ["f1", "f2", "n1", "n2", "n3"]
+      "blocks": {
+        "f1": {
+          "type": "feature",
+          "settings": {
+            "heading": "Cicilan 0%",
+            "text": "Hingga (menyusul) bulan. Syarat dan ketentuan berlaku.",
+            "image": "shopify://shop_images/photo-1688578735352-9a6f2ac3b70a.jpg",
+            "tone": "dark"
+          }
+        },
+        "f2": {
+          "type": "feature",
+          "settings": {
+            "heading": "Susun ruang kerja Anda",
+            "text": "Mulai dari kursinya. Sisanya menyusul.",
+            "image": "shopify://shop_images/photo-1701937189004-cbf07aed8186.jpg",
+            "tone": "light"
+          }
+        },
+        "n1": {
+          "type": "note",
+          "settings": {
+            "heading": "Cara bayar mudah",
+            "text": "Transfer bank, atau bayar di showroom. Detail menyusul."
+          }
+        },
+        "n2": {
+          "type": "note",
+          "settings": {
+            "heading": "Antar di hari yang sama",
+            "text": "Untuk pesanan online tertentu. Toko dan area menyusul."
+          }
+        },
+        "n3": {
+          "type": "note",
+          "settings": {
+            "heading": "Gratis antar dan rakit",
+            "text": "Untuk area Jadetabek. Di luar Jadetabek? Hubungi kami."
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "n1",
+        "n2",
+        "n3"
+      ]
     },
-    "chairs": { "type": "nera-chairs", "settings": { "heading": "Beri ruang untuk yang lebih baik.", "collection": "all", "limit": 3, "link_label": "Lihat produk kami" } }
+    "chairs": {
+      "type": "nera-chairs",
+      "settings": {
+        "heading": "Beri ruang untuk yang lebih baik.",
+        "collection": "all",
+        "limit": 3,
+        "link_label": "Lihat produk kami"
+      }
+    }
   },
-  "order": ["promo", "slides", "rooms", "services", "chairs"]
+  "order": [
+    "promo",
+    "slides",
+    "rooms",
+    "services",
+    "chairs"
+  ]
 }
