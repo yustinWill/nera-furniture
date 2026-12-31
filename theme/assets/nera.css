@@ -243,9 +243,9 @@ button { cursor: pointer; }
 .swatches input:checked + .dot { box-shadow: inset 0 0 0 1px rgb(0 0 0 / .15), 0 0 0 3px #fff, 0 0 0 4px var(--ink); }
 .swatches input:focus-visible + .dot { outline: 2px solid var(--ink); outline-offset: 5px; }
 
-.stepper { display: flex; border: 1px solid color-mix(in srgb, var(--ink) 25%, #fff); border-radius: 2px; min-height: 48px; }
+.stepper { display: flex; border: 1px solid color-mix(in srgb, var(--ink) 25%, #fff); border-radius: 999px; min-height: 48px; padding: 0 6px; }
 .stepper button { width: 40px; border: 0; background: none; font-size: 18px; }
-.stepper input, .stepper output { flex: 1; width: 100%; min-width: 0; border: 0; text-align: center; -moz-appearance: textfield; display: grid; place-items: center; }
+.stepper input, .stepper output { flex: 1; width: 100%; min-width: 0; border: 0; padding: 0; border-radius: 0; background: transparent; text-align: center; -moz-appearance: textfield; display: grid; place-items: center; }
 .stepper input::-webkit-inner-spin-button { display: none; }
 .acc details, details.acc { border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, #fff); }
 .acc summary, details.acc summary { display: flex; justify-content: space-between; padding: 18px 0; cursor: pointer; list-style: none; }
