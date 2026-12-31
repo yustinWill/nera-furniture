@@ -185,6 +185,19 @@ button { cursor: pointer; }
 .tagline { color: color-mix(in srgb, var(--ink) 70%, #fff); margin-bottom: 24px; }
 .buy { display: grid; gap: 10px; margin-bottom: 28px; }
 .buy-row { display: grid; grid-template-columns: 1fr 150px; gap: 12px; margin-bottom: 6px; align-items: end; }
+.opts { display: grid; gap: 14px; min-width: 0; }
+/* options other than colour: pill buttons; a combination that doesn't exist / is sold out is faded and struck */
+.opt { border: 0; padding: 0; margin: 0; min-width: 0; }
+.opt legend { padding: 0; margin-bottom: 6px; font-size: 13px; color: var(--muted); }
+.opt legend b { font-weight: 400; color: var(--ink); }
+.opt > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt label { position: relative; cursor: pointer; }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.pill { display: block; padding: 9px 16px; border: 1px solid #d0d0d0; border-radius: 999px; font-size: 14px; }
+.opt input:checked + .pill { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.opt input:focus-visible + .pill { outline: 2px solid var(--ink); outline-offset: 2px; }
+.opt input[data-na] + .pill { color: var(--muted); text-decoration: line-through; }
+.swatches input[data-na] + .dot { opacity: .3; }
 /* colour swatches: the real colour, a ring on the chosen one, faded when sold out */
 .swatches { border: 0; padding: 0; margin: 0; min-width: 0; }
 .swatches legend { padding: 0; margin-bottom: 6px; font-size: 13px; color: var(--muted); }
@@ -195,7 +208,7 @@ button { cursor: pointer; }
 .swatches .dot { width: 30px; height: 30px; }
 .swatches input:checked + .dot { box-shadow: inset 0 0 0 1px rgb(0 0 0 / .15), 0 0 0 3px #fff, 0 0 0 4px var(--ink); }
 .swatches input:focus-visible + .dot { outline: 2px solid var(--ink); outline-offset: 5px; }
-.swatches input:disabled + .dot { opacity: .3; cursor: not-allowed; }
+
 .stepper { display: flex; border: 1px solid color-mix(in srgb, var(--ink) 25%, #fff); border-radius: 2px; min-height: 48px; }
 .stepper button { width: 40px; border: 0; background: none; font-size: 18px; }
 .stepper input, .stepper output { flex: 1; width: 100%; min-width: 0; border: 0; text-align: center; -moz-appearance: textfield; display: grid; place-items: center; }
@@ -337,3 +350,4 @@ button { cursor: pointer; }
 .p-video video, .p-video iframe { width: 100%; height: 100%; border: 0; object-fit: cover; display: block; }
 .docs { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; }
 .docs b { font-weight: 500; width: 100%; }
+.opt-line { margin: -4px 0 8px; font-size: 15px; }

@@ -112,14 +112,30 @@ function product() {
   const form = $("#buy-form"); if (!form) return;
   const add = $("#add"), qty = $("#qty");
   const vid = () => +form.elements.id.value, n = () => Math.max(1, Math.round(+qty.value) || 1); // id = the checked colour, or the one hidden input
+  // options → variant. vs = [{ id, o: [values], price, ok, img }]; a value that makes no buyable combination with the
+  // other picks is marked data-na (faded), still clickable, and the button then says why
+  const vs = JSON.parse($("#variants")?.textContent || "[]"), sets = $$("[data-opt]", form), buy = $("#buy-now");
+  const picked = () => sets.map((f) => $("input:checked", f)?.value);
+  const mark = (sel) => sets.forEach((f, i) => $$("input", f).forEach((inp) => {
+    const s = sel.slice(); s[i] = inp.value;
+    inp.toggleAttribute("data-na", !vs.some((x) => x.ok && x.o.every((o, k) => o === s[k])));
+  }));
   form.addEventListener("change", (e) => {
-    if (e.target.name !== "id") return;
-    const d = e.target.dataset;
-    $("#price").textContent = d.price;
-    $("#v-name").textContent = d.name;
-    if (mv) { view("spin"); fabric(e.target); } // 3D: switch the model's fabric
-    else if (d.img) view(d.img); // this colour has its own photo
+    if (!e.target.name.startsWith("opt")) return;
+    const sel = picked(), v = vs.find((x) => x.o.every((o, k) => o === sel[k]));
+    sets.forEach((f, i) => ($("[data-opt-name]", f).textContent = sel[i]));
+    mark(sel);
+    form.elements.id.value = v?.id || "";
+    add.disabled = buy.disabled = !v?.ok;
+    add.textContent = !v ? "Kombinasi ini tidak tersedia" : v.ok ? "Tambah ke keranjang" : "Habis";
+    if (!v) return;
+    $("#price").textContent = v.price;
+    const u = new URL(location); u.searchParams.set("variant", v.id); history.replaceState(null, "", u); // shareable, keeps preview params
+    const c = $("[data-color]", form);
+    if (mv) { view("spin"); if (c) fabric($("input:checked", c)); } // 3D: switch the model's fabric
+    else if (v.img) view(v.img); // this combination has its own photo
   });
+  mark(picked());
   $$("[data-step]", form).forEach((b) => b.addEventListener("click", () => (qty.value = Math.max(1, n() + +b.dataset.step))));
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -152,10 +168,10 @@ function product() {
   // whose variants are not named after the colours; ask the 3D artist to name them "Putih", "Hijau" …
   const fabric = (input) => {
     const names = mv?.availableVariants || []; if (!names.length) return;
-    const all = $$("input[name=id]", form);
-    mv.variantName = names.find((x) => x.toLowerCase() === input.dataset.name.toLowerCase()) ?? names[all.indexOf(input) % names.length];
+    const all = $$("input", input.closest("[data-opt]"));
+    mv.variantName = names.find((x) => x.toLowerCase() === input.value.toLowerCase()) ?? names[all.indexOf(input) % names.length];
   };
-  mv?.addEventListener("load", () => { const c = $("input[name=id]:checked", form); if (c) fabric(c); });
+  mv?.addEventListener("load", () => { const c = $("[data-color] input:checked", form); if (c) fabric(c); });
 }
 
 // pause / play button of both viewers: names what a click does

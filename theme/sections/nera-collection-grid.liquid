@@ -1,6 +1,6 @@
 {%- comment -%}
   Shop (Figma "Our chairs", blueprint slide 12): search box, sort, filters (category, features from tags "fitur:…",
-  colour from the Warna option), one card per colour that has its own photo; the first colour always gets one (the
+  colour from the Warna option), one card per colour (the FIRST option; other options such as Sandaran kepala don't add cards) that has its own photo; the first colour always gets one (the
   product photo), other colours without a photo get no card and no filter entry. With a handful of products everything filters in the browser
   (nera.js shop()); ⚠ reads the first 50 products of the collection.
 {%- endcomment -%}
@@ -13,9 +13,15 @@
         assign feats = feats | append: t | append: '|'
       endif
     endfor
+    assign seen = '|'
     for v in p.variants
+      assign key = '|' | append: v.option1 | append: '|'
+      if seen contains key
+        continue
+      endif
+      assign seen = seen | append: v.option1 | append: '|'
       if v.featured_image or forloop.first
-        assign colors = colors | append: v.title | append: '|'
+        assign colors = colors | append: v.option1 | append: '|'
       endif
     endfor
   endfor
@@ -52,7 +58,14 @@
       <div>
         <div class="grid">
           {%- for p in collection.products limit: 50 -%}
-            {%- for v in p.variants %}{% if v.featured_image or forloop.first %}{% render 'nera-card', product: p, variant: v, sizes: '(max-width: 760px) 50vw, 25vw' %}{% endif %}{% endfor -%}
+            {%- assign seen = '|' -%}
+            {%- for v in p.variants -%}
+              {%- assign key = '|' | append: v.option1 | append: '|' -%}
+              {%- unless seen contains key -%}
+                {%- assign seen = seen | append: v.option1 | append: '|' -%}
+                {%- if v.featured_image or forloop.first %}{% render 'nera-card', product: p, variant: v, sizes: '(max-width: 760px) 50vw, 25vw' %}{% endif -%}
+              {%- endunless -%}
+            {%- endfor -%}
           {%- endfor -%}
         </div>
         <p class="muted" data-empty hidden>Tidak ada kursi yang cocok. <button type="button" class="link-btn" data-clear>Hapus filter</button></p>

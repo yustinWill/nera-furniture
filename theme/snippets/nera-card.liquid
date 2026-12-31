@@ -17,12 +17,12 @@
   assign tags = product.tags | join: ' '
   assign item = variant | default: product
 -%}
-<article class="card" data-name="{{ product.title | downcase | escape }} {{ variant.title | downcase | escape }} {{ product.metafields.custom.tagline | downcase | escape }}"
-  data-fitur="{{ tags | escape }}" data-warna="{{ variant.title | escape }}" data-price="{{ variant.price | default: product.price }}">
+<article class="card" data-name="{{ product.title | downcase | escape }} {{ variant.option1 | downcase | escape }} {{ product.metafields.custom.tagline | downcase | escape }}"
+  data-fitur="{{ tags | escape }}" data-warna="{{ variant.option1 | escape }}" data-price="{{ variant.price | default: product.price }}">
   <a class="card-img" href="{{ url }}" tabindex="-1" aria-hidden="true">
     {%- if img -%}{{ img | image_url: width: 900 | image_tag: widths: '450,900', sizes: sizes, loading: 'lazy', alt: '' }}{%- else -%}<span class="soon">Foto menyusul</span>{%- endif -%}
   </a>
-  <a class="name" href="{{ url }}">{{ product.title | escape }}{% if variant and product.variants.size > 1 %} <span>{{ variant.title | escape }}</span>{% endif %}</a>
+  <a class="name" href="{{ url }}">{{ product.title | escape }}{% if variant and product.options_with_values.first.values.size > 1 %} <span>{{ variant.option1 | escape }}</span>{% endif %}</a>
   {%- if product.metafields.custom.tagline != blank %}<p class="muted">{{ product.metafields.custom.tagline | escape }}</p>{% endif -%}
   <p class="price">{% render 'nera-price', item: item %}</p>
 </article>

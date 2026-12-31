@@ -5,6 +5,8 @@
   colour variants (KHR_materials_variants, named after the colours). Else the 360° spin from custom.spin (ordered photos of one full turn) — turns by itself, a drag takes over
   smoothly, it resumes after a pause (nera.js spin()). No spin photos = the first photo. Thumbnails = the product photos.
   Right: name, price once, one line, colour, quantity, Tambah ke keranjang / Beli sekarang, then closed details.
+  Options: any of Shopify's (up to 3). A colour option (linked to the colour list, or named Warna/Color) shows dots,
+  others show buttons; a combination that doesn't exist or is sold out fades and the button says so.
   Colour dots: the option's Shopify swatch (Warna linked to the store's colour list, any name, e.g. "Putih Gading"),
   else snippets/nera-color. A colour with its own photo (variant image) shows that photo when picked.
   Video (uploaded or YouTube) under the gallery: plays muted while on screen, sound only via its controls.
@@ -70,23 +72,41 @@
       {%- if product.metafields.custom.tagline != blank %}<p class="tagline">{{ product.metafields.custom.tagline | escape }}</p>{% endif -%}
       {%- form 'product', product, id: 'buy-form', class: 'buy', novalidate: 'novalidate' -%}
         <div class="buy-row">
-          {%- unless product.has_only_default_variant -%}
-            <fieldset class="field swatches">
-              <legend>{{ product.options.first | escape }}: <b id="v-name">{{ v.title | escape }}</b></legend>
-              <div>
-                {%- assign values = product.options_with_values.first.values -%}
-                {%- for x in product.variants -%}
-                  {%- assign sw = values | where: 'name', x.option1 | first -%}
-                  <label title="{{ x.title | escape }}{% unless x.available %} (habis){% endunless %}"><input type="radio" name="id" value="{{ x.id }}" data-price="{{ x.price | money_without_trailing_zeros | escape }}" data-name="{{ x.title | escape }}"{% if x.featured_image %} data-img="{{ x.featured_image | image_url: width: 1400 }}"{% endif %}{% if x.id == v.id %} checked{% endif %}{% unless x.available %} disabled{% endunless %}><i class="dot" style="--c:{% if sw.swatch.color %}{{ sw.swatch.color }}{% else %}{% render 'nera-color', name: x.title %}{% endif %}"></i><span class="sr-only">{{ x.title | escape }}{% unless x.available %}, habis{% endunless %}</span></label>
-                {%- endfor -%}
-              </div>
-            </fieldset>
-          {%- else -%}<input type="hidden" name="id" value="{{ v.id }}">{%- endunless -%}
+          <input type="hidden" name="id" value="{{ v.id }}">
+          <div class="opts">
+            {%- unless product.has_only_default_variant -%}
+              {%- for opt in product.options_with_values -%}
+                {%- liquid
+                  assign i = forloop.index0
+                  assign is_color = false
+                  if opt.values.first.swatch or opt.name == 'Warna' or opt.name == 'Color' or opt.name == 'Colour'
+                    assign is_color = true
+                  endif
+                -%}
+                <fieldset class="field opt{% if is_color %} swatches{% endif %}" data-opt="{{ i }}"{% if is_color %} data-color{% endif %}>
+                  <legend>{{ opt.name | escape }}: <b data-opt-name>{{ opt.selected_value | escape }}</b></legend>
+                  <div>
+                    {%- for val in opt.values -%}
+                      <label title="{{ val | escape }}"><input type="radio" name="opt{{ i }}" value="{{ val | escape }}"{% if val == opt.selected_value %} checked{% endif %}>
+                        {%- if is_color -%}<i class="dot" style="--c:{% if val.swatch.color %}{{ val.swatch.color }}{% else %}{% render 'nera-color', name: val %}{% endif %}"></i><span class="sr-only">{{ val | escape }}</span>
+                        {%- else -%}<span class="pill">{{ val | escape }}</span>{%- endif -%}
+                      </label>
+                    {%- endfor -%}
+                  </div>
+                </fieldset>
+              {%- endfor -%}
+            {%- endunless -%}
+          </div>
           <label class="field qty"><span>Jumlah</span><span class="stepper"><button type="button" data-step="-1" aria-label="Kurangi">−</button><input type="number" name="quantity" id="qty" value="1" min="1" inputmode="numeric" aria-label="Jumlah"><button type="button" data-step="1" aria-label="Tambah">+</button></span></label>
         </div>
         <button class="btn block" id="add"{% unless v.available %} disabled{% endunless %}>{% if v.available %}Tambah ke keranjang{% else %}Tidak tersedia{% endif %}</button>
         <button type="button" class="btn ghost block" id="buy-now"{% unless v.available %} disabled{% endunless %}>Beli sekarang</button>
       {%- endform -%}
+      <script type="application/json" id="variants">[
+        {%- for x in product.variants -%}
+          {"id":{{ x.id }},"o":{{ x.options | json }},"price":{{ x.price | money_without_trailing_zeros | json }},"ok":{{ x.available | json }},"img":{% if x.featured_image %}{{ x.featured_image | image_url: width: 1400 | json }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]</script>
       <div class="acc">
         {%- for block in section.blocks -%}
           {%- liquid
