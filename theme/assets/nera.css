@@ -23,6 +23,7 @@ button { cursor: pointer; }
 .wrap { width: min(1360px, 100% - 2 * clamp(16px, 4vw, 56px)); margin-inline: auto; }
 .wrap.narrow { width: min(680px, 100% - 48px); }
 .section { padding: clamp(56px, 8vw, 112px) 0; }
+.shopify-section:has(> .section:not(.band)) + .shopify-section > .section:not(.band) { padding-top: 0; } /* stacked sections: one gap, not two */
 .h-page { font-size: clamp(36px, 5vw, 64px); margin-bottom: 16px; }
 .h-sec { font-size: clamp(28px, 3.4vw, 44px); margin-bottom: 28px; }
 .h-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
