@@ -78,9 +78,7 @@ for (const c of CHAIRS) {
     metafields: [{ namespace: "custom", key: "tagline", type: "single_line_text_field", value: c.tag }],
   } }));
   pid[c.h] = r.product.id;
-  // test frames until NERA's turntable photos exist: the product's own photos, so the spin is jumpy by design
-  ok(gql(`mutation($m: [MetafieldsSetInput!]!) { metafieldsSet(metafields: $m) { userErrors { code message } } }`, { m: [
-    { ownerId: r.product.id, namespace: "custom", key: "spin", type: "list.file_reference", value: JSON.stringify(r.product.media.nodes.map((n) => n.id)) }] }));
+  // no custom.spin: a spin made of ordinary product photos flips between unrelated pictures (removed 2026-12-31)
   ok(gql(`mutation($id: ID!, $p: ID!) { publishablePublish(id: $id, input: [{ publicationId: $p }]) { userErrors { field message } } }`, { id: r.product.id, p: online }));
   console.log("chair", c.h, had ? "(updated)" : "(new)");
 }

@@ -131,12 +131,17 @@ function product() {
 
   // gallery: the 360° spin or one photo
   const shot = $("#shot"), thumbs = $$("#thumbs [data-shot]");
+  let want = "";
   const view = (s) => { // "spin" or a photo URL
+    want = s;
     thumbs.forEach((x) => x.toggleAttribute("aria-current", x.dataset.shot === s));
-    shot.hidden = s === "spin";
     const ctl = $(".spin-ctl"); if (ctl) ctl.style.visibility = s === "spin" ? "" : "hidden"; // its buttons only work on the 3D/360 view; keeps its space so the thumbnails don't jump
-    if (s !== "spin") shot.innerHTML = `<img src="${s}" alt="">`;
-    spin?.(s === "spin");
+    if (s === "spin") { shot.hidden = true; spin?.(true); return; }
+    const im = Object.assign(new Image(), { src: s, alt: "" });
+    im.decode().catch(() => {}).finally(() => { // keep the current picture until the new one is ready: no grey flash
+      if (want !== s) return; // another pick came in meanwhile
+      shot.replaceChildren(im); shot.hidden = false; spin?.(false);
+    });
   };
   $("#thumbs")?.addEventListener("click", (e) => { const b = e.target.closest("[data-shot]"); if (b) view(b.dataset.shot); });
   // uploaded video: plays muted only while on screen (sound via its own controls); not under reduced motion

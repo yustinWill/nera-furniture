@@ -22,7 +22,10 @@ Rules: native fields first, metafields second, metaobjects only for content with
 | downloads / 3D model files | `custom.documents` (list.file_reference) | chair page › **Spesifikasi** (under the description, "File menyusul" when empty) and "Model 3D untuk kantor" on page `b2b`; link text = the file's alt text (e.g. "Revit"), else its file name / extension |
 
 The sample chairs SOREN, ELIO, ARDEN (vendor `NERA (SAMPLE)`, tag `sample`) are placeholders; prices,
-colours and photos are not NERA's. Seed: `tools/seed-chairs.mjs`.
+colours and photos are not NERA's. Seed: `tools/seed-chairs.mjs`. A fourth sample, **Kursi Lounge Beludru**
+(`kursi-lounge-beludru`, same vendor and tag, made by hand 2026-12-31), shows a photo per colour: each variant
+(Hijau, Biru, Abu-abu) has its own image (Unsplash stand-ins of similar chairs), so the photo follows the colour
+dot and the shop shows three cards. Delete it with the other samples.
 
 Publish each chair to **Online Store** and **Inbox** (the chat recommends only products on Inbox).
 
