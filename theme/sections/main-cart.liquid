@@ -7,7 +7,7 @@
     <form action="{{ routes.cart_url }}" method="post">
       {%- for item in cart.items -%}
         <div class="mini">
-          <a href="{{ item.url }}" class="mini-img" tabindex="-1">{% if item.image %}{{ item.image | image_url: width: 160 | image_tag: alt: '' }}{% endif %}</a>
+          <a href="{{ item.url }}" class="mini-img" tabindex="-1" aria-hidden="true">{% if item.image %}{{ item.image | image_url: width: 160 | image_tag: alt: '' }}{% endif %}</a>
           <div class="mini-txt"><a class="mini-name" href="{{ item.url }}">{{ item.product.title | escape }}</a>{% unless item.product.has_only_default_variant %}<span class="muted small">{{ item.variant.title | escape }}</span>{% endunless %}<span class="small">{{ item.final_price | money_without_trailing_zeros }} / unit</span></div>
           <div class="mini-act"><input type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="Jumlah {{ item.product.title | escape }}" style="width:5em"><a class="link-btn" href="{{ item.url_to_remove }}">Hapus</a></div>
         </div>

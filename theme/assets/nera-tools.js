@@ -22,7 +22,7 @@ function finish() {
   const r = match();
   form.hidden = true; result.hidden = false;
   result.innerHTML = r
-    ? `<a class="card-img" href="${r.p.url}">${r.p.img ? `<img src="${r.p.img}" alt="">` : ""}</a>
+    ? `<a class="card-img" href="${r.p.url}" tabindex="-1" aria-hidden="true">${r.p.img ? `<img src="${r.p.img}" alt="">` : ""}</a>
        <div><p class="eyebrow">Kursi yang pas untuk Anda</p><h2>${esc(r.p.title)}</h2>${r.p.opt ? `<p class="opt-line">${esc(r.p.opt)}</p>` : ""}${r.p.tag ? `<p class="muted">${esc(r.p.tag)}</p>` : ""}
        <a class="btn" href="${r.p.url}">Lihat kursinya</a> <button type="button" class="link-btn" data-restart>Ulangi</button></div>`
     : `<div><h2>Belum ada kursi yang cocok.</h2><p class="muted">Lihat semua kursi kami, atau tanya kami lewat chat.</p>

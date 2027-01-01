@@ -5,6 +5,7 @@
 {%- endcomment -%}
 {%- assign menu = section.settings.menu | default: linklists['main-menu'] -%}
 <header class="site-header" id="site-header">
+  {%- if template.name == 'index' %}<h1 class="sr-only">{{ shop.name | escape }}</h1>{% endif -%}
   <div class="wrap bar">
     <a class="logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} — beranda">
       {%- render 'nera-logo' -%}

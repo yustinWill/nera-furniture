@@ -4,7 +4,7 @@
 {%- endcomment -%}
 <section class="section rooms">
   <div class="wrap">
-    {%- if section.settings.heading != blank %}<h2 class="h-sec">{{ section.settings.heading | escape }}</h2>{% endif -%}
+    {%- if section.settings.heading != blank %}{% if template.name == 'page' %}<h1 class="h-sec">{{ section.settings.heading | escape }}</h1>{% else %}<h2 class="h-sec">{{ section.settings.heading | escape }}</h2>{% endif %}{% endif -%}
     {%- if section.settings.text != blank %}<p class="muted lead">{{ section.settings.text | escape }}</p>{% endif -%}
     <div class="mosaic">
       {%- for block in section.blocks -%}

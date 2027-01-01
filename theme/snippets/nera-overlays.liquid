@@ -3,7 +3,7 @@
   complementary products), predictive search, and the phone menu.
 {%- endcomment -%}
 <div class="overlay" id="ov" hidden></div>
-<aside class="drawer right" id="drawer-cart" hidden aria-label="Keranjang">
+<aside class="drawer right" id="drawer-cart" hidden role="dialog" aria-modal="true" aria-label="Keranjang">
   <div class="drawer-head"><h2>Keranjang</h2><button type="button" class="icon" data-close aria-label="Tutup">✕</button></div>
   <div class="drawer-body"><div id="dcart-list"></div><div id="dcart-addons" hidden></div></div>
   <form class="drawer-foot" action="{{ routes.cart_url }}" method="post">
@@ -12,11 +12,11 @@
     <button type="button" class="link-btn" data-close>Lanjut lihat-lihat</button>
   </form>
 </aside>
-<aside class="drawer left" id="drawer-menu" hidden aria-label="Menu">
+<aside class="drawer left" id="drawer-menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
   <div class="drawer-head"><span class="logo">{% render 'nera-logo' %}</span><button type="button" class="icon" data-close aria-label="Tutup">✕</button></div>
   <nav class="drawer-body menu-list">{% for link in linklists['main-menu'].links %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor %}</nav>
 </aside>
-<div class="search-panel" id="drawer-search" hidden role="dialog" aria-label="Cari">
+<div class="search-panel" id="drawer-search" hidden role="dialog" aria-modal="true" aria-label="Cari">
   <div class="wrap">
     <form role="search" action="{{ routes.search_url }}"><input type="search" id="q" name="q" placeholder="Cari kursi…" autocomplete="off" aria-label="Cari"><input type="hidden" name="type" value="product"><button type="button" class="icon" data-close aria-label="Tutup">✕</button></form>
     <div id="q-results"></div>

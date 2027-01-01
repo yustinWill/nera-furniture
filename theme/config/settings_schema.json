@@ -30,7 +30,7 @@
       { "type": "paragraph", "content": "Warna blueprint NERA: Pine, Sage, Plaster, Rust." },
       { "type": "color", "id": "color_accent", "label": "Tombol dan logo (Pine)", "default": "#1F4F43" },
       { "type": "color", "id": "color_ink", "label": "Teks", "default": "#272727" },
-      { "type": "color", "id": "color_muted", "label": "Teks pelan", "default": "#666666" },
+      { "type": "color", "id": "color_muted", "label": "Teks pelan", "default": "#5C5C5C", "info": "Jaga cukup gelap: #666666 terlalu pucat di atas Sage (kontras 4,2 : 1, minimal 4,5 : 1)." },
       { "type": "color", "id": "color_bg", "label": "Latar (Plaster)", "default": "#F5F6F3" },
       { "type": "color", "id": "color_surface", "label": "Area tenang dan latar foto (Sage)", "default": "#D9DED3" },
       { "type": "color", "id": "color_dark", "label": "Panel gelap dan footer", "default": "#1F4F43" },

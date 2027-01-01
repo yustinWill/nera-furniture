@@ -12,7 +12,7 @@
           {%- if section.settings.boxes -%}
             <div class="c-box">{% if block.settings.image %}{{ block.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', alt: block.settings.heading }}{% else %}<span>{{ block.settings.heading | escape }} menyusul</span>{% endif %}</div>
           {%- else -%}
-            <h3>{{ block.settings.heading | escape }}</h3>
+            {%- if section.settings.heading != blank %}<h3>{{ block.settings.heading | escape }}</h3>{% else %}<h2>{{ block.settings.heading | escape }}</h2>{% endif -%}
             {%- if block.settings.text != blank %}<div class="muted">{{ block.settings.text }}</div>{% endif -%}
           {%- endif -%}
         </div>

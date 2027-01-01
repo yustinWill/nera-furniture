@@ -39,7 +39,7 @@ function renderCart() {
   const list = $("#dcart-list"); if (!list) return;
   const items = N.cart.items;
   list.innerHTML = items.length
-    ? items.map((i) => `<div class="mini"><a href="${i.url}" class="mini-img" tabindex="-1">${img(i.image, 160)}</a>
+    ? items.map((i) => `<div class="mini"><a href="${i.url}" class="mini-img" tabindex="-1" aria-hidden="true">${img(i.image, 160)}</a>
         <div class="mini-txt"><a class="mini-name" href="${i.url}">${esc(i.product_title)}</a>${i.product_has_only_default_variant ? "" : `<span class="muted">${esc(i.variant_title)}</span>`}<span>${rp(i.final_line_price / 100)}</span></div>
         <div class="mini-act"><span class="stepper"><button type="button" data-key="${i.key}" data-q="${i.quantity - 1}" aria-label="Kurangi"${i.quantity > 1 ? "" : " disabled"}>−</button><output>${i.quantity}</output><button type="button" data-key="${i.key}" data-q="${i.quantity + 1}" aria-label="Tambah">+</button></span>
         <button type="button" class="link-btn" data-key="${i.key}" data-q="0">Hapus</button></div></div>`).join("")
@@ -63,12 +63,19 @@ async function addons(items) {
   box.hidden = !ps.length;
 }
 
+/* keyboard stays inside an open drawer / big viewer: everything outside `el` goes inert; trap(null) undoes it */
+function trap(el) {
+  $$("[data-trapped]").forEach((n) => { n.inert = false; delete n.dataset.trapped; });
+  for (let e = el; e && e !== document.body; e = e.parentElement)
+    for (const s of e.parentElement.children) if (s !== e && s.id !== "ov" && !s.inert) { s.inert = true; s.dataset.trapped = ""; }
+}
+
 /* --- drawers --- */
 let lastOpener = null;
 function closeDrawer() {
   $$("[id^=drawer-]:not([hidden])").forEach((d) => (d.hidden = true));
   $("#ov").hidden = true;
-  document.body.classList.remove("locked");
+  document.body.classList.remove("locked"); trap(null);
   lastOpener?.focus(); lastOpener = null;
 }
 function openDrawer(name, opener) {
@@ -77,7 +84,7 @@ function openDrawer(name, opener) {
   if (name === "cart") renderCart();
   d.hidden = false; $("#ov").hidden = false;
   document.body.classList.add("locked");
-  lastOpener = opener || null;
+  lastOpener = opener || null; trap(d);
   (d.querySelector("input:not([type=hidden])") || d.querySelector("button, a"))?.focus();
 }
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
@@ -190,7 +197,7 @@ function product() {
   // viewer full screen: the stage itself grows to fill the window (3D, spin or photo, same controls); Esc or the button closes
   const stage = $("#stage"), full = $("[data-full]");
   const setFull = (on) => {
-    stage.classList.toggle("full", on); document.body.classList.toggle("locked", on);
+    stage.classList.toggle("full", on); document.body.classList.toggle("locked", on); trap(on ? stage : null);
     full.classList.toggle("on", on); full.title = on ? "Tutup tampilan besar" : "Perbesar"; full.setAttribute("aria-label", full.title);
   };
   full?.addEventListener("click", () => setFull(!stage.classList.contains("full")));
