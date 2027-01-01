@@ -37,16 +37,7 @@ Satu orang boleh memegang dua peran admin. Akun staf dibuat oleh pemilik toko (R
 
 ### A3. Data yang harus disiapkan Rexus sebelum peluncuran
 
-Tanpa data ini, fitur terkait tidak tampil. Fitur tidak rusak, hanya tersembunyi.
-
-- [ ] Untuk setiap produk: lebar × dalam (cm), tinggi min–maks (cm), dan untuk kursi rentang tinggi badan pengguna. Tanpa ini, perencana ruang, gambar ukuran dan Rekomendasi Produk tidak bisa memakai produk tersebut.
-- [ ] Untuk setiap produk: foto packshot dan foto suasana, milik Rexus (foto demo dari Unsplash harus diganti semua).
-- [ ] PDF buku manual dan panduan perakitan (opsional per produk).
-- [ ] Teks tagline, pernyataan, dan cerita per produk. Teks di prototipe masih draf.
-- [ ] Daftar seri/koleksi dengan foto kampanye.
-- [ ] Foto ruangan nyata untuk set ruangan (Inspirasi).
-- [ ] File 3D (GLB + USDZ). Opsional, fase 2.
-- [ ] Video (opsional per produk). Film promosi: unggah ke Media produk atau tempel tautan YouTube; video pertama tampil sebagai bagian "Film", judulnya diambil dari teks alt video. Video latar hero: klip pendek tanpa suara (6–15 detik) di metafield `hero_video`. Semua video diputar tanpa suara; pengunjung menyalakan suara sendiri.
+Daftar lengkap per kursi dan untuk seluruh toko, dengan ukuran foto dan tempat memasangnya: [CONTENT-CHECKLIST.md](CONTENT-CHECKLIST.md) (2027-01-01, menggantikan daftar lama di sini).
 
 ---
 
