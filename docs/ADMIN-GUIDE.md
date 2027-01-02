@@ -1,167 +1,177 @@
-# Panduan admin Nera — mengelola konten di Shopify (draf v2, 2026-12-11)
+# Panduan admin NERA: mengelola isi toko di Shopify (v3, 2027-01-02)
 
-> **Sebagian sudah tidak berlaku sejak 2026-12-30.** NERA kini fokus pada tiga kursi dan temanya dibangun ulang.
-> Bagian tentang seri, set ruangan, perencana ruang dan ukuran meja tidak berlaku lagi. Acuan terbaru:
-> [CONTENT-MODEL.md](CONTENT-MODEL.md) v3.
+Untuk tim Rexus yang mengisi dan merawat toko NERA. Berlaku untuk tema `nera-theme` (tiga kursi ergonomis
+untuk rumah). Versi lama (seri, set ruangan, perencana ruang) sudah tidak berlaku; ada di riwayat git.
 
-Untuk tim Rexus yang mengisi dan merawat isi situs Nera setelah peluncuran.
-Nama field mengikuti `docs/CONTENT-MODEL.md`; jika keduanya berbeda, CONTENT-MODEL yang benar.
+Label menu ditulis seperti di admin Shopify berbahasa Inggris (**Products**, **Content**, **Online Store**).
+Nama teknis tiap field ada di [CONTENT-MODEL.md](CONTENT-MODEL.md); bila berbeda, CONTENT-MODEL yang benar.
+Daftar konten yang harus disiapkan sebelum toko dibuka: [CONTENT-CHECKLIST.md](CONTENT-CHECKLIST.md).
 
-> **Status: draf.** Tema belum dibangun dan toko Shopify belum ada. Langkah di sini adalah rancangan,
-> dan baru final setelah dicoba di toko dev (fase 1). Label menu ditulis dalam bahasa Inggris
-> seperti di admin Shopify. Jika admin diatur ke Bahasa Indonesia, labelnya bisa sedikit berbeda.
+**Aturan umum:** field yang kosong menyembunyikan bagiannya, tanpa pesan galat. Jika sesuatu tidak muncul di
+situs, periksa dulu field-nya.
 
 ---
 
-## Bagian A. Rencana
-
-### A1. Siapa mengerjakan apa
+## A. Siapa mengerjakan apa
 
 | Peran | Siapa | Tugas |
 |---|---|---|
-| Admin produk | Rexus | produk, harga, stok, ukuran, foto, dokumen |
-| Admin konten | Rexus | beranda, koleksi, set ruangan, promo, menu, formulir |
-| Pengembang | tim Nera | tema, aturan rekomendasi, perencana, perbaikan bug |
+| Admin produk | Rexus | kursi, harga, stok, foto, model 3D, unduhan |
+| Admin konten | Rexus | banner, beranda, halaman, aturan rekomendasi, garansi, chat |
+| Pengembang | tim NERA | tema, tampilan baru, perbaikan |
 
-Satu orang boleh memegang dua peran admin. Akun staf dibuat oleh pemilik toko (Rexus) di
-**Settings › Users**, dengan izin sebatas yang dibutuhkan.
+Satu orang boleh memegang kedua peran admin. Akun staf dibuat pemilik toko di **Settings › Users**, dengan
+izin sebatas yang dibutuhkan. Sebelum peluncuran: pelatihan sekitar 2 jam langsung di toko, sampai setiap admin
+sudah sekali mengisi satu kursi dan mengganti banner sendiri.
 
-### A2. Jadwal
+## B. Peta: apa diubah di mana
 
-| Kapan | Apa | Hasil |
-|---|---|---|
-| Fase 1 (14–23 Des) | Pengembang membuat definisi metafield dan metaobject di toko dev | semua field di Bagian B sudah ada di admin |
-| Fase 2 | Rexus mengisi data produk (lihat A3). Pengembang menguji panduan ini di toko dev dan memperbaikinya | panduan v2, sudah teruji |
-| Sebelum peluncuran | Pelatihan admin, sekitar 2 jam, langsung di toko dev | setiap admin sudah sekali menambah produk dan mengganti promo sendiri |
-| Masa garansi (14 hari) | Admin bekerja sendiri, pengembang siaga | daftar pertanyaan → bagian FAQ panduan ini |
-
-### A3. Data yang harus disiapkan Rexus sebelum peluncuran
-
-Daftar lengkap per kursi dan untuk seluruh toko, dengan ukuran foto dan tempat memasangnya: [CONTENT-CHECKLIST.md](CONTENT-CHECKLIST.md) (2027-01-01, menggantikan daftar lama di sini).
-
----
-
-## Bagian B. Peta: apa diubah di mana
-
-| Yang ingin diubah | Tempatnya di admin |
+| Yang ingin diubah | Tempatnya |
 |---|---|
-| Nama, harga, harga coret, stok, foto, varian warna/ukuran | **Products** › pilih produk |
-| Ukuran, tinggi, data rekomendasi, spesifikasi, dokumen | **Products** › pilih produk › bagian **Metafields** di bawah halaman |
-| Seri (Lumo, Orbe…), ruang (Area kerja…), kategori | **Products › Collections** |
-| Set ruangan (halaman Inspirasi dan halaman ruangan) | **Content › Metaobjects › Room set** |
-| Langkah cerita produk | **Content › Metaobjects › Story step** |
-| Bar promo, beranda, tombol dan teks halaman, field formulir B2B, templat perencana | **Online Store › Themes › Customize** |
-| Menu atas dan bawah | **Online Store › Navigation** |
-| Filter di halaman produk | aplikasi **Search & Discovery** |
-| Pembayaran, ongkir | **Settings › Payments** (Xendit), **Settings › Shipping and delivery** (Biteship) |
+| Nama, harga, stok, foto, warna dan pilihan lain, deskripsi (= "Ukuran dan detail") | **Products** › pilih kursi |
+| Foto ruang, pembuka, tagline, sorotan, foto 360°, unduhan | **Products** › pilih kursi › **Product metafields** (bernomor 1–6) |
+| Isi sorotan (judul, teks, foto) | **Content › Metaobjects › Sorotan kursi** |
+| Aturan Find your NERA | **Content › Metaobjects › Aturan rekomendasi** |
+| Banner, beranda, halaman, teks pengiriman/garansi di halaman kursi, formulir bisnis | **Online Store › Themes › Customize** |
+| Logo, WhatsApp, Instagram, TikTok, warna, huruf, fitur yang dinyalakan | **Customize › Theme settings** (ikon roda gigi) |
+| Menu atas dan bawah | **Online Store › Navigation** (`main-menu`, `footer-layanan`, `footer-bantuan`, `footer-legal`) |
+| Pelengkap di keranjang | aplikasi **Search & Discovery** › Complementary products |
+| Jawaban dan kontak di chat | **Agentic › Knowledge base** (lihat C8) |
+| Pembayaran, ongkir | **Settings › Payments**, **Settings › Shipping and delivery** |
 
 ---
 
-## Bagian C. Tugas rutin
+## C. Tugas rutin
 
-### C1. Menambah produk baru
+### C1. Menambah atau mengisi kursi
 
-1. **Products › Add product.** Isi judul, deskripsi, harga, foto (foto pertama = packshot latar polos).
-2. Varian: buat opsi **Warna**. Jika ukurannya berbeda-beda, tambahkan juga opsi **Ukuran**.
-3. Di **Metafields** (bawah halaman), isi sesuai jenisnya:
+1. **Products › Add product.** Isi nama, harga, dan **deskripsi**: ukuran (cm), tinggi dudukan, tinggi dan
+   berat badan pengguna yang cocok, beban maksimum, bahan. Deskripsi tampil sebagai "Ukuran dan detail".
+2. **Opsi Warna harus opsi PERTAMA.** Hubungkan opsi Warna ke daftar warna Shopify (metafield **Color**) agar
+   titik warnanya berwarna benar; nama bebas, mis. "Putih Gading". Opsi lain (mis. **Sandaran kepala**:
+   Dengan / Tanpa) boleh ditambah, paling banyak dua. Tiap kombinasi punya harga, SKU, stok, dan **berat serta
+   ukuran kemasan** sendiri (dipakai untuk ongkir di checkout). Kombinasi yang tidak dibuat tampil pudar
+   dengan tulisan "Kombinasi ini tidak tersedia".
+3. **Foto produk** (latar polos, persegi): di **teks alt** sebut warnanya, mis. `SOREN Hijau, samping`. Foto
+   itu hanya tampil saat Hijau dipilih; foto tanpa nama warna selalu tampil. Beri tiap warna satu **gambar
+   varian**: tiap warna yang punya gambar varian mendapat kartu sendiri di halaman toko.
+4. **Product metafields**, urut sesuai halaman kursi (klik nama field untuk petunjuk ukuran):
 
-| Field | Kursi | Meja | Lainnya |
-|---|---|---|---|
-| Jenis (`kind`) | task / exec / meeting / lounge | desk / table | coffee / storage / lamp |
-| Lebar, dalam (cm) | ✔ | ✔ | ✔ (kecuali lampu) |
-| Tinggi min / maks (cm) | tinggi dudukan | tinggi permukaan | tinggi barang |
-| Bisa diatur tingginya | — | ✔ jika elektrik | — |
-| Tinggi badan pengguna min / maks | ✔ | — | — |
-| Rekomendasi: slot | chair | desk | kosongkan |
-| Rekomendasi: gaya | mesh / kulit / kain | — | — |
-| Rekomendasi: urutan | 1 = dipilih pertama | 1 = dipilih pertama | — |
-| Tagline, pernyataan, catatan ukuran | ✔ | ✔ | ✔ |
-| Spesifikasi | satu baris per spesifikasi: `Rangka: Baja 2 mm` | | |
-| Dokumen | unggah PDF; isi **alt text** file dengan nama yang tampil, mis. "Panduan perakitan" | | |
+| Field | Isi | Tampil di |
+|---|---|---|
+| **1. Foto ruang** | foto 1: kursi di ruangan, lanskap, lebar min. 2400 px, kursi di tengah. Foto 2–5: bagian Di rumah; teks alt = keterangannya | foto besar di atas halaman, lalu mosaik "Di rumah" |
+| **2. Pembuka** | satu paragraf 25–45 kata | di bawah foto besar |
+| **3. Tagline** | maks. ±8 kata | kartu toko, di bawah nama kursi, hasil rekomendasi |
+| **4. Sorotan** | pilih 3 entri Sorotan kursi (C2); urutan = urutan tampil | cerita setelah tombol beli |
+| **5. Foto 360°** | opsional: 24–36 foto satu putaran, bila tak ada model 3D | penampil kursi |
+| **6. Unduhan arsitek** | file Revit, SketchUp, AutoCAD, PDF; teks alt file = nama tautannya (mis. `Revit`) | "Spesifikasi" di halaman kursi, dan halaman Untuk bisnis |
 
-4. **Tag** ruang: `ruang:area-kerja`, `ruang:ruang-rapat`, `ruang:eksekutif`, atau `ruang:lobi`. Dengan tag ini produk masuk otomatis ke koleksi ruang. Handle (URL) koleksi ruang harus sama dengan bagian setelah `ruang:`, mis. koleksi `area-kerja`.
-5. Tambahkan ke koleksi seri jika produk termasuk satu seri.
-6. Catatan pengiriman dan garansi di halaman produk sama untuk semua produk: diatur sekali di **Customize › Product › Spesifikasi** (blok accordion), bukan per produk.
-7. **Status: Active.** Buka halaman produknya di situs dan cek: gambar ukuran muncul, dan tombol Rekomendasi muncul (hanya pada kursi dan meja).
+   Tanpa foto ruang, halaman kursi langsung dimulai dari bagian beli (seperti Kursi Lounge Beludru).
+5. **Model 3D** (opsional, terbaik): unggah file **GLB maks. ±5 MB** di Media produk. Versi iPhone dibuat
+   Shopify sendiri. Warna kain di dalam file harus **dinamai persis seperti nilai Warna** (`Putih`, `Hijau`)
+   agar ikut berganti saat titik warna dipilih.
+6. **Tag fitur** untuk filter toko: `fitur:sandaran-kepala` (tampil sebagai "Sandaran kepala").
+7. **Status: Active**, publikasikan ke **Online Store** dan **Inbox** (chat hanya merekomendasikan produk yang ada
+   di Inbox). Buka halaman kursinya dan cek: foto besar, pembuka, sorotan, dan titik warna.
 
-> Field yang kosong menyembunyikan bagiannya, tanpa pesan galat. Jika sebuah bagian tidak muncul,
-> periksa dulu field-nya.
+### C2. Sorotan kursi
 
-### C2. Promo dan harga coret
+1. **Content › Metaobjects › Sorotan kursi › Add entry.**
+2. **Nama**: hanya untuk daftar di admin, mis. `SOREN 1 · Pas di kamar tidur`. Tidak tampil di toko.
+3. **Judul** (maks. ±6 kata), **Teks** (1–2 kalimat), **Foto**. Sorotan pertama sebuah kursi tampil selebar layar
+   (lanskap lebar, min. 2400 px); lainnya lanskap 4:3, min. 1200 px.
+4. Di kursinya, **4. Sorotan** › tambahkan entri itu. Di halaman entri, kotak **References** menunjukkan kursi
+   mana yang memakainya.
 
-- **Harga coret:** di varian, isi **Compare-at price** dengan harga lama. Situs otomatis menampilkan harga dicoret dan "Hemat Rp X". Kosongkan field itu untuk mengakhiri promo.
-- **Bar promo** (paling atas): **Customize › Announcement** › isi teks dan tautan. Kosongkan teks untuk menyembunyikan bar.
-- Situs tidak memakai pop-up promo. Ini keputusan desain.
+### C3. Banner promo / peluncuran di beranda
 
-### C3. Koleksi seri baru
+**Customize › Home page › Banner promo.** Isi label kecil (mis. `Kursi baru · Januari 2027`, boleh kosong),
+judul, teks, tombol dan tautannya, foto (lanskap, min. 1600 px), dan warna panel (gelap/terang). Foto ikut
+menuju tautan tombol. Untuk mematikan banner: klik ikon mata pada bagian itu. Lalu **Save**.
 
-1. **Collections › Create collection**, jenis **Manual**. Judul = nama seri, deskripsi = cerita singkat, gambar = foto utama.
-2. **Theme template:** `series`. **Wajib.** Situs mengenali seri dari templat ini; tanpa templat ini koleksi tidak muncul di "Koleksi lainnya" dan "Dari koleksi" pada halaman produk.
-3. Metafields: **Tagline**, **Produk utama**, dan **Galeri** (1, 2, 3 atau 6 foto; jumlah lain membuat galeri tidak penuh).
-4. Tambahkan produk ke koleksi.
-5. Agar seri tampil di beranda: **Customize › Beranda › Seri** › tambahkan koleksinya.
+Bar pengumuman paling atas: **Customize › Pengumuman**; kosongkan teks untuk menyembunyikannya.
 
-### C4. Set ruangan (Inspirasi)
+### C4. Beranda dan halaman lain
 
-1. **Content › Metaobjects › Room set › Add entry.**
-2. Isi nama, jenis ruang, foto, galeri, cerita, dan lebar × dalam ruangan (cm).
-3. **Denah (`plan`):** jangan diketik manual. Buka **Customize**, pilih halaman **Perencana ruang**, lalu susun denahnya di pratinjau. Di bawah pilihan templat, di atas daftar item, muncul kotak **"Admin: salin ke Room set"**. Kotak ini hanya tampil di editor tema, tidak untuk pengunjung. Klik **Salin** di setiap baris (Panjang, Lebar, Denah, Barang tambahan) dan tempel ke field yang namanya sama di Room set.
-   - Jika tombol menampilkan "Tekan Ctrl+C", teksnya sudah terpilih: tekan Ctrl+C (Mac: ⌘+C).
-   - Kolom dan area tertutup tidak ikut tersimpan. Set ruangan selalu persegi panjang.
-4. **Barang tambahan (`extras`):** barang yang ikut dibeli tetapi tidak digambar di denah, mis. lampu meja. Masukkan barang itu ke keranjang sebelum menyalin: aksesori di keranjang otomatis menjadi isi baris ini.
-5. Set ini otomatis tampil di blok **"Di berbagai ruang"** pada halaman setiap produk yang ada di denah atau barang tambahannya. Blok itu tidak punya isian sendiri: fotonya berasal dari koleksi ruang (tag `ruang:…`) dan dari Room set. Untuk menambah foto di sana, tambahkan Room set.
-6. Aktifkan **Web page** agar set ini punya halaman sendiri (alamatnya diawali `/pages/ruang/…` ⚠ belum dicek di toko).
+Di **Customize**, pilih halaman dari menu di tengah atas. Setiap bagian bisa diubah teks dan fotonya,
+diurutkan ulang (seret), atau disembunyikan (ikon mata). Setiap pemilih foto menyebut ukuran yang dibutuhkan.
 
-### C5. Formulir pengadaan (B2B)
+| Halaman | Bagian |
+|---|---|
+| Beranda | Banner promo, Foto ruangan (geser), Ruangan (mosaik), Layanan, Kursi |
+| Halaman kursi | Pembuka kursi, Produk: utama, Cerita kursi, Kursi (judul "Kursi lainnya"; kursi yang sedang dibuka tidak ikut tampil), Ajakan |
+| Cerita kami (`cerita`) | Cerita, Teks dan foto (Visi / Misi / Keyakinan), Kartu (sertifikat) |
+| Pilih per ruang (`ruang`) | Ruangan (mosaik), Ajakan |
+| Untuk bisnis (`b2b`) | Untuk bisnis (formulir), Model 3D |
+| Tempat membeli (`lokasi`) | Lokasi (nama, detail, alamat untuk Google Maps), Kartu |
+| Garansi (`garansi`) | Garansi (alamat sistem garansi, tanya jawab) |
 
-**Customize › halaman B2B › Formulir.** Setiap field adalah satu blok:
-tambah, hapus, ubah nama, dan seret untuk mengubah urutan. Jenis field: teks, email, telepon,
-pilihan (isi opsinya satu per baris), centang, atau teks panjang. Centang **Wajib** jika perlu.
+**Teks di halaman kursi** yang sama untuk semua kursi (Pengiriman dan perakitan, Perawatan dan garansi,
+Pengembalian, Coba sebelum beli): **Customize › halaman kursi › Produk: utama** › blok **Rincian**. Diubah sekali,
+berlaku untuk semua kursi. Blok **Spesifikasi** menampilkan deskripsi produk dan unduhannya.
 
-Field berjenis email selalu dikirim sebagai alamat email pengirim (syarat Shopify). Isi keranjang atau denah ruangan pengunjung ikut terlampir otomatis sebagai "Lampiran". Bila ada denah, Lampiran memuat tautan "Lihat denah": klik untuk membuka denah persis seperti yang disusun pengunjung di halaman Perencana ruang (Shopify tidak bisa melampirkan gambar). Email diberi tag `b2b-konsultasi`. Judul, teks, foto dan pesan terima kasih formulir diatur di bagian yang sama.
+### C5. Formulir untuk bisnis
 
-Nama field menjadi label di email masuk. Jika namanya diubah, filter email atau aturan otomatis
-yang memakai nama lama perlu disesuaikan.
+**Customize › Untuk bisnis.** Setiap kolom formulir adalah satu blok **Kolom**: tambah, hapus, ubah nama, seret
+untuk mengubah urutan, centang wajib. Kolom berjenis email dikirim sebagai email pengirim. Kiriman masuk ke
+email toko dengan tag `b2b`. Nama kolom menjadi label di email masuk; jika diubah, filter email yang memakai
+nama lama perlu disesuaikan.
 
-### C6. Templat perencana ruang
+### C6. Find your NERA (rekomendasi kursi)
 
-**Customize › halaman Perencana › Templat.** Setiap templat adalah satu blok berisi nama, lebar dan
-dalam ruangan, serta daftar barang (satu baris per barang: `meja-elektrik-dual × 4`).
+Halaman `rekomendasi` **mati** sampai **Theme settings › Fitur › Tampilkan Find your NERA** dinyalakan. Selama mati,
+bagian Ajakan yang bertanda "hanya dengan Find your NERA" ikut tersembunyi.
 
-### C7. Beranda dan menu
+- **Pertanyaan dan jawabannya**: **Customize › halaman rekomendasi › Find your NERA** › blok **Pertanyaan**.
+- **Aturan**: **Content › Metaobjects › Aturan rekomendasi**, satu baris tabel Excel = satu entri. Isi
+  **Urutan**, jawaban per pertanyaan (pilih dari daftar; kosong = semua jawaban), **Kursi**, dan bila perlu
+  **Varian** (mis. ARDEN · Hitam / Dengan). Aturan dibaca dari urutan terkecil; yang pertama cocok menang.
+- **Selalu sisakan satu aturan terakhir dengan semua jawaban kosong** sebagai cadangan. Tanpa itu, pengunjung
+  yang jawabannya tidak cocok dengan aturan mana pun tidak mendapat rekomendasi.
+- Sekarang isinya **contoh**; ganti dengan tabel Excel NERA.
 
-- **Beranda:** **Customize › Home page.** Setiap blok (hero, seri, Rekomendasi Produk, ruang, Inspirasi, B2B, garansi) bisa diubah teks dan fotonya, diurutkan ulang, atau disembunyikan.
-- **Menu:** **Online Store › Navigation › Main menu.** Kartu "Rekomendasi Produk" dan "Perencana ruang" diatur di **Customize › Header** sebagai blok; setiap blok memilih di bawah menu atas mana ia tampil.
-- **Tujuan tombol "Minta penawaran"** di seluruh situs: **Customize › Theme settings › halaman B2B**.
+### C7. Pelengkap di keranjang
 
-### C8. Garansi
+"Bikin makin nyaman" (mis. bantal untuk kursi tertentu) tampil di keranjang hanya bila **Theme settings › Fitur ›
+Tampilkan pelengkap di keranjang** menyala. Pasangannya diatur per kursi di aplikasi **Search & Discovery ›
+Complementary products**.
 
-**Customize › halaman Garansi:** teks, alamat sistem garansi Rexus, dan tanya-jawab (satu blok per pertanyaan). Klaim garansi tetap diproses
-di sistem Rexus yang sudah ada. Situs ini hanya meneruskan pengunjung ke sana.
+### C8. Chat (Shopify Inbox)
+
+Gelembung chat di pojok kanan bawah menggantikan tombol "Hubungi kami". Chat menjawab otomatis dan bisa diambil
+alih staf dari aplikasi Inbox. Nomor WhatsApp dan kontak lain untuk jawaban otomatis diisi di
+**Agentic › Knowledge base › Contact Details** (sekarang nomor palsu `6280000000000`). Ganti juga
+**Theme settings › Tautan WhatsApp** dengan nomor yang sama.
+
+### C9. Garansi
+
+**Customize › Garansi**: judul, teks, **alamat sistem garansi** Rexus, dan tanya jawab (satu blok per
+pertanyaan). Klaim tetap diproses di sistem garansi Rexus; situs ini hanya meneruskan pengunjung ke sana.
 
 ---
 
-## Bagian D. Hal yang membutuhkan pengembang
+## D. Yang membutuhkan pengembang
 
-- Pertanyaan dan aturan Rekomendasi Produk: lebar meja per kebutuhan, kapan meja duduk-berdiri disarankan, rasio tinggi tubuh.
-- Cara kerja perencana ruang, misalnya ruang gerak 90 cm di depan meja.
-- Tampilan baru yang belum ada sebagai blok di Customize.
-- Tampilan halaman checkout (di bawah paket Plus hanya logo dan warna yang bisa diubah).
+- Tampilan atau bagian baru yang belum ada di Customize.
+- Mengubah cara kerja Find your NERA (pertanyaan baru di luar 5 kolom: tinggi, torso, berat, jam, posisi).
+- Tampilan checkout (di luar paket Plus, hanya logo dan warna yang bisa diubah).
+- Model 3D dari CAD pabrik (konversi dan pengecilan file).
 
----
+## E. Jebakan yang perlu diketahui
 
-## Bagian E. Jebakan yang perlu diketahui
+1. **Warna harus opsi pertama**, dan nama warna di teks alt foto serta di model 3D harus sama persis dengan nilai
+   Warna. "Hijau" ≠ "Hijau Tua".
+2. **Pilihan jawaban di Aturan rekomendasi** hanya menerima nilai dari daftar; salah ketik ditolak admin. Ini
+   sengaja.
+3. **Warna "Teks pelan"** di Theme settings jangan dibuat lebih terang dari `#5C5C5C`: di atas Sage teksnya jadi
+   sulit dibaca.
+4. **Produk contoh** (vendor `NERA (SAMPLE)`, tag `sample`: SOREN, ELIO, ARDEN, Kursi Lounge Beludru) dan isinya
+   (harga, foto stok, model 3D uji di SOREN) harus diganti atau dihapus sebelum peluncuran.
+5. **Uji perubahan besar di salinan tema:** **Themes › … › Duplicate**, ubah salinannya, pratinjau, lalu
+   publikasikan.
 
-1. **Jangan mengganti handle (URL) produk** yang sudah dipakai di set ruangan atau templat perencana. Denah menyimpan produk berdasarkan handle, jadi barang dengan handle lama akan hilang dari denah tanpa pesan galat. Jika handle harus diganti, cari dulu handle lama di semua Room set dan templat perencana.
-2. **Pilihan (choices) harus persis sama.** Field seperti jenis dan gaya hanya menerima nilai dari daftar. Admin akan menolak nilai lain. Ini sengaja, agar salah ketik tidak merusak situs.
-3. **Ukuran dalam cm, bilangan bulat.** Isi `140`, bukan `1,4 m` atau `140 cm`.
-4. **Produk tanpa slot rekomendasi** tidak akan pernah disarankan oleh Rekomendasi Produk. Ini benar untuk aksesori, tetapi keliru untuk kursi kerja baru.
-5. **Uji di tema cadangan dulu** untuk perubahan besar di Customize: **Themes › … › Duplicate**, ubah salinannya, pratinjau, lalu publikasikan.
-
----
-
-## Bagian F. Pertanyaan terbuka (untuk Rexus)
+## F. Pertanyaan terbuka (untuk Rexus)
 
 - Siapa admin produk dan admin konten? Apakah satu orang?
-- Admin dipakai dalam Bahasa Indonesia atau Inggris? Panduan v2 akan menyesuaikan labelnya.
-- Bagaimana nama di email formulir B2B diteruskan ke CRM/Sheet? (fase 2)
+- Admin dipakai dalam Bahasa Indonesia atau Inggris? Panduan ini menyesuaikan labelnya.
+- Ke mana kiriman formulir bisnis diteruskan (email siapa, CRM/Sheet)?
